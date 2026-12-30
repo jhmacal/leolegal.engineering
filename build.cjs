@@ -286,7 +286,7 @@ const capabilitiesBody = `
           <p>${c.receive}</p>
         </div>
         <div class="info-block">
-          <h3>Illustrative example</h3>
+          <h3>Example</h3>
           <p>${c.example}</p>
         </div>
         ${c.action ? '<div class="cap-action">' + c.action + '</div>' : ''}
