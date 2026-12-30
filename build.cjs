@@ -229,11 +229,11 @@ const filmHeader = (file, description, page, heading, intro, portrait = false) =
       ${poster}
     </picture>` : poster}
     <video id="page-film" data-file="assets/films/${file}" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
-    <h1><span>${heading}</span></h1>
+    <h1><span>${portrait ? `<small class="tag">${page}</small>` : ''}${heading}</span></h1>
   </div>
   <div class="film-copy">
     <div class="film-label">
-      ${tag(page)}
+      ${portrait ? '' : tag(page)}
       <button type="button" aria-controls="page-film" hidden>Play</button>
     </div>
     <p>${intro}</p>
@@ -242,7 +242,7 @@ const filmHeader = (file, description, page, heading, intro, portrait = false) =
 };
 
 const capabilitiesBody = `
-${filmHeader('acquisition', 'A reviewer examines a document grid, a passage lights up, and a team meets to discuss it.', 'Capabilities',
+${filmHeader('review', 'A reviewer examines a document grid, and a passage lights up.', 'Capabilities',
   'Practical AI.<br><em>Measurable work.</em>',
   'We help organizations find the right work to automate, build the systems to support it, and verify that the technology performs as intended. Choose a capability to see what an engagement could produce.', true)}
 <section class="light rows cap-list">
@@ -540,7 +540,7 @@ const pages = [
     canonical: 'https://leolegal.engineering/capabilities.html',
     extraHead: '',
     film: true,
-    filmStyle: '<link rel="stylesheet" href="acquisition.css?v=center">',
+    filmStyle: '<link rel="stylesheet" href="acquisition.css?v=review8">',
     body: capabilitiesBody
   },
   {
