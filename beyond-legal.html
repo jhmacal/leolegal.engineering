@@ -19,6 +19,7 @@
   <script defer src="site.js?v=9"></script>
   <link rel="stylesheet" href="header-film.css?v=center1">
   <script defer src="header-film.js"></script>
+  <link rel="stylesheet" href="acquisition.css?v=review8">
   <link rel="stylesheet" href="portfolio.css?v=2">
   <script defer src="portfolio-industry.js?v=2"></script>
   <script defer src="portfolio.js?v=3"></script>
@@ -37,14 +38,17 @@
   </header>
   <main id="main">
 <section class="film-header">
-  <div class="film-frame">
-    <img src="assets/films/07-beyond-legal.jpg" alt="Optical sensors inspect a rotating golden apple and a machined gear." width="1280" height="720" fetchpriority="high">
-    <video id="page-film" data-file="assets/films/07-beyond-legal" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
-    <h1><span>Intelligence has more than<br><em>one application.</em></span></h1>
+  <div class="film-frame film-portrait">
+    <picture>
+      <source media="(max-width: 640px)" srcset="assets/films/industries-small.jpg" width="720" height="900">
+      <img src="assets/films/industries.jpg" alt="A circuit board, trading desk, dress fitting, sound mixer and gallery projection." width="1280" height="720" fetchpriority="high">
+    </picture>
+    <video id="page-film" data-file="assets/films/industries" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
+    <h1><span><small class="tag">Beyond Legal</small>Intelligence has more than<br><em>one application.</em></span></h1>
   </div>
   <div class="film-copy">
     <div class="film-label">
-      <div class="tag">Beyond Legal</div>
+
       <button type="button" aria-controls="page-film" hidden>Play</button>
     </div>
     <p>We apply the same expertise to business operations, information systems, digital products and creative projects.</p>

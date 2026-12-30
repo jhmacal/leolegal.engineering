@@ -280,9 +280,9 @@ ${filmHeader('review', 'A reviewer examines a document grid, and a passage light
 </section>`;
 
 const beyondBody = `
-${filmHeader('07-beyond-legal', 'Optical sensors inspect a rotating golden apple and a machined gear.', 'Beyond Legal',
+${filmHeader('industries', 'A circuit board, trading desk, dress fitting, sound mixer and gallery projection.', 'Beyond Legal',
   'Intelligence has more than<br><em>one application.</em>',
-  'We apply the same expertise to business operations, information systems, digital products and creative projects.')}
+  'We apply the same expertise to business operations, information systems, digital products and creative projects.', true)}
 <section class="light pad beyond-offerings" id="applications">
   ${tag('Applications')}
   ${portfolio(Object.keys(industryNames), 'Technology across industries')}
@@ -343,9 +343,9 @@ ${filmHeader('07-beyond-legal', 'Optical sensors inspect a rotating golden apple
 </section>`;
 
 const approachBody = `
-${filmHeader('08-approach', 'A printmaker aligns two layers of a yellow print and lifts the proof.', 'Approach',
-  'Start with the work.',
-  'We understand how your team works, build the right solution and verify the result.')}
+${filmHeader('stage', 'A lighting operator adjusts the console as a dancer moves in the spotlight.', 'Approach',
+  'Start with <em>the work.</em>',
+  'We understand how your team works, build the right solution and verify the result.', true)}
 <section class="rows method-flow">
   ${methodStages.map(s => `
   <div class="step${s.isEvaluate ? ' step-evaluate' : ''}">
@@ -550,6 +550,7 @@ const pages = [
     canonical: 'https://leolegal.engineering/beyond-legal.html',
     extraHead: '',
     film: true,
+    filmStyle: '<link rel="stylesheet" href="acquisition.css?v=review8">',
     body: beyondBody
   },
   {
@@ -559,6 +560,7 @@ const pages = [
     canonical: 'https://leolegal.engineering/approach.html',
     extraHead: '',
     film: true,
+    filmStyle: '<link rel="stylesheet" href="acquisition.css?v=review8">',
     body: approachBody
   },
   {

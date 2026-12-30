@@ -19,6 +19,7 @@
   <script defer src="site.js?v=6"></script>
   <link rel="stylesheet" href="header-film.css?v=center1">
   <script defer src="header-film.js"></script>
+  <link rel="stylesheet" href="acquisition.css?v=review8">
 </head>
 <body id="top" class="page-approach">
   <a href="#main" class="skip">Skip to content</a>
@@ -34,14 +35,17 @@
   </header>
   <main id="main">
 <section class="film-header">
-  <div class="film-frame">
-    <img src="assets/films/08-approach.jpg" alt="A printmaker aligns two layers of a yellow print and lifts the proof." width="1280" height="720" fetchpriority="high">
-    <video id="page-film" data-file="assets/films/08-approach" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
-    <h1><span>Start with the work.</span></h1>
+  <div class="film-frame film-portrait">
+    <picture>
+      <source media="(max-width: 640px)" srcset="assets/films/stage-small.jpg" width="720" height="900">
+      <img src="assets/films/stage.jpg" alt="A lighting operator adjusts the console as a dancer moves in the spotlight." width="1280" height="720" fetchpriority="high">
+    </picture>
+    <video id="page-film" data-file="assets/films/stage" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
+    <h1><span><small class="tag">Approach</small>Start with <em>the work.</em></span></h1>
   </div>
   <div class="film-copy">
     <div class="film-label">
-      <div class="tag">Approach</div>
+
       <button type="button" aria-controls="page-film" hidden>Play</button>
     </div>
     <p>We understand how your team works, build the right solution and verify the result.</p>
