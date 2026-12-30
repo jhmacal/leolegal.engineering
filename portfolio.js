@@ -1,6 +1,56 @@
 'use strict';
 
 (() => {
+  // HTML from the former gallery can outlive its scripts in the browser cache.
+  // Upgrade it before binding controls, even on a saved page or a deep link.
+  const oldCards = document.querySelectorAll('.lp-card > a.lp-launch[data-example]');
+  if (oldCards.length) {
+    for (const node of document.querySelectorAll('.lp-section > .lp-stage')) node.remove();
+    for (const link of oldCards) {
+      const id = link.dataset.example;
+      const product = globalThis.LEOPortfolio?.[id];
+      if (!product) continue;
+      const card = link.closest('.lp-card');
+      const group = card.closest('details');
+      if (group) group.open = true;
+      card.dataset.product = id;
+      const control = document.createElement('button');
+      control.type = 'button';
+      control.className = 'lp-toggle';
+      control.dataset.example = id;
+      control.textContent = product.title;
+      control.setAttribute('aria-expanded', 'false');
+      control.setAttribute('aria-controls', 'panel-' + id);
+      const plus = document.createElement('span');
+      plus.className = 'lp-plus';
+      plus.setAttribute('aria-hidden', 'true');
+      control.append(plus);
+      card.querySelector('.lp-headline h3').replaceChildren(control);
+      card.querySelector('.lp-preview').innerHTML = product.preview;
+      link.remove();
+
+      const panel = document.createElement('section');
+      panel.className = 'lp-stage';
+      panel.id = 'panel-' + id;
+      panel.setAttribute('aria-label', product.title);
+      panel.hidden = true;
+      panel.tabIndex = -1;
+      panel.innerHTML = '<div class="lp-rail"><h3></h3><button type="button" class="lp-reset">Reset</button>' +
+        '<button type="button" class="lp-collapse" aria-label="Collapse"><span aria-hidden="true"></span></button></div>' +
+        '<div class="lp-body"></div>';
+      panel.querySelector('h3').textContent = product.title;
+      card.after(panel);
+    }
+    // A cached stylesheet may still position the retired full-card link.
+    for (const sheet of document.querySelectorAll('link[rel="stylesheet"]')) {
+      const url = new URL(sheet.href);
+      if (/\/(style|portfolio)\.css$/.test(url.pathname)) {
+        url.searchParams.set('v', 'inline3');
+        sheet.href = url.href;
+      }
+    }
+  }
+
   const controls = new Map();
   const mounted = new Set();
   let current;

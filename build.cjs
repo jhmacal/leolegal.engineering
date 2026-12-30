@@ -212,7 +212,7 @@ function portfolioIncludes(page) {
   return [
     '<link rel="stylesheet" href="portfolio.css?v=2">',
     ...portfolioScripts[page].map(name => '<script defer src="portfolio-' + name + '.js?v=2"></script>'),
-    '<script defer src="portfolio.js?v=2"></script>'
+    '<script defer src="portfolio.js?v=3"></script>'
   ].join('\n  ');
 }
 
@@ -578,7 +578,7 @@ pages.forEach(p => {
     return `<a href="${href}"${active}>${label}</a>`;
   }).join('\n      ');
 
-  const version = portfolioScripts[p.file] ? 8 : assetVersion;
+  const version = portfolioScripts[p.file] ? 9 : assetVersion;
   const html = `<!doctype html>
 <html lang="en">
 <head>

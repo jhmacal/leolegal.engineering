@@ -2,6 +2,18 @@
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// A cached gallery controller may also predate the inline buttons. Give all
+// deferred scripts a chance to upgrade the cards before one cache-bypassing load.
+if (document.querySelector('.lp-launch[data-example]')) {
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!document.querySelector('.lp-launch[data-example]')) return;
+    const url = new URL(location.href);
+    if (url.searchParams.get('portfolio') === 'inline3') return;
+    url.searchParams.set('portfolio', 'inline3');
+    location.replace(url.href);
+  }, { once: true });
+}
+
 /* Transparent floating navbar transitions to dark once scrolled past hero */
 const siteHeader = document.querySelector('.page-index header');
 const heroSection = document.querySelector('.page-index .hero');
