@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Share one task that takes too much time. Local preview saves a draft on your device.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:title" content="Contact · LEO Legal Engineering &amp; Operations">
+  <meta property="og:description" content="Share one task that takes too much time. Local preview saves a draft on your device.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://leolegal.engineering/contact.html">
+  <meta property="og:image" content="https://leolegal.engineering/assets/threshold.jpg">
+  <link rel="canonical" href="https://leolegal.engineering/contact.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data:; media-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Contact · Legal Engineering &amp; Operations</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top" class="page-contact">
+  <a href="#main" class="skip">Skip to content</a>
+  <header>
+    <a class="brand" href="index.html" aria-label="LEO home"><img src="assets/leo-logo.png" width="480" height="326" alt="LEO Legal Engineering &amp; Operations"></a>
+    <button type="button" id="toggle" aria-expanded="false" aria-controls="nav"><span class="toggle-label">Menu</span> <i aria-hidden="true"></i></button>
+    <nav id="nav" aria-label="Main">
+      <a href="leo.html">LEO</a>
+      <div class="group"><a href="capabilities.html">Capabilities</a><a class="badge" href="capabilities.html#beyond">Beyond Legal</a></div>
+      <a href="approach.html">Approach</a>
+      <a class="pill" href="contact.html">Contact<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+    </nav>
+  </header>
+  <main id="main">
+<section class="split flush">
+  <div class="contact pad">
+    <img class="contact-bg" src="assets/37.jpg" width="1920" height="1080" fetchpriority="high" alt="">
+    <div class="contact-scrim" aria-hidden="true"></div>
+    <div class="contact-inner">
+      <div class="tag">Contact</div>
+      <h1>Where does<br><em>work stall?</em></h1>
+      <p>Tell us about one task that takes too much time.</p>
+    </div>
+  </div>
+  <form id="brief" class="pad" novalidate>
+    <label for="person">Name<input id="person" name="person" autocomplete="name" required maxlength="110"></label>
+    <label for="email">Work email<input id="email" type="email" name="email" autocomplete="email" required></label>
+    <label for="task">What would you like to change?<textarea id="task" name="task" rows="4" required maxlength="2500"></textarea></label>
+    <p class="fine">Leave out confidential details. This preview saves a draft on your device only. Nothing is sent until a live contact route is connected.</p>
+    <div class="form-actions">
+      <button class="pill" type="submit">Save brief <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+      <button class="btn-ghost" type="button" id="clearDraft">Clear draft</button>
+    </div>
+    <output role="status" aria-live="polite"></output>
+  </form>
+</section></main>
+  <footer>
+    <a class="brand" href="index.html" aria-label="LEO home"><img src="assets/leo-logo.png" width="480" height="326" alt="LEO Legal Engineering &amp; Operations"></a>
+    <span>Turning human expertise into intelligent systems.</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
