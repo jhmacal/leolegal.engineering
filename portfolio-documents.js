@@ -1,404 +1,346 @@
 (() => {
   'use strict';
 
-  // The generator reads the previews in Node. Each browser instance owns its own decisions.
+  // build.cjs reads the same scenes that the browser mounts with local sample data.
   const label = text => `<div class="lp-label">${text}</div>`;
   const row = (name, value) => `<div class="lp-row"><span>${name}</span><strong>${value}</strong></div>`;
-  const metric = (name, value) => `<div><small>${name}</small><strong>${value}</strong></div>`;
   const button = (id, text, primary = false) =>
     `<button type="button" data-doc="${id}"${primary ? ' class="lp-primary"' : ''}>${text}</button>`;
   const lookup = root => id => root.querySelector(`[data-doc="${id}"]`);
+  const status = '<div class="lp-output" data-doc="status" role="status"></div>';
+  const preview = body => `<svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false"
+      font-family="system-ui,sans-serif" font-size="14" fill="#f6f7fa">${body}</svg>`;
 
-  function showActions(group, html) {
-    const moveFocus = group.contains(group.ownerDocument.activeElement);
-    group.innerHTML = html;
-    if (moveFocus) group.querySelector('button')?.focus({ preventScroll: true });
-  }
+  const dealPreview = preview(`
+    <path d="M7 8H148L165 25V124H7Z" fill="#edf2f6"/>
+    <path d="M148 8V25H165Z" fill="#bbc5cd"/>
+    <text x="18" y="27" font-family="monospace" font-size="12" fill="#3a4957">§ 7 · LICENSE</text>
+    <path d="M18 35H153" stroke="#b3c2cb"/>
+    <g fill="#212e38" font-family="Georgia,serif" font-size="16">
+      <text x="18" y="54">Consent covers</text>
+      <text x="18" y="74">assignment</text>
+      <rect x="15" y="80" width="141" height="37" rx="2" fill="#78e4bf" fill-opacity=".53"/>
+      <text x="18" y="95">and a change</text>
+      <text x="18" y="112">of control.</text>
+    </g>
+    <path class="lp-draw" pathLength="1" d="M154 96H174V31H190" stroke="#ffd600" fill="none" stroke-width="2"/>
+    <circle cx="154" cy="96" r="3" fill="#ffd600"/>
+    <g class="lp-pop">
+      <rect x="186" y="8" width="147" height="46" rx="4" fill="#181f28" stroke="#3a4c5e"/>
+      <text x="198" y="26" font-family="monospace" font-size="12" fill="#b9c5cf">SHARE SALE</text>
+      <text x="198" y="44" font-weight="600">Control shifts</text>
+    </g>
+    <path class="lp-draw lp-late" pathLength="1" d="M259 54V72M254 67L259 72L264 67" fill="none" stroke="#ffd600" stroke-width="2"/>
+    <g class="lp-pop lp-late">
+      <rect x="186" y="77" width="147" height="47" rx="4" fill="#302c1d" stroke="#ffd600"/>
+      <text x="198" y="95" font-family="monospace" font-size="12" fill="#ffd600">NEW CONSENT</text>
+      <text x="198" y="114" font-weight="600">Licensor</text>
+      <circle class="lp-blink" cx="318" cy="91" r="3" fill="#ffd600"/>
+    </g>`);
 
-  function mountComparison(root) {
+  function mountDeal(root) {
     root.innerHTML = `
-      <div class="lp-grid">
-        <div class="lp-paper">
-          ${label('03 · Signed agreement')}
-          <h4>§ 8.2 &nbsp; Renewal</h4>
-          <p>Either party may decline renewal by giving written notice at least <span data-doc="before"><del>30 days</del></span> before the term ends.</p>
-        </div>
-        <div class="lp-paper">
-          ${label('04 · Proposed revision')}
-          <h4>§ 9.2 &nbsp; Renewal</h4>
-          <p>Either party may decline renewal by giving written notice at least <span data-doc="after"><ins>60 days</ins></span> before the term ends.</p>
-        </div>
-      </div>
       <div class="lp-actions">
-        <label>Proposed notice
-          <select data-doc="days">
-            <option value="60">60 days</option>
-            <option value="45">45 days</option>
-            <option value="30">30 days</option>
+        ${button('amend', 'Apply amendment', true)}
+        <label>Deal structure
+          <select data-doc="structure">
+            <option value="shares">Share sale</option>
+            <option value="assets">Asset transfer</option>
           </select>
         </label>
-        ${button('inspect', 'Inspect § 1.1')}
-        ${button('missing', 'Remove end date')}
       </div>
-      <div class="lp-panel" data-doc="definition" hidden></div>
-      <div class="lp-stats">
-        ${metric('Signed cutoff', 'May 31')}
-        ${metric('Proposed cutoff', '<span data-doc="cutoff"></span>')}
-        ${metric('Date in use', '<span data-doc="active"></span>')}
+      <div class="lp-grid">
+        <div class="lp-paper">
+          ${label('Software license · § 7')}
+          <h4>Transfer restrictions</h4>
+          <p>The customer must obtain written consent before assigning this license<ins data-doc="redline"> or changing control</ins>.</p>
+          <p data-doc="amendment"></p>
+          ${row('Schedule B', 'Transfer review')}
+          <p>Before a license assignment, security must verify the new operator.</p>
+          ${row('Closing memo', 'Both structures')}
+          <p>Attach a copy of the license to the closing file.</p>
+        </div>
+        <div class="lp-panel">
+          ${label('Diligence checklist')}
+          <div data-doc="path"></div>
+          <div data-doc="tasks"></div>
+          <div class="lp-actions">${button('complete', 'Record next item')}${button('undo', 'Undo')}</div>
+        </div>
       </div>
-      <div class="lp-output" data-doc="decision" role="status"></div>
-      <div class="lp-actions" data-doc="review"></div>`;
+      ${status}`;
 
     const el = lookup(root);
-    const date = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-    let hasDate = true;
-    let stage = 'draft';
-
+    let amended = false;
+    let completed = 0;
     function render() {
-      const days = Number(el('days').value);
-      const earlier = days - 30;
-      const cutoff = date.format(Date.UTC(2027, 5, 30 - days));
-      el('before').innerHTML = earlier ? '<del>30 days</del>' : '30 days';
-      el('after').innerHTML = earlier ? `<ins>${days} days</ins>` : '30 days';
-      el('definition').textContent = hasDate
-        ? `§ 1.1 · Both terms end June 30, 2027. Subtract ${days} calendar days for the proposed cutoff of ${cutoff}.`
-        : '§ 1.1 · The signed term ends June 30, 2027. The proposed revision omits the end date.';
-      el('inspect').setAttribute('aria-expanded', String(!el('definition').hidden));
-      el('inspect').textContent = el('definition').hidden ? 'Inspect § 1.1' : 'Hide § 1.1';
-      el('missing').textContent = hasDate ? 'Remove end date' : 'Restore end date';
-      el('cutoff').textContent = hasDate ? cutoff : 'Unknown';
-      el('active').textContent = stage === 'approved' ? cutoff : 'May 31';
-      let message;
-      let actions;
-      if (!hasDate) {
-        message = 'Review paused. Supply the missing end date in § 1.1 to calculate a cutoff.';
-        actions = button('request', stage === 'requested' ? 'Cancel request' : 'Request missing date', true);
-        if (stage === 'requested') message = 'Draft request for the author · Please confirm the term end date in § 1.1.';
-      } else if (!earlier) {
-        message = 'Only the section number changed. The signed deadline still applies.';
-        actions = button('restore', 'Restore 60 days');
-      } else if (stage === 'review') {
-        message = `Reviewer decision · Move the deadline ${earlier} days earlier to ${cutoff}?`;
-        actions = button('approve', 'Approve revision', true) + button('keep', 'Keep signed terms');
-      } else if (stage === 'approved' || stage === 'kept') {
-        message = stage === 'approved'
-          ? `Revision 04 approved. The notice deadline moves from May 31 to ${cutoff}, 2027.`
-          : 'Revision 04 declined. The signed notice period remains 30 days.';
-        actions = button('undo', 'Undo decision');
-      } else {
-        message = `§ 8.2 moved to § 9.2. The longer notice period moves the deadline ${earlier} days earlier.`;
-        actions = button('send', 'Send for review', true);
-      }
-      el('decision').textContent = message;
-      el('decision').classList.toggle('lp-good', stage === 'approved');
-      el('decision').classList.toggle('lp-bad', !hasDate);
-      showActions(el('review'), actions);
+      const assignment = el('structure').value === 'assets';
+      const needsConsent = assignment || amended;
+      const tasks = [];
+      if (needsConsent) tasks.push(['Licensor consent', 'Attach consent']);
+      if (assignment) tasks.push(['Security review', 'Record review']);
+      tasks.push(['License copy', 'File license']);
+      const remaining = tasks.length - completed;
+      const trigger = assignment ? 'Assignment' : 'Control change';
+      const basis = amended ? 'Amended § 7' : 'Signed § 7';
+      el('amend').textContent = amended ? 'Remove amendment' : 'Apply amendment';
+      el('amend').setAttribute('aria-pressed', String(amended));
+      el('redline').hidden = !amended;
+      el('amendment').innerHTML = amended
+        ? '<mark>Amendment 01 applied</mark> · Control changes now require consent.'
+        : 'Amendment 01 adds a change of control to § 7. Compare its effect on closing.';
+      el('path').innerHTML = `
+        <svg role="img" aria-label="${trigger} under ${basis}. ${needsConsent ? 'Consent required' : 'No consent required'}."
+             viewBox="0 0 340 78" fill="#f6f7fa" font-size="14" font-family="system-ui,sans-serif">
+          <rect x="1" y="16" width="124" height="46" rx="5" fill="#121920" stroke="#506172"/>
+          <text x="63" y="44" text-anchor="middle">${trigger}</text>
+          <path d="M125 39H207M200 33L207 39L200 45" stroke="#ffd600" stroke-width="2" fill="none"/>
+          <text x="166" y="26" text-anchor="middle" fill="#ffd600" font-size="12">§ 7</text>
+          <rect x="215" y="16" width="124" height="46" rx="5" fill="#121920" stroke="${needsConsent ? '#ffd600' : '#78e4bf'}"/>
+          <text x="277" y="44" text-anchor="middle">${needsConsent ? 'Get consent' : 'No consent'}</text>
+        </svg>`;
+      el('tasks').innerHTML = tasks.map(([task], index) =>
+        row(task, index < completed ? '<span class="lp-good">Filed</span>' : '<span class="lp-tag">Open</span>')).join('');
+      el('complete').textContent = remaining ? tasks[completed][1] : 'All items filed';
+      el('complete').disabled = !remaining;
+      el('undo').disabled = completed === 0;
+      const reason = assignment ? 'An assignment triggers § 7 and Schedule B.'
+        : amended ? 'A change of control now triggers § 7.' : 'The share sale leaves the license in place.';
+      el('status').textContent = `${basis} · ${reason} ${completed} of ${tasks.length} items filed. ${remaining ? tasks[completed][0] + ' pending.' : 'Ready for closing review.'}`;
     }
-
-    el('days').addEventListener('change', () => { stage = 'draft'; render(); });
-    root.addEventListener('click', event => {
-      switch (event.target.closest('button')?.dataset.doc) {
-        case 'inspect':
-          el('definition').hidden = !el('definition').hidden;
-          break;
-        case 'missing':
-          hasDate = !hasDate;
-          el('definition').hidden = false;
-          stage = 'draft';
-          break;
-        case 'request': stage = stage === 'requested' ? 'draft' : 'requested'; break;
-        case 'restore': el('days').value = '60'; stage = 'draft'; break;
-        case 'send': stage = 'review'; break;
-        case 'approve': stage = 'approved'; break;
-        case 'keep': stage = 'kept'; break;
-        case 'undo': stage = 'draft'; break;
-        default: return;
-      }
+    el('structure').addEventListener('change', () => { completed = 0; render(); });
+    el('amend').addEventListener('click', () => { amended = !amended; completed = 0; render(); });
+    el('complete').addEventListener('click', () => {
+      completed++;
       render();
+      if (el('complete').disabled) el('undo').focus({ preventScroll: true });
+    });
+    el('undo').addEventListener('click', () => {
+      completed--;
+      render();
+      if (completed === 0) el('complete').focus({ preventScroll: true });
     });
     render();
   }
 
-  function mountInvoice(root) {
+  // Recording identifiers remain fixed while the composition credits change.
+  function creditGraph(share, resolved) {
+    return `
+      <g fill="none" stroke-width="1.6">
+        <circle cx="44" cy="57" r="34" fill="#171e26" stroke="#65758a"/>
+        <circle cx="44" cy="57" r="28" stroke="#384758"/>
+        <circle cx="44" cy="57" r="23" stroke="#384758"/>
+        <circle cx="44" cy="57" r="17" stroke="#384758"/>
+        <circle cx="44" cy="57" r="11" fill="#ffd600" stroke="#ffd600"/>
+        <circle cx="44" cy="57" r="2" fill="#171e26"/>
+        <path class="lp-draw" pathLength="1" d="M78 57H112" stroke="#ffd600"/>
+        <path class="lp-draw lp-late" pathLength="1" d="M204 57H218V26H244M218 57V89H244" stroke="#78e4bf"/>
+      </g>
+      <rect x="112" y="35" width="92" height="44" rx="5" fill="#172333" stroke="#52667e"/>
+      <text x="158" y="52" text-anchor="middle" font-size="12" fill="#b9c5cf" font-family="monospace">WORK 06</text>
+      <text x="158" y="69" text-anchor="middle" font-weight="600">Relay</text>
+      <g font-size="12" fill="#b9c5cf" text-anchor="middle">
+        <text x="44" y="110">Recording</text>
+        <text x="158" y="110">Composition</text>
+      </g>
+      <g class="lp-pop lp-late">
+        <rect x="244" y="7" width="89" height="38" rx="4" fill="#17282a" stroke="#78e4bf"/>
+        <text x="253" y="31">Ira</text>
+        <text x="325" y="31" text-anchor="end" fill="#78e4bf" font-weight="700">${share}%</text>
+        <rect x="244" y="70" width="89" height="38" rx="4" fill="#17282a" stroke="#78e4bf"/>
+        <text x="253" y="94">Sol</text>
+        <text x="325" y="94" text-anchor="end" fill="#78e4bf" font-weight="700">${100 - share}%</text>
+        <text x="288" y="62" text-anchor="middle" font-size="12" font-family="monospace" fill="${resolved ? '#78e4bf' : '#ff907a'}">${resolved ? 'MATCHED' : 'CONFLICT'}</text>
+      </g>`;
+  }
+
+  function mountCatalog(root) {
     root.innerHTML = `
       <div class="lp-grid">
-        <div class="lp-paper">
-          ${label('North Quay Supply · 08 Apr')}
-          <h4>Invoice 204</h4>
-          ${row('5 kits × $240', '$1,200')}
-          ${row('Freight', '<span data-doc="freight">$50</span>')}
-          ${row('Amount due', '<span data-doc="source"></span>')}
-          <p>PO 771 &nbsp; / &nbsp; Net 30</p>
-        </div>
         <div class="lp-panel">
-          ${label('Field inspector · USD')}
-          <label>Recorded total
-            <input data-doc="total" type="number" inputmode="decimal" step="0.01" min="0" value="1200" required>
-          </label>
+          ${label('Relay · Rights map')}
+          <div data-doc="graph"></div>
+          ${row('Recording 18', 'Oriole Studio')}
+          ${row('Composition 06', 'Ira + Sol')}
+          <p class="lp-note">Both writers signed the second sheet. The recording credit stays with the studio.</p>
+        </div>
+        <div class="lp-paper">
+          ${label('Composition · Split sheets')}
+          <h4>Writing credits</h4>
           <div class="lp-actions">
-            ${button('copy', 'Use invoice total', true)}
-            ${button('blur', 'Simulate unreadable total')}
+            ${button('draft', 'First sheet')}
+            ${button('signed', 'Signed sheet')}
           </div>
-          ${row('Approved order', '$1,200')}
-          <p class="lp-note">PO 771 covers the kits only. Purchasing must approve shipping separately.</p>
+          <p data-doc="source"></p>
+          <div data-doc="splits"></div>
+          <div class="lp-actions">
+            ${button('sync', 'Apply signed credits', true)}
+            ${button('hold', 'Flag for review')}
+          </div>
         </div>
       </div>
-      <div class="lp-flow">
-        <div><small>01 · Record</small><b data-doc="record"></b></div>
-        <div><small>02 · Freight</small><b data-doc="charge"></b></div>
-        <div><small>03 · Invoice</small><b data-doc="release"></b></div>
-      </div>
-      <div class="lp-output" data-doc="status" role="status"></div>
-      <div class="lp-actions" data-doc="controls"></div>
-      <p class="lp-note" data-doc="history"></p>`;
+      ${status}`;
 
     const el = lookup(root);
-    const total = el('total');
-    let readable = true;
-    let decision = 'pending';
-
+    let signed = false;
+    let applied = false;
+    let flagged = false;
     function render() {
-      const correct = total.validity.valid && total.valueAsNumber === 1250;
-      const released = correct && decision === 'approved';
-      el('source').innerHTML = !readable ? 'Unreadable' : correct ? '$1,250' : '<mark>$1,250</mark>';
-      el('freight').innerHTML = correct ? '<mark>$50</mark>' : '$50';
-      el('copy').disabled = !readable || correct;
-      el('blur').textContent = readable ? 'Simulate unreadable total' : 'Restore source';
-      el('record').textContent = correct ? 'Matched' : 'Check total';
-      el('charge').textContent = { pending: 'Unapproved', review: 'In review', approved: 'Approved', rejected: 'Rejected' }[decision];
-      el('release').textContent = released ? 'Cleared' : 'On hold';
-      el('record').parentElement.className = correct ? 'lp-good' : 'lp-bad';
-      el('charge').parentElement.className = released ? 'lp-good' : decision === 'rejected' ? 'lp-bad' : 'lp-active';
-      el('release').parentElement.className = released ? 'lp-good' : 'lp-bad';
-      el('history').textContent = 'Original record · $1,200' + (correct ? '  /  Corrected total · $1,250' : '');
-      let message;
-      let actions = '';
-      if (!correct) {
-        message = readable ? 'The recorded value must match the invoice. Correct the amount to check the order.'
-          : 'The total is unreadable. Add the two line items and enter the sum manually.';
-      } else if (decision === 'pending') {
-        message = 'The amount matches. The $50 freight charge exceeds the approved order.';
-        actions = button('submit', 'Request freight review', true);
-      } else if (decision === 'review') {
-        message = 'Purchasing task · Approve $50 in freight or request a revised invoice for the kits only.';
-        actions = button('accept', 'Approve $50', true) + button('reject', 'Reject freight');
-      } else {
-        message = released ? 'Purchasing approved $50. The $1,250 invoice now clears both checks.'
-          : 'Purchasing declined freight. Request a revised invoice for $1,200 before release.';
-        actions = button('undo', 'Undo freight decision');
-      }
-      el('status').textContent = message;
-      showActions(el('controls'), actions);
+      const saved = applied ? 60 : 50;
+      const proposed = signed ? 60 : 50;
+      el('graph').innerHTML = `
+        <svg viewBox="0 0 340 120" role="img" aria-label="Recording 18 links to Relay. Catalog credits Ira ${saved} percent and Sol ${100 - saved} percent."
+             fill="#f6f7fa" font-size="14" font-family="system-ui,sans-serif">${creditGraph(saved, applied)}</svg>`;
+      el('draft').setAttribute('aria-pressed', String(!signed));
+      el('signed').setAttribute('aria-pressed', String(signed));
+      el('source').textContent = signed ? 'May 16 · Ira and Sol signed this revision.' : 'May 10 · First draft. Both signatures missing.';
+      el('splits').innerHTML = row('Writer', 'Catalog → Sheet') +
+        ['Ira', 'Sol'].map((name, index) => {
+          const old = index ? 100 - saved : saved;
+          const next = index ? 100 - proposed : proposed;
+          return row(name, old === next ? `${old}% → ${next}%` : `<del>${old}%</del> → <ins>${next}%</ins>`);
+        }).join('') + row('Sheet total', '100%');
+      el('sync').disabled = !signed && !applied;
+      el('sync').textContent = applied ? 'Undo credit change' : 'Apply signed credits';
+      el('hold').disabled = applied;
+      el('hold').textContent = flagged ? 'Remove flag' : 'Flag for review';
+      const inspection = signed ? 'Signed sheet selected.' : 'First sheet selected.';
+      const result = applied ? 'Catalog updated to 60% for Ira and 40% for Sol. Recording 18 stays unchanged.'
+        : flagged ? 'The catalog team must review the conflicting splits. Current credits stay at 50% each.'
+        : signed ? 'Ira gains 10 points and Sol gives up 10. Apply the signed split to clear the conflict.'
+        : 'The first sheet matches the catalog but lacks signatures. Inspect the signed sheet.';
+      el('status').textContent = inspection + ' ' + result;
     }
-    total.addEventListener('input', () => { decision = 'pending'; render(); });
-    root.addEventListener('click', event => {
-      const action = event.target.closest('button')?.dataset.doc;
-      switch (action) {
-        case 'copy': total.value = '1250'; break;
-        case 'blur':
-          readable = !readable;
-          decision = 'pending';
-          total.value = readable ? '1200' : '';
-          break;
-        case 'submit': decision = 'review'; break;
-        case 'accept': decision = 'approved'; break;
-        case 'reject': decision = 'rejected'; break;
-        case 'undo': decision = 'pending'; break;
-        default: return;
-      }
+    el('draft').addEventListener('click', () => { signed = false; render(); });
+    el('signed').addEventListener('click', () => { signed = true; render(); });
+    el('hold').addEventListener('click', () => { flagged = !flagged; render(); });
+    el('sync').addEventListener('click', () => {
+      applied = !applied;
+      flagged = false;
       render();
-      if (action === 'copy' || action === 'blur') total.focus({ preventScroll: true });
+      if (el('sync').disabled) el('signed').focus({ preventScroll: true });
     });
     render();
   }
 
-  function mountAssistant(root) {
+  function continuityTrack(fix) {
+    const resolved = Boolean(fix);
+    return `
+      <g fill="#171e26" stroke="#374452">
+        <rect x="6" y="7" width="146" height="64" rx="4"/>
+        <rect x="188" y="7" width="146" height="64" rx="4"/>
+      </g>
+      <g fill="#b9c5cf" font-family="monospace" font-size="12">
+        <text x="18" y="25">E02 · SCENE 14</text>
+        <text x="200" y="25">E04 · SCENE 03</text>
+      </g>
+      <g stroke="#ffd600" fill="none" stroke-width="2.6">
+        <circle cx="27" cy="48" r="7"/>
+        <path d="M34 48H50V54M44 48V52"/>
+      </g>
+      <text x="59" y="53" font-weight="600">Teo</text>
+      <text x="200" y="53" font-weight="600" fill="${resolved ? '#78e4bf' : '#ff907a'}">${fix === 'rewrite' ? 'Teo' : 'Mara'}</text>
+      <path class="lp-draw" pathLength="1" d="M80 71V91H260V71" stroke="${resolved ? '#78e4bf' : '#ff907a'}" stroke-width="2" fill="none"/>
+      <circle cx="80" cy="91" r="4" fill="#ffd600"/>
+      <circle cx="260" cy="91" r="4" fill="${resolved ? '#78e4bf' : '#ff907a'}"/>
+      <g class="lp-pop lp-late">
+        <path d="M170 81L180 91L170 101L160 91Z" fill="${resolved ? '#78e4bf' : '#ff907a'}"/>
+        <text x="170" y="96" text-anchor="middle" fill="#0b1015" font-weight="700">${resolved ? '✓' : '!'}</text>
+        <text x="170" y="122" text-anchor="middle" font-size="14" font-weight="600">${fix === 'bridge' ? 'E03 · Teo returns the key' : fix === 'rewrite' ? 'E04 · Teo unlocks the door' : 'Missing key handoff'}</text>
+      </g>`;
+  }
+
+  function mountSeries(root) {
     root.innerHTML = `
-      <div class="lp-actions">
-        <label>Request from
-          <select data-doc="role">
-            <option value="employee">US employee</option>
-            <option value="contractor">Contractor</option>
-          </select>
-        </label>
-        <label>Policy library
-          <select data-doc="version">
-            <option value="current">Current</option>
-            <option value="expired">Expired copy only</option>
-            <option value="conflict">Conflicting copies</option>
-          </select>
-        </label>
-        <span class="lp-tag">Scripted answers</span>
-      </div>
       <div class="lp-grid">
         <div class="lp-panel">
-          ${label('Accounts team · Receipt attached')}
-          <h4>The receipt is in. Can I schedule the $720 payment?</h4>
-          <p data-doc="reply" role="status"></p>
-          <div class="lp-actions">${button('ask', 'What proves approval?', true)}</div>
-          <p data-doc="follow" hidden></p>
+          ${label('Continuity assistant · Script review')}
+          <h4>Who has the only key to the boathouse?</h4>
+          <div data-doc="track"></div>
+          <p data-doc="reply"></p>
+          <div class="lp-actions">
+            ${button('inspect', 'Inspect script evidence', true)}
+            ${button('suggest', 'Suggest a fix')}
+          </div>
         </div>
         <div class="lp-paper">
-          ${label('Source inspector · Expenses')}
-          <h4 data-doc="citation"></h4>
-          <p data-doc="excerpt"></p>
-          <p data-doc="scope"></p>
-          <div class="lp-actions">${button('inspect', 'Inspect citation')}</div>
-          <p data-doc="evidence" hidden></p>
+          ${label('Season 01 · Script editor')}
+          <h4>Episode 04 · Scene 03</h4>
+          <p data-doc="current"></p>
+          <div data-doc="evidence" hidden>
+            ${label('Episode 02 · Scene 14 · Locked')}
+            <p>Mara hands Teo <mark>the only boathouse key</mark>. He pockets it.</p>
+            ${label('Episode 03 · Scene 22')}
+            <p data-doc="middle"></p>
+          </div>
+          <div class="lp-actions">
+            ${button('bridge', 'Add handoff in E03')}
+            ${button('rewrite', 'Rewrite E04')}
+            ${button('undo', 'Undo revision')}
+          </div>
         </div>
       </div>
-      <div class="lp-actions">${button('note', 'Prepare review note')}</div>
-      <div class="lp-output" data-doc="memo" role="status" hidden></div>`;
+      ${status}`;
 
     const el = lookup(root);
+    let fix = '';
+    let inspected = false;
+    let suggestion = false;
     function render() {
-      const contractor = el('role').value === 'contractor';
-      const version = el('version').value;
-      const scope = contractor ? 'Contractor' : 'US employee';
-      const valid = !contractor && version === 'current';
-      const source = {
-        current: '2.1 · Current',
-        expired: '1.4 · Expired',
-        conflict: '2.1 and 2.1B · Conflict'
-      }[version];
-      el('citation').textContent = '§ 2.3 / ' + source;
-      el('excerpt').innerHTML = version === 'conflict'
-        ? 'Copy 2.1 sets the threshold at $500. Copy 2.1B lists $1,000. Both claim the same effective date.'
-        : 'Expenses over $500 require <mark>written manager sign-off</mark> before payout can be scheduled.';
-      el('scope').textContent = 'Coverage · US employees only';
-      el('reply').textContent = contractor ? 'This policy covers employees only. Ask the owner for the contractor terms.'
-        : version === 'expired' ? 'The only available policy has expired. Ask the owner for a current copy.'
-        : version === 'conflict' ? 'The sources disagree on the threshold. Pause until the policy owner resolves the conflict.'
-        : 'Wait for written manager approval under § 2.3. The file contains only a receipt.';
-      el('reply').classList.toggle('lp-bad', !valid);
-      const question = contractor ? 'Which current terms cover contractor expenses?'
-        : version === 'expired' ? 'Which approved version replaced policy 1.4?'
-        : version === 'conflict' ? 'Which threshold governs this request?'
-        : 'Where is the written sign-off for this $720 expense?';
-      el('evidence').textContent = valid ? 'Request record · $720 exceeds $500. The attachments include one receipt and no written sign-off.'
-        : 'Source check · This copy cannot establish authority to release the payment.';
-      el('follow').textContent = valid ? 'Look for a dated manager approval tied to this request and amount. Verify the signer before scheduling payment.'
-        : 'Ask the policy owner · ' + question;
-      el('memo').textContent = `Review note · ${scope} · $720 · Expenses § 2.3 / ${source}. ${question}`;
-      for (const [control, detail, open, close] of [
-        ['ask', 'follow', valid ? 'What proves approval?' : 'What should I ask?', 'Hide follow-up'],
-        ['inspect', 'evidence', 'Inspect citation', 'Hide citation details'],
-        ['note', 'memo', 'Prepare review note', 'Hide review note']
-      ]) {
-        const expanded = !el(detail).hidden;
-        el(control).textContent = expanded ? close : open;
-        el(control).setAttribute('aria-expanded', String(expanded));
-      }
+      const bridge = fix === 'bridge';
+      const rewrite = fix === 'rewrite';
+      const trace = bridge ? 'Teo gives Mara the key in episode 3.' : rewrite ? 'Teo keeps the key through episode 4.' : 'Teo has the key in episode 2. Mara uses it in episode 4 without a handoff.';
+      el('track').innerHTML = `
+        <svg viewBox="0 0 340 132" role="img" aria-label="${trace}" fill="#f6f7fa" font-size="15" font-family="system-ui,sans-serif">
+          ${continuityTrack(fix)}
+        </svg>`;
+      el('current').innerHTML = `${rewrite ? '<del>Mara</del> <ins>Teo</ins>' : '<mark>Mara</mark>'} unlocks the boathouse and slips inside.`;
+      el('middle').innerHTML = 'Teo meets Mara on the pier.' + (bridge ? ' <ins>He presses the key into her palm.</ins>' : '');
+      el('evidence').hidden = !inspected;
+      el('inspect').setAttribute('aria-expanded', String(inspected));
+      el('inspect').textContent = inspected ? 'Hide script evidence' : 'Inspect script evidence';
+      el('reply').textContent = suggestion
+        ? 'Keep Mara at the door by adding a handoff on the pier, or give Teo the entrance in episode 4.'
+        : trace;
+      el('suggest').textContent = suggestion ? 'Show key history' : 'Suggest a fix';
+      el('bridge').setAttribute('aria-pressed', String(bridge));
+      el('rewrite').setAttribute('aria-pressed', String(rewrite));
+      el('undo').hidden = !fix;
+      const outcome = fix ? 'Continuity restored. ' + trace : 'One conflict · The script skips the transfer.';
+      const detail = inspected ? ' Evidence open for episodes 2 and 3.' : '';
+      el('status').textContent = outcome + detail + (suggestion ? ' Two alternatives available.' : '');
     }
-    root.addEventListener('change', () => {
-      for (const id of ['follow', 'evidence', 'memo']) el(id).hidden = true;
-      render();
-    });
-    root.addEventListener('click', event => {
-      const action = event.target.closest('button')?.dataset.doc;
-      const detail = { ask: 'follow', inspect: 'evidence', note: 'memo' }[action];
-      if (!detail) return;
-      el(detail).hidden = !el(detail).hidden;
-      render();
-    });
+    el('inspect').addEventListener('click', () => { inspected = !inspected; render(); });
+    el('suggest').addEventListener('click', () => { suggestion = !suggestion; render(); });
+    for (const id of ['bridge', 'rewrite', 'undo']) {
+      el(id).addEventListener('click', () => {
+        fix = id === 'undo' ? '' : id;
+        suggestion = false;
+        inspected = true;
+        render();
+        if (!fix) el('bridge').focus({ preventScroll: true });
+      });
+    }
     render();
   }
 
   Object.assign(globalThis.LEOPortfolio ||= {}, {
     compare: {
-      title: 'Intelligent document comparison',
-      summary: 'Trace a change in contract language to a new renewal deadline.',
-      preview: `
-        <svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
-          <g fill="#f6f7fa">
-            <path d="M8 6H139L154 21V95H8Z"/>
-            <path d="M186 6H317L332 21V95H186Z"/>
-          </g>
-          <path fill="#cbd4db" d="M139 6V21H154ZM317 6V21H332Z"/>
-          <g font-family="monospace" font-size="12" fill="#42505d">
-            <text x="19" y="24">§ 8.2 · SIGNED</text>
-            <text x="197" y="24">§ 9.2 · DRAFT</text>
-          </g>
-          <path d="M19 32H143M197 32H321" stroke="#c2cbd1"/>
-          <g font-family="Georgia,serif" font-size="15" fill="#151d24">
-            <text x="19" y="49">Renewal notice</text>
-            <text x="197" y="49">Renewal notice</text>
-            <rect x="18" y="56" width="82" height="26" rx="2" fill="#ff907a" fill-opacity=".48"/>
-            <text x="24" y="75" font-size="19" font-weight="bold">30 days</text>
-            <path class="lp-draw" pathLength="1" stroke="#af3829" stroke-width="2" d="M21 69H97"/>
-            <g class="lp-pop lp-late">
-              <rect x="196" y="56" width="82" height="26" rx="2" fill="#78e4bf" fill-opacity=".6"/>
-              <text x="202" y="75" font-size="19" font-weight="bold">60 days</text>
-              <path stroke="#1f795b" stroke-width="2" d="M196 82H278"/>
-            </g>
-          </g>
-          <path class="lp-draw" pathLength="1" d="M160 52H179L173 46M179 52L173 58" stroke="#ffd600" fill="none" stroke-width="2"/>
-          <g font-family="system-ui,sans-serif" font-size="14" font-weight="600">
-            <text x="8" y="120" fill="#b9c5cf">Cutoff</text>
-            <text x="92" y="120" fill="#f6f7fa">May 31</text>
-            <path class="lp-draw lp-late" pathLength="1" d="M151 115H268L262 110M268 115L262 120" stroke="#ffd600" stroke-width="1.5" fill="none"/>
-            <text x="332" y="120" text-anchor="end" fill="#ffd600">May 1</text>
-          </g>
-        </svg>`,
-      mount: mountComparison
+      title: 'Acquisition Intelligence',
+      summary: 'Compare license clauses and update the closing checklist.',
+      preview: dealPreview,
+      mount: mountDeal
     },
     validate: {
-      title: 'Data extraction & validation',
-      summary: 'Match invoice totals and flag charges outside the purchase order.',
-      preview: `
-        <svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
-          <path d="M8 6H170V120L161 125L152 120L143 125L134 120L125 125L116 120L107 125L98 120L89 125L80 120L71 125L62 120L53 125L44 120L35 125L26 120L17 125L8 120Z" fill="#f6f7fa"/>
-          <g font-family="system-ui,sans-serif" fill="#171e26" font-size="13">
-            <text x="19" y="25" font-weight="700" font-size="15">Invoice 204</text>
-            <path d="M19 33H159M19 89H159" stroke="#acb9c5" stroke-dasharray="3 2"/>
-            <text x="19" y="51">5 kits</text>
-            <text x="158" y="51" text-anchor="end">$1,200</text>
-            <rect x="15" y="59" width="148" height="23" rx="2" fill="#ffd600" fill-opacity=".53"/>
-            <text x="19" y="75">Freight</text>
-            <text x="158" y="75" text-anchor="end" font-weight="700">$50</text>
-            <text x="19" y="109" font-weight="600">Total</text>
-            <text x="158" y="109" text-anchor="end" font-weight="700" font-size="15">$1,250</text>
-          </g>
-          <path class="lp-scan" d="M9 12H169" stroke="#ffd600" stroke-width="2"/>
-          <rect x="197" y="7" width="135" height="44" rx="4" fill="#171e26" stroke="#374452"/>
-          <text x="209" y="24" fill="#b9c5cf" font-size="12" font-family="monospace">PO 771</text>
-          <text x="209" y="42" fill="#f6f7fa" font-size="15" font-weight="600">$1,200</text>
-          <path class="lp-draw" pathLength="1" d="M297 30L303 36L319 20" fill="none" stroke="#78e4bf" stroke-width="2.5"/>
-          <path class="lp-draw lp-late" pathLength="1" d="M165 70H182Q186 70 186 74V87Q186 91 190 91H199" fill="none" stroke="#ffd600" stroke-width="1.6"/>
-          <g class="lp-pop lp-late">
-            <rect x="197" y="60" width="135" height="65" rx="4" fill="#171e26" stroke="#ff907a"/>
-            <text x="209" y="78" fill="#ff907a" font-family="monospace" font-size="12">UNAPPROVED</text>
-            <text x="209" y="106" fill="#f6f7fa" font-size="22" font-weight="600">$50</text>
-            <text x="258" y="105" fill="#b9c5cf" font-size="13">freight</text>
-          </g>
-        </svg>`,
-      mount: mountInvoice
+      title: 'Catalog Intelligence',
+      summary: 'Map recordings to compositions and reconcile writer credits.',
+      preview: preview(creditGraph(50, false)),
+      mount: mountCatalog
     },
     assistant: {
-      title: 'Custom AI assistants',
-      summary: 'Check an answer against the policy that supports it.',
-      preview: `
-        <svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
-          <g font-family="system-ui,sans-serif">
-            <path d="M121 5H325Q332 5 332 12V39L322 34H121Q114 34 114 27V12Q114 5 121 5Z" fill="#26323e" stroke="#46596b"/>
-            <text x="128" y="24" fill="#f6f7fa" font-size="14">Can I schedule the $720?</text>
-            <g class="lp-pop">
-              <rect x="8" y="43" width="284" height="47" rx="5" fill="#171e26" stroke="#374452"/>
-              <path d="M20 61H26M20 66H31M20 71H26" stroke="#ffd600" stroke-width="2.5"/>
-              <text x="43" y="63" fill="#f6f7fa" font-size="14" font-weight="600">Wait for written approval.</text>
-              <text x="43" y="80" fill="#b9c5cf" font-size="13">Only the receipt is on file.</text>
-              <text x="255" y="62" fill="#78e4bf" font-size="13" font-family="monospace">[1]</text>
-            </g>
-            <path class="lp-draw lp-late" pathLength="1" d="M266 68V88Q266 93 261 93H204Q199 93 199 99V111" fill="none" stroke="#78e4bf" stroke-width="1.5"/>
-            <g class="lp-pop lp-late">
-              <rect x="8" y="99" width="324" height="28" rx="3" fill="#f6f7fa"/>
-              <text x="17" y="118" font-size="13" font-weight="600" fill="#171e26">Expenses § 2.3</text>
-              <rect x="124" y="104" width="196" height="18" rx="2" fill="#78e4bf" fill-opacity=".47"/>
-              <text x="130" y="118" font-size="13" fill="#171e26">Over $500 · Manager sign-off</text>
-            </g>
-          </g>
-        </svg>`,
-      mount: mountAssistant
+      title: 'Series Continuity',
+      summary: 'Trace a missing prop through the scripts and fix the handoff.',
+      preview: preview(continuityTrack('')),
+      mount: mountSeries
     }
   });
 })();

@@ -4,6 +4,14 @@ Built from a copy of `LEO-Threshold` (`001.jpg` reference) with `LEO-60.mp4` as 
 
 ## Current preview
 
+- 2026-12-30 10:22 EST. Approved for push. The 14 interactive tools now appear under seven tasks. Verified both generated pages against the local preview. Next, confirm the remote commit and public pages.
+
+- 2026-12-30 10:16 EST. Grouped the local portfolio by task. Checked seven links at 1440 and 390 pixels, all 14 cards on desktop and one per group on mobile. Preserved product links. Next, review the local preview. No commit or publication.
+
+- 2026-12-30 09:55 EST. Local industry portfolio. 14 interactive scenarios checked at 1440 and 390 pixels. Reviewed inline controls, reset, saved links and the previous cached layout. The local preview awaits content and visual review. No commit or publication.
+
+- 2026-12-30 09:51 EST. Local portfolio review. The same 14 tools now form seven sector pairs in Beyond Legal, with ten also indexed by capability. Generator updated. Next: check interactions and saved links in a private browser. No release.
+
 - 2026-12-30 09:15 EST. All 14 portfolio tools now show animated previews and expand within the page. Verified keyboard, reduced motion, phone and desktop interactions. Verify the inline cards on the public site after deployment.
 
 - 2026-12-30 09:06 EST. Added 14 interactive examples to Capabilities and Beyond Legal. Checked the example controls and mobile layout. Verify public pages and scripts after deployment.

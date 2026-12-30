@@ -45,15 +45,48 @@
     for (const sheet of document.querySelectorAll('link[rel="stylesheet"]')) {
       const url = new URL(sheet.href);
       if (/\/(style|portfolio)\.css$/.test(url.pathname)) {
-        url.searchParams.set('v', 'inline3');
+        url.searchParams.set('v', 'tools1');
         sheet.href = url.href;
       }
     }
   }
 
+  // A previously cached page has different categories, task labels and module lists.
+  // Fetch the matching document once, keeping existing query values and bookmarks.
+  const page = new URL(location.href);
+  if (page.protocol.startsWith('http') && document.querySelector('.lp-card:not([data-slug]), .sector-nav') &&
+      page.searchParams.get('portfolio') !== 'tools1') {
+    page.searchParams.set('portfolio', 'tools1');
+    location.replace(page.href);
+    return;
+  }
+
   const controls = new Map();
   const mounted = new Set();
   let current;
+
+  // Use native section links so the entire collection is available without JS.
+  const nav = document.querySelector('.tool-nav');
+  if (nav) {
+    const links = Array.from(nav.querySelectorAll('a'));
+    const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+    let active;
+    function markSection() {
+      const edge = nav.getBoundingClientRect().bottom + innerHeight * .25;
+      const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= edge);
+      const next = links[Math.max(0, index)];
+      if (next === active) return;
+      active?.removeAttribute('aria-current');
+      active = next;
+      active.setAttribute('aria-current', 'location');
+      if (nav.scrollWidth > nav.clientWidth) {
+        nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+      }
+    }
+    window.addEventListener('scroll', markSection, {passive: true});
+    window.addEventListener('resize', markSection);
+    markSection();
+  }
 
   // Run the miniature when it first comes into view, including inside a reopened capability.
   const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
@@ -81,7 +114,7 @@
     const previous = current;
     hide(previous);
     current = null;
-    const parent = previous.card.closest('details')?.id || 'applications';
+    const parent = previous.card.closest('details, .lp-tool-group')?.id || 'applications';
     history.replaceState(null, '', '#' + parent);
     previous.control.focus({preventScroll: true});
     previous.card.scrollIntoView({behavior: 'instant', block: 'nearest'});
@@ -97,9 +130,9 @@
     item.card.classList.add('is-expanded');
     item.control.setAttribute('aria-expanded', 'true');
     if (fromLink) item.panel.focus({preventScroll: true});
-    // Keep the selected preview in sight, while revealing the controls below it.
-    const anchor = fromLink && window.matchMedia('(min-width: 731px)').matches
-      ? item.panel : item.card;
+    // On a phone the card collapses to its title. Larger previews would push
+    // the actual controls below the fold, so bring the task itself into view.
+    const anchor = window.matchMedia('(min-width: 731px)').matches ? item.panel : item.card;
     anchor.scrollIntoView({behavior: 'instant', block: 'start'});
   }
 
@@ -107,12 +140,26 @@
     const id = control.dataset.example;
     const card = control.closest('.lp-card');
     const panel = document.getElementById(control.getAttribute('aria-controls'));
+    const product = globalThis.LEOPortfolio?.[id];
+    if (!product || !panel) continue;
+    if (!card.dataset.slug) {
+      // Offline copies may still contain the previous product summaries.
+      const plus = control.querySelector('.lp-plus');
+      control.replaceChildren(product.title, plus);
+      card.querySelector('.lp-headline p').textContent = product.summary;
+      card.querySelector('.lp-preview').innerHTML = product.preview;
+      card.querySelector('.lp-kicker')?.remove();
+      panel.querySelector('.lp-rail h3').textContent = product.title;
+      panel.setAttribute('aria-label', product.title);
+      panel.querySelector('.lp-collapse').setAttribute('aria-label', 'Collapse ' + product.title);
+    }
     const item = {id, control, card, panel};
+    const hash = card.dataset.slug ? '#' + card.dataset.slug : '#example-' + id;
     controls.set('#example-' + id, item);
+    controls.set(hash, item);
     if (observer) observer.observe(card);
     control.addEventListener('click', () => {
       if (current === item) return fold();
-      const hash = '#example-' + id;
       if (current) history.replaceState(null, '', hash);
       else history.pushState(null, '', hash);
       show(item);
@@ -121,8 +168,21 @@
     panel.querySelector('.lp-reset').addEventListener('click', () => mount(item));
   }
 
-  // Preserve bookmarked tools and Back/Forward, including cross-page industry links.
+  // Old group bookmarks follow the first tool from that group.
+  const previousGroups = new Map([
+    ['#technology', 'evaluation'], ['#finance', 'compare'], ['#fashion', 'release'],
+    ['#music', 'validate'], ['#publishing', 'knowledge'], ['#television', 'assistant'],
+    ['#cinema', 'case']
+  ]);
   function sync() {
+    const oldKey = previousGroups.get(location.hash);
+    if (nav && oldKey) {
+      const group = controls.get('#example-' + oldKey)?.card.closest('.lp-tool-group');
+      if (group) {
+        history.replaceState(null, '', '#' + group.id);
+        if (!current) group.scrollIntoView({behavior: 'instant', block: 'start'});
+      }
+    }
     const item = controls.get(location.hash);
     if (item) {
       show(item, true);
@@ -130,7 +190,11 @@
       const previous = current;
       hide(previous);
       current = null;
-      if (!location.hash || location.hash === '#' + (previous.card.closest('details')?.id || 'applications')) {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target?.matches('.lp-tool-group')) {
+        // Collapsing an earlier panel changes the destination's position.
+        target.scrollIntoView({behavior: 'instant', block: 'start'});
+      } else if (!location.hash || location.hash === '#' + (previous.card.closest('details')?.id || 'applications')) {
         previous.control.focus({preventScroll: true});
         previous.card.scrollIntoView({behavior: 'instant', block: 'nearest'});
       }

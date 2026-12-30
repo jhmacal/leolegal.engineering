@@ -137,53 +137,64 @@ const homeBody = `
   <div class="pic">${photo('14', 'Overhead view of colleagues walking across a geometric yellow-and-black floor')}</div>
 </section>`;
 
-// Use the same data for static previews and interactive examples.
+// A product has one implementation, even when it appears in both indexes.
+const capabilityModules = ['documents', 'operations', 'oversight'];
 const portfolioScripts = {
-  capabilities: ['documents', 'operations', 'oversight'],
-  'beyond-legal': ['industry']
+  capabilities: capabilityModules,
+  'beyond-legal': [...capabilityModules, 'industry']
 };
-for (const moduleName of Object.values(portfolioScripts).flat()) {
+for (const moduleName of portfolioScripts['beyond-legal']) {
   require('./portfolio-' + moduleName + '.js');
 }
 const examples = globalThis.LEOPortfolio;
-const industryNames = {
-  dispatch: 'Custom Business Tools',
-  knowledge: 'Data, Documentation & Knowledge Systems',
-  booking: 'Digital Products & Experiences',
-  story: 'Creative Technology & Production'
-};
-const exampleTasks = {
-  routing: 'Route a vendor renewal',
-  compare: 'Check the renewal deadline',
-  validate: 'Reconcile invoice 204',
-  assistant: 'Verify a payment request',
-  dashboard: 'Find unassigned requests',
-  case: 'Check for a duplicate',
-  files: 'Resolve a filename conflict',
-  evaluation: 'Choose a candidate for a pilot',
-  release: 'Review a draft for release',
-  training: 'Correct a payout promise',
-  dispatch: 'Schedule a repair',
-  knowledge: 'Trace a policy change',
-  booking: 'Reserve three seats',
-  story: 'Fit a 12 second brief'
+const toolGroups = [
+  ['document-review', 'Review', 'Document review', ['compare', 'training']],
+  ['validation', 'Verify', 'Data validation', ['validate', 'assistant']],
+  ['comparison', 'Compare', 'Side-by-side comparison', ['evaluation', 'case']],
+  ['simulation', 'Simulate', 'Scenario simulation', ['dashboard', 'dispatch']],
+  ['rights', 'Clear rights', 'Rights clearance', ['knowledge', 'release']],
+  ['scheduling', 'Schedule', 'Scheduling', ['routing', 'files']],
+  ['timelines', 'Edit', 'Timeline editing', ['booking', 'story']]
+];
+// Keep the original keys for saved links. Show the product's name in new URLs.
+const productLabels = {
+  evaluation: ['Model evaluation', 'Choose a model for a pilot'],
+  dispatch: ['Network simulation', 'Restore service after an outage'],
+  compare: ['Document comparison', 'Check which consents the deal needs'],
+  dashboard: ['Internal dashboard', 'Test a portfolio against a market shock'],
+  release: ['Campaign approvals', 'Review a campaign for launch'],
+  files: ['Desktop & web applications', 'Set the runway order'],
+  validate: ['Data extraction & validation', 'Resolve a conflict in the credits'],
+  routing: ['Tour logistics', 'Plan the next tour stop'],
+  knowledge: ['International licensing', 'Build a rights package'],
+  training: ['Editorial review', 'Check an AI critique against the manuscript'],
+  assistant: ['Custom AI assistant', 'Trace a continuity error'],
+  booking: ['Broadcast timing', 'Keep the show on schedule'],
+  case: ['Intake & case management', 'Shortlist a pair for a scene'],
+  story: ['Postproduction', 'Check the cut for sync changes']
 };
 const capabilitiesExamples = {
-  workflows: ['routing'],
-  'business-tools': ['compare', 'validate', 'assistant', 'dashboard', 'case', 'files'],
-  'ai-strategy': ['evaluation', 'release'],
-  training: ['training']
+  workflows: ['Tour planning', ['routing']],
+  'business-tools': ['Product portfolio', ['compare', 'validate', 'assistant', 'dashboard', 'case', 'files']],
+  'ai-strategy': ['Model testing and human review', ['evaluation', 'release']],
+  training: ['An editorial exercise', ['training']]
 };
+const listed = toolGroups.flatMap(([, , , ids]) => ids);
+if (new Set(listed).size !== listed.length || listed.length !== Object.keys(examples).length ||
+    listed.some(id => !productLabels[id] || typeof examples[id]?.mount !== 'function')) {
+  throw new Error('Every portfolio tool needs one group, a task and an interactive workspace.');
+}
 const escapeText = s => s.replace(/&(?!(?:amp|quot|lt|gt|#39);)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function portfolio(ids, label) {
+function portfolio(label, ids, groupId) {
   const cards = ids.map(id => {
     const { title, summary, preview } = examples[id];
     const name = escapeText(title);
-    const category = industryNames[id];
-    return `<article class="lp-card" data-product="${id}">
+    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const [category, task] = productLabels[id];
+    return `<article class="lp-card" data-product="${id}" data-slug="${slug}">
           <div class="lp-headline">
-            ${category ? '<div class="lp-kicker">' + escapeText(category) + '</div>' : ''}
+            <div class="lp-kicker">${escapeText(category)}</div>
             <h3><button type="button" class="lp-toggle" data-example="${id}" aria-expanded="false" aria-controls="panel-${id}" aria-describedby="description-${id}">${name}<span class="lp-plus" aria-hidden="true"></span></button></h3>
             <p id="description-${id}">${escapeText(summary)}</p>
           </div>
@@ -191,15 +202,16 @@ function portfolio(ids, label) {
         </article>
         <section class="lp-stage" id="panel-${id}" aria-label="${name}" tabindex="-1" hidden>
           <div class="lp-rail">
-            <h3>${exampleTasks[id]}</h3>
+            <h3><span>${name}</span>${escapeText(task)}</h3>
             <button type="button" class="lp-reset">Reset</button>
             <button type="button" class="lp-collapse" aria-label="Collapse ${name}"><span aria-hidden="true"></span></button>
           </div>
           <div class="lp-body"></div>
         </section>`;
   });
-  return `<section class="lp-section" aria-label="${escapeText(label)}">
-      <div class="lp-intro"><h3>${escapeText(label)}</h3><span>Interactive · Sample data</span></div>
+  const heading = groupId ? 'h2' : 'h3';
+  return `<section class="lp-section${groupId ? ' lp-tool-group' : ''}"${groupId ? ' id="' + groupId + '"' : ''} aria-label="${escapeText(label)}">
+      <div class="lp-intro"><${heading}>${escapeText(label)}</${heading}>${groupId ? '' : '<span>Interactive · Sample data</span>'}</div>
       <div class="lp-cards lp-count-${ids.length}">
         ${cards.join('\n        ')}
       </div>
@@ -209,10 +221,11 @@ function portfolio(ids, label) {
 
 
 function portfolioIncludes(page) {
+  const version = 'tools1';
   return [
-    '<link rel="stylesheet" href="portfolio.css?v=2">',
-    ...portfolioScripts[page].map(name => '<script defer src="portfolio-' + name + '.js?v=2"></script>'),
-    '<script defer src="portfolio.js?v=3"></script>'
+    `<link rel="stylesheet" href="portfolio.css?v=${version}">`,
+    ...portfolioScripts[page].map(name => `<script defer src="portfolio-${name}.js?v=${version}"></script>`),
+    `<script defer src="portfolio.js?v=${version}"></script>`
   ].join('\n  ');
 }
 
@@ -269,7 +282,8 @@ ${filmHeader('review', 'A reviewer examines a document grid, and a passage light
         </div>
       </div>
     </div>`}
-    ${portfolio(capabilitiesExamples[c.id], c.id === 'business-tools' ? 'Explore six tools' : c.id === 'ai-strategy' ? 'Evaluate and oversee AI' : c.id === 'training' ? 'Practice a payout review' : 'Follow a renewal request')}
+    ${portfolio(...capabilitiesExamples[c.id])}
+    ${c.id === 'business-tools' ? link(`Browse all ${listed.length} tools`, 'beyond-legal.html#applications', 'white') : ''}
   </details>`).join('\n  ')}
 </section>
 <section class="close-band">
@@ -282,63 +296,15 @@ ${filmHeader('review', 'A reviewer examines a document grid, and a passage light
 const beyondBody = `
 ${filmHeader('industries', 'A circuit board, trading desk, dress fitting, sound mixer and gallery projection.', 'Beyond Legal',
   'Intelligence has more than<br><em>one application.</em>',
-  'We apply the same expertise to business operations, information systems, digital products and creative projects.', true)}
-<section class="light pad beyond-offerings" id="applications">
-  ${tag('Applications')}
-  ${portfolio(Object.keys(industryNames), 'Technology across industries')}
-</section>
-<section class="pad beyond-sectors">
-  <div class="section-intro">
-    ${tag('Across industries')}
-    <h2>Across industries.</h2>
-    <p class="honesty-note">Explore a related example for each industry.</p>
+  'Review a document, simulate an outage or edit a timeline. Each tool uses sample data.', true)}
+<section class="light product-index" id="applications" aria-label="Product portfolio">
+  <div class="tool-nav" role="navigation" aria-label="Browse tools by task">
+    ${toolGroups.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('\n    ')}
   </div>
-  <div class="table-wrap">
-    <table class="sector-table">
-      <thead>
-        <tr>
-          <th scope="col">Sector / workflow</th>
-          <th scope="col">Input</th>
-          <th scope="col">Automation or tool</th>
-          <th scope="col">Human decision</th>
-          <th scope="col">Output</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row"><a class="lp-related" href="capabilities.html#example-routing">Small business operations</a></th>
-          <td>Customer inquiries</td>
-          <td>Extract details, categorize and route requests</td>
-          <td>Resolve unclear or sensitive cases</td>
-          <td>Organized request queue</td>
-        </tr>
-        <tr>
-          <th scope="row"><a class="lp-related" href="capabilities.html#example-compare">Professional services</a></th>
-          <td>Documents, emails, policies</td>
-          <td>Compare versions, check completeness, assemble review materials</td>
-          <td>Approve conclusions or communications</td>
-          <td>Traceable review packet</td>
-        </tr>
-        <tr>
-          <th scope="row"><a class="lp-related" href="#example-dispatch">Healthcare administration</a></th>
-          <td>Synthetic scheduling or administrative intake</td>
-          <td>Organize records and route follow-up tasks</td>
-          <td>Qualified staff handle care or sensitive decisions</td>
-          <td>Administrative queue</td>
-        </tr>
-        <tr>
-          <th scope="row"><a class="lp-related" href="#example-story">Creative teams</a></th>
-          <td>Project brief, scripts, image references</td>
-          <td>Organize assets, compare versions, prototype interactions</td>
-          <td>Creative director approves story/design</td>
-          <td>Production-ready handoff</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  ${toolGroups.map(([id, , label, ids]) => portfolio(label, ids, id)).join('\n  ')}
 </section>
-<section class="close-band light">
-  <p class="close-statement">Different work. Same principle: understand the people and the process, build the right tool, and verify the result.</p>
+<section class="close-band">
+  <h2>How we build your tools.</h2>
   ${link('Explore our approach', 'approach.html')}
 </section>`;
 
@@ -546,7 +512,7 @@ const pages = [
   {
     file: 'beyond-legal',
     title: 'Beyond Legal',
-    description: 'Custom business tools, knowledge systems, digital products and creative technology across industries.',
+    description: `Try ${listed.length} interactive tools for document review, data validation, comparison, simulation, rights clearance, scheduling and timeline editing.`,
     canonical: 'https://leolegal.engineering/beyond-legal.html',
     extraHead: '',
     film: true,
