@@ -35,6 +35,50 @@ if (navToggle && nav) {
   });
 }
 
+/* Contact */
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  const send = contactForm.querySelector('button[type="submit"]');
+  const status = contactForm.querySelector('output');
+  const controls = contactForm.querySelectorAll('input, select, textarea, button');
+
+  contactForm.addEventListener('input', () => {
+    status.textContent = '';
+  });
+
+  contactForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (send.disabled) return;
+
+    const body = new FormData(contactForm);
+    controls.forEach(control => { control.disabled = true; });
+    status.textContent = 'Sending your inquiry…';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch(contactForm.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body,
+        redirect: 'error',
+        signal: controller.signal
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok === false || result.error || result.errors?.length) {
+        status.textContent = "We couldn't send your inquiry. Please check your entries and try again.";
+        return;
+      }
+      contactForm.reset();
+      status.textContent = 'Your inquiry was sent.';
+    } catch {
+      status.textContent = "We couldn't confirm your submission. Please check your connection and try again.";
+    } finally {
+      clearTimeout(timeout);
+      controls.forEach(control => { control.disabled = false; });
+    }
+  });
+}
+
 /* Full-bleed background hero video (LEO-60.mp4) */
 const heroVideo = document.getElementById('heroVideo');
 const heroFallback = document.getElementById('heroFallback');
@@ -93,190 +137,359 @@ if (heroVideo) {
   }
 }
 
-/* Fullscreen film dialog */
-const dialog = document.getElementById('film');
-const modalVideo = dialog ? dialog.querySelector('video') : null;
-const after = document.getElementById('after');
-const modalError = document.getElementById('error');
-const openers = [document.getElementById('watch')].filter(Boolean);
-const closeBtn = document.getElementById('closeFilm');
-const replayBtn = document.getElementById('replay');
-let lastOpener = null;
-
-if (dialog && modalVideo) {
-  const openFilm = trigger => {
-    lastOpener = trigger || null;
-    if (heroVideo && !heroVideo.paused) heroVideo.pause();
-    if (after) after.hidden = true;
-    if (modalError) modalError.hidden = true;
-    dialog.showModal();
-    try { modalVideo.currentTime = 0; } catch {}
-    modalVideo.play().catch(() => {});
-    if (closeBtn) closeBtn.focus();
-  };
-
-  const closeFilm = () => {
-    modalVideo.pause();
-    if (dialog.open) dialog.close();
-  };
-
-  openers.forEach(btn => btn.addEventListener('click', () => openFilm(btn)));
-  if (closeBtn) closeBtn.addEventListener('click', closeFilm);
-  if (replayBtn) {
-    replayBtn.addEventListener('click', () => {
-      if (after) after.hidden = true;
-      modalVideo.currentTime = 0;
-      modalVideo.play().catch(() => {});
-    });
-  }
-
-  modalVideo.addEventListener('ended', () => {
-    if (after) after.hidden = false;
-  });
-  modalVideo.addEventListener('error', () => {
-    if (modalError) modalError.hidden = false;
-  });
-
-  dialog.addEventListener('close', () => {
-    modalVideo.pause();
-    if (lastOpener) lastOpener.focus();
-  });
-  dialog.addEventListener('click', e => {
-    if (e.target === dialog) closeFilm();
-  });
-}
-
-/* Open matching capability accordion from URL hash */
+/* Open matching capability accordion from URL hash & handle legacy #beyond redirect */
 const openHashDetails = () => {
-  if (!window.location.hash) return;
-  const target = document.getElementById(window.location.hash.slice(1));
+  const hash = window.location.hash;
+  if (!hash) return;
+  if (document.body.classList.contains('page-capabilities') && hash === '#beyond') {
+    window.location.replace('beyond-legal.html');
+    return;
+  }
+  const target = document.getElementById(hash.slice(1));
   if (target && target.tagName === 'DETAILS') {
     target.open = true;
+    target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
   }
 };
 openHashDetails();
 window.addEventListener('hashchange', openHashDetails);
 
-/* Scroll reveal for approach steps and editorial blocks */
-const revealItems = document.querySelectorAll('.step');
-if (revealItems.length) {
-  if (!reducedMotion && 'IntersectionObserver' in window) {
-    revealItems.forEach(el => el.classList.add('reveal-pending'));
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          entry.target.classList.remove('reveal-pending');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.16 });
-    revealItems.forEach(el => io.observe(el));
-  }
+/* Capabilities: inline synthetic sample toggles */
+document.querySelectorAll('[data-sample-toggle]').forEach(btn => {
+  const targetId = btn.getAttribute('data-sample-toggle');
+  const panel = targetId ? document.getElementById(targetId) : null;
+  if (!panel) return;
+  const openLabel = btn.textContent.trim();
+  btn.addEventListener('click', () => {
+    const willOpen = panel.hidden;
+    panel.hidden = !willOpen;
+    btn.setAttribute('aria-expanded', String(willOpen));
+    btn.textContent = willOpen ? 'Hide example' : openLabel;
+  });
+});
+
+/* Capabilities: Team Training self-check */
+const trainFeedback = document.getElementById('trainFeedback');
+const trainButtons = document.querySelectorAll('[data-train-choice]');
+if (trainFeedback && trainButtons.length) {
+  trainButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const choice = btn.getAttribute('data-train-choice');
+      trainButtons.forEach(b => b.classList.toggle('is-active', b === btn));
+      trainFeedback.hidden = false;
+      if (choice === 'flag') {
+        trainFeedback.className = 'sample-feedback is-ok';
+        trainFeedback.textContent = 'Source verified: $720 exceeds the $500 threshold in Policy §2.3, so the reply must be held for written manager sign-off before sending.';
+      } else {
+        trainFeedback.className = 'sample-feedback is-warn';
+        trainFeedback.textContent = 'Policy conflict missed: approving the draft would promise payout on a $720 expense without the written manager sign-off required by Policy §2.3.';
+      }
+    });
+  });
 }
 
-/* Contact draft form (local browser storage until backend endpoint is connected) */
-const briefForm = document.getElementById('brief');
-if (briefForm) {
-  const storageKey = 'leo-contact-draft-v1';
-  const out = briefForm.querySelector('output');
-  const clearBtn = document.getElementById('clearDraft');
-  const params = new URLSearchParams(window.location.search);
-  const topicLabels = {
-    evaluation: 'AI evaluation',
-    workflows: 'Workflow design',
-    training: 'Team training',
-    governance: 'AI governance',
-    beyond: 'Beyond Legal'
+/* Capabilities: AI Governance expired-source control */
+const govConfirm = document.getElementById('govConfirm');
+const govReset = document.getElementById('govReset');
+const govStatus = document.getElementById('govStatus');
+const govSource = document.getElementById('govSource');
+const govAction = document.getElementById('govAction');
+if (govConfirm && govReset && govStatus && govSource && govAction) {
+  govConfirm.addEventListener('click', () => {
+    govStatus.className = 'status-badge status-ok';
+    govStatus.textContent = 'Verified — Ready for reviewer release';
+    govSource.textContent = 'Policy v2.1 (Current — confirmed by reviewer)';
+    govAction.textContent = 'Source check passed. Draft unlocked for standard review.';
+    govConfirm.hidden = true;
+    govReset.hidden = false;
+  });
+  govReset.addEventListener('click', () => {
+    govStatus.className = 'status-badge status-flag';
+    govStatus.textContent = 'Blocked — Expired source';
+    govSource.textContent = 'Policy v1.4 (Expired — superseded by v2.1)';
+    govAction.textContent = 'Reviewer must verify and link the current source before release.';
+    govConfirm.hidden = false;
+    govReset.hidden = true;
+  });
+}
+
+/* Beyond Legal: synthetic queue filter & review action */
+const queueDemo = document.getElementById('queueDemo');
+if (queueDemo) {
+  const filterBtns = queueDemo.querySelectorAll('[data-queue-filter]');
+  const rows = queueDemo.querySelectorAll('.queue-row');
+  const reviewBtn = document.getElementById('queueReviewBtn');
+  const exRow = document.getElementById('queueExceptionRow');
+  const exStatus = document.getElementById('queueExceptionStatus');
+  let activeFilter = 'all';
+  let reviewed = false;
+
+  const applyQueue = () => {
+    rows.forEach(row => {
+      const isException = row === exRow ? !reviewed : row.getAttribute('data-queue-type') === 'exception';
+      row.hidden = activeFilter === 'exception' && !isException;
+    });
   };
 
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
-    if (saved) {
-      if (saved.person) briefForm.person.value = saved.person;
-      if (saved.email) briefForm.email.value = saved.email;
-      if (saved.task) briefForm.task.value = saved.task;
-      if (out) out.textContent = 'Loaded saved draft from this device.';
-    }
-  } catch {}
-
-  const topic = params.get('topic');
-  if (topic && topicLabels[topic] && !briefForm.task.value.trim()) {
-    briefForm.task.value = 'Topic: ' + topicLabels[topic] + '\n\n';
-  }
-
-  briefForm.addEventListener('submit', e => {
-    e.preventDefault();
-    if (!briefForm.reportValidity()) return;
-    const draft = {
-      person: briefForm.person.value.trim(),
-      email: briefForm.email.value.trim(),
-      task: briefForm.task.value.trim(),
-      savedAt: new Date().toISOString()
-    };
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(draft));
-      if (out) out.textContent = 'Draft saved on this device. Nothing was sent.';
-    } catch {
-      if (out) out.textContent = 'Could not save to browser storage on this device.';
-    }
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.getAttribute('data-queue-filter') || 'all';
+      filterBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+      applyQueue();
+    });
   });
 
-  if (clearBtn) {
-    clearBtn.addEventListener('click', () => {
-      briefForm.reset();
-      try { localStorage.removeItem(storageKey); } catch {}
-      if (out) out.textContent = 'Draft cleared.';
+  if (reviewBtn && exStatus) {
+    reviewBtn.addEventListener('click', () => {
+      reviewed = !reviewed;
+      if (reviewed) {
+        exStatus.className = 'status-badge status-ok';
+        exStatus.textContent = 'Human reviewed';
+        reviewBtn.textContent = 'Reset';
+      } else {
+        exStatus.className = 'status-badge status-flag';
+        exStatus.textContent = 'Exception';
+        reviewBtn.textContent = 'Mark reviewed';
+      }
+      applyQueue();
     });
   }
 }
 
-/* Interactive workflow test exercise */
-const choices = document.getElementById('choices');
-const result = document.getElementById('result');
-const again = document.getElementById('again');
-const question = document.getElementById('question');
-const splitBtn = document.getElementById('split');
-const mergeBtn = document.getElementById('merge');
-const resetBtn = document.getElementById('reset');
-
-if (choices && result && again && splitBtn && mergeBtn && resetBtn) {
-  const showResult = (heading, detail, isCorrect) => {
-    choices.hidden = true;
-    again.hidden = false;
-    result.hidden = false;
-    result.className = isCorrect ? 'result-ok' : 'result-miss';
-    result.replaceChildren();
-    const strong = document.createElement('strong');
-    strong.textContent = heading;
-    const p = document.createElement('p');
-    p.textContent = detail;
-    result.append(strong, p);
-    result.focus();
+/* Beyond Legal: digital product 3-stage stepper */
+const productStepper = document.getElementById('productStepper');
+if (productStepper) {
+  const tabs = productStepper.querySelectorAll('[data-stepper-tab]');
+  const panels = productStepper.querySelectorAll('[data-stepper-panel]');
+  const priorityBtns = productStepper.querySelectorAll('[data-priority-opt]');
+  const priorityOutput = document.getElementById('priorityOutput');
+  const previews = {
+    'Clarify intake': 'Scope preview: 1-page intake form, validation rules, structured routing queue, and exception alert.',
+    'Compare versions': 'Scope preview: side-by-side diff view, clause-level reference links, and downloadable review log.',
+    'Train reviewers': 'Scope preview: 3 synthetic practice scenarios, inline policy check, and reusable review checklist.'
   };
 
-  splitBtn.addEventListener('click', () => {
-    showResult(
-      'Good catch. Keep them separate.',
-      'Matching subject lines do not make two requests identical. A. Rivera and M. Chen need separate access records, approvals and audit trails.',
-      true
-    );
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const idx = tab.getAttribute('data-stepper-tab');
+      tabs.forEach(t => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach(p => {
+        p.hidden = p.getAttribute('data-stepper-panel') !== idx;
+      });
+    });
   });
 
-  mergeBtn.addEventListener('click', () => {
-    showResult(
-      'Risky merge.',
-      'Combining both requests by subject line mixes two separate people into one ticket. One person can lose approval history or receive the wrong access.',
-      false
-    );
+  priorityBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-priority-opt');
+      priorityBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+      if (priorityOutput && previews[key]) {
+        priorityOutput.textContent = previews[key];
+      }
+    });
+  });
+}
+
+/* Workflow Demonstration (test.html) */
+const workflowDemo = document.getElementById('workflowDemo');
+if (workflowDemo) {
+  const cases = [
+    {
+      label: 'Case A of 2 · Access requests',
+      badRule: 'IF request_a.subject == request_b.subject\n  THEN merge_into_single_ticket()',
+      goodRule: 'IF request_a.requester_id == request_b.requester_id\n   AND request_a.email == request_b.email\n   AND request_a.target_system == request_b.target_system\n  THEN flag_possible_duplicate()\nELSE keep_records_separate()',
+      proposal: 'Merge REQ-1041 and REQ-1042 into a single ticket (#REQ-1041) combining permissions and approval logs.',
+      stopReason: 'Identity mismatch: requester names, email addresses, and requested permissions differ despite identical subject line “Access request”.',
+      revisedResult: 'Rule v2 evaluated REQ-1041 vs. REQ-1042: requester_id mismatch (arivera ≠ mchen). Before: 1 proposed merged ticket. After: 2 separate tickets retained with independent approval queues.',
+      records: [
+        { id: 'REQ-1041', requester: 'A. Rivera (arivera@example.org)', dept: 'Operations', subject: 'Access request', scope: 'Read-only · Billing ledger', time: '09:14 UTC' },
+        { id: 'REQ-1042', requester: 'M. Chen (mchen@example.org)', dept: 'Legal', subject: 'Access request', scope: 'Editor · Contract archive', time: '09:17 UTC' }
+      ],
+      mergedScope: 'Read-only · Billing ledger + Editor · Contract archive (combined)',
+      mergedId: 'REQ-1041 (merged)'
+    },
+    {
+      label: 'Case B of 2 · Policy exception requests',
+      badRule: 'IF request_a.subject == request_b.subject\n  THEN merge_into_single_ticket()',
+      goodRule: 'IF request_a.requester_id == request_b.requester_id\n   AND request_a.policy_ref == request_b.policy_ref\n   AND request_a.exception_scope == request_b.exception_scope\n  THEN flag_possible_duplicate()\nELSE keep_records_separate()',
+      proposal: 'Merge EXC-2088 and EXC-2089 into a single ticket (#EXC-2088) attaching both policy waivers to one approver.',
+      stopReason: 'Identity and policy mismatch: two separate staff submitted waivers under different policies with the same subject line “Exception review”.',
+      revisedResult: 'Rule v2 evaluated EXC-2088 vs. EXC-2089: requester_id mismatch (dokafor ≠ spatel) and policy_ref mismatch. Before: 1 proposed merged waiver. After: 2 separate waiver records routed to their respective owners.',
+      records: [
+        { id: 'EXC-2088', requester: 'D. Okafor (dokafor@example.org)', dept: 'Procurement', subject: 'Exception review', scope: 'Waiver · Travel cap (§4.1)', time: '14:02 UTC' },
+        { id: 'EXC-2089', requester: 'S. Patel (spatel@example.org)', dept: 'Finance', subject: 'Exception review', scope: 'Waiver · Vendor notice (§7.2)', time: '14:08 UTC' }
+      ],
+      mergedScope: 'Waiver · Travel cap (§4.1) + Vendor notice (§7.2) (combined)',
+      mergedId: 'EXC-2088 (merged)'
+    }
+  ];
+
+  let caseIdx = 0;
+  let decision = null;
+  let ruleApplied = false;
+
+  const caseLabel = document.getElementById('demoCaseLabel');
+  const intakeEl = document.getElementById('demoIntake');
+  const badRuleEl = document.getElementById('demoBadRule');
+  const goodRuleEl = document.getElementById('demoGoodRule');
+  const proposalEl = document.getElementById('demoProposal');
+  const alertEl = document.getElementById('demoAlert');
+  const outcomeBody = document.getElementById('demoOutcomeBody');
+  const outcomeNote = document.getElementById('demoOutcomeNote');
+  const ruleDiff = document.getElementById('demoRuleDiff');
+  const evidenceEl = document.getElementById('demoEvidence');
+  const choiceBtns = workflowDemo.querySelectorAll('[data-demo-decision]');
+  const applyRuleBtn = document.getElementById('demoApplyRule');
+  const switchBtns = [document.getElementById('demoSwitchCase'), document.getElementById('demoSwitchBottom')].filter(Boolean);
+  const resetBtns = [document.getElementById('demoReset'), document.getElementById('demoResetBottom')].filter(Boolean);
+
+  const makeRow = (cells, flagClass) => {
+    const tr = document.createElement('tr');
+    cells.forEach((text, i) => {
+      const td = document.createElement('td');
+      if (i === cells.length - 1 && flagClass) {
+        const span = document.createElement('span');
+        span.className = 'status-badge ' + flagClass;
+        span.textContent = text;
+        td.appendChild(span);
+      } else {
+        td.textContent = text;
+      }
+      tr.appendChild(td);
+    });
+    return tr;
+  };
+
+  const renderEvidence = (c, decisionLabel, revisedIds) => {
+    evidenceEl.replaceChildren();
+    const pairs = [
+      ['Source records', c.records.map(r => r.id + ' (' + r.requester.split(' (')[0] + ')').join(' · ')],
+      ['Stop reason', c.stopReason],
+      ['Human decision', decisionLabel],
+      ['Revised record IDs', revisedIds]
+    ];
+    pairs.forEach(([k, v]) => {
+      const wrap = document.createElement('div');
+      const dt = document.createElement('dt');
+      dt.textContent = k;
+      const dd = document.createElement('dd');
+      dd.textContent = v;
+      wrap.append(dt, dd);
+      evidenceEl.appendChild(wrap);
+    });
+  };
+
+  const render = () => {
+    const c = cases[caseIdx];
+    if (caseLabel) caseLabel.textContent = c.label;
+    badRuleEl.textContent = c.badRule;
+    goodRuleEl.textContent = c.goodRule;
+    proposalEl.textContent = c.proposal;
+    alertEl.textContent = 'Control triggered — ' + c.stopReason;
+
+    intakeEl.replaceChildren();
+    c.records.forEach(r => {
+      const card = document.createElement('div');
+      card.className = 'record-card';
+      const head = document.createElement('div');
+      head.className = 'record-card-head';
+      const idSpan = document.createElement('span');
+      idSpan.className = 'queue-id';
+      idSpan.textContent = r.id;
+      const timeSpan = document.createElement('span');
+      timeSpan.className = 'record-time';
+      timeSpan.textContent = r.time;
+      head.append(idSpan, timeSpan);
+      const dl = document.createElement('dl');
+      [['Requester', r.requester], ['Department', r.dept], ['Subject', r.subject], ['Requested', r.scope]].forEach(([k, v]) => {
+        const div = document.createElement('div');
+        const dt = document.createElement('dt');
+        dt.textContent = k;
+        const dd = document.createElement('dd');
+        dd.textContent = v;
+        div.append(dt, dd);
+        dl.appendChild(div);
+      });
+      card.append(head, dl);
+      intakeEl.appendChild(card);
+    });
+
+    choiceBtns.forEach(btn => {
+      const active = btn.getAttribute('data-demo-decision') === decision;
+      btn.classList.toggle('is-selected', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    outcomeBody.replaceChildren();
+    if (!decision) {
+      c.records.forEach(r => {
+        outcomeBody.appendChild(makeRow([r.id, r.requester.split(' (')[0], r.scope, 'Paused pending review', 'Merge halted'], 'status-hold'));
+      });
+      outcomeNote.textContent = 'Select one of the three review actions in Stage 03 to observe the resulting synthetic record state.';
+      renderEvidence(c, 'Pending reviewer decision', 'None written yet');
+    } else if (decision === 'merge') {
+      outcomeBody.appendChild(makeRow([c.mergedId, 'Ascribed to first requester only', c.mergedScope, 'Combined (unverified)', 'Risk: lost attribution'], 'status-flag'));
+      outcomeNote.textContent = 'State change: merging combined two distinct scopes into one record. The second requester loses independent attribution and approval history.';
+      renderEvidence(c, 'Merge (accepted proposed merge)', c.mergedId);
+    } else if (decision === 'separate') {
+      c.records.forEach(r => {
+        outcomeBody.appendChild(makeRow([r.id, r.requester.split(' (')[0], r.scope, 'Separate approval queue', 'Preserved attribution'], 'status-ok'));
+      });
+      outcomeNote.textContent = 'State change: both records remain independent with separate approval queues, owners, and audit trails.';
+      renderEvidence(c, 'Keep separate', c.records.map(r => r.id).join(' and '));
+    } else {
+      c.records.forEach(r => {
+        outcomeBody.appendChild(makeRow([r.id, r.requester.split(' (')[0], r.scope, 'On hold — info requested', 'Awaiting clarification'], 'status-hold'));
+      });
+      outcomeNote.textContent = 'State change: both records are placed on hold until requesters confirm whether these actions are related.';
+      renderEvidence(c, 'Request more information', c.records.map(r => r.id + ' (hold)').join(' and '));
+    }
+
+    if (ruleApplied) {
+      ruleDiff.hidden = false;
+      ruleDiff.textContent = c.revisedResult;
+      applyRuleBtn.textContent = 'Rule v2 applied';
+    } else {
+      ruleDiff.hidden = true;
+      ruleDiff.textContent = '';
+      applyRuleBtn.textContent = 'Apply revised rule';
+    }
+  };
+
+  choiceBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      decision = btn.getAttribute('data-demo-decision');
+      render();
+    });
   });
 
-  resetBtn.addEventListener('click', () => {
-    result.hidden = true;
-    result.textContent = '';
-    again.hidden = true;
-    choices.hidden = false;
-    if (question) question.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
-    splitBtn.focus();
+  if (applyRuleBtn) {
+    applyRuleBtn.addEventListener('click', () => {
+      ruleApplied = true;
+      render();
+    });
+  }
+
+  switchBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      caseIdx = (caseIdx + 1) % cases.length;
+      decision = null;
+      ruleApplied = false;
+      render();
+    });
   });
+
+  resetBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      decision = null;
+      ruleApplied = false;
+      render();
+    });
+  });
+
+  render();
 }

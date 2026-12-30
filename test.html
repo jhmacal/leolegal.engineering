@@ -3,56 +3,153 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Try a quick interactive workflow check on matching access requests.">
+  <meta name="theme-color" content="#070707">
+  <meta name="description" content="Interactive fictional workflow showing how automation fails, how a control catches it, and how human review restores the outcome.">
   <meta name="robots" content="noindex,nofollow">
-  <meta property="og:title" content="Run a test · LEO Legal Engineering &amp; Operations">
-  <meta property="og:description" content="Try a quick interactive workflow check on matching access requests.">
+  <meta property="og:title" content="Workflow Demonstration · LEO Legal Engineering &amp; Operations">
+  <meta property="og:description" content="Interactive fictional workflow showing how automation fails, how a control catches it, and how human review restores the outcome.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://leolegal.engineering/test.html">
   <meta property="og:image" content="https://leolegal.engineering/assets/threshold.jpg">
   <link rel="canonical" href="https://leolegal.engineering/test.html">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data:; media-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-  <title>Run a test · Legal Engineering &amp; Operations</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
+  <title>Workflow Demonstration · Legal Engineering &amp; Operations</title>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script defer src="site.js?v=5"></script>
 </head>
 <body id="top" class="page-test">
   <a href="#main" class="skip">Skip to content</a>
   <header>
-    <a class="brand" href="index.html" aria-label="LEO home"><img src="assets/leo-logo.png" width="480" height="326" alt="LEO Legal Engineering &amp; Operations"></a>
+    <a class="brand" href="index.html" aria-label="LEO home"><img src="assets/leo-wordmark.png" width="328" height="125" alt="LEO"></a>
     <button type="button" id="toggle" aria-expanded="false" aria-controls="nav"><span class="toggle-label">Menu</span> <i aria-hidden="true"></i></button>
     <nav id="nav" aria-label="Main">
-      <a href="leo.html">LEO</a>
-      <div class="group"><a href="capabilities.html">Capabilities</a><a class="badge" href="capabilities.html#beyond">Beyond Legal</a></div>
+      <a href="capabilities.html">Capabilities</a>
+      <a href="beyond-legal.html">Beyond Legal</a>
       <a href="approach.html">Approach</a>
-      <a class="pill white" href="contact.html">Contact<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+      <a href="contact.html">Contact</a>
     </nav>
   </header>
   <main id="main">
-<section class="split flush">
-  <div class="pic portrait"><img class="cover" src="assets/13.jpg" width="1920" height="1080" loading="lazy" alt="Reviewing records on a workstation"></div>
-  <div class="pad exercise">
-    <div class="tag">Workflow test</div>
-    <div id="question" aria-live="polite">
-      <h1>Two requests.<br><em>One ticket?</em></h1>
-      <p>Two people sent requests with the same subject. The system merged them.</p>
+<section class="pad demo-hero">
+  <div class="demo-hero-head">
+    <div class="tag">Workflow demonstration</div>
+    <span class="status-badge status-hold">Illustrative synthetic fixture</span>
+  </div>
+  <h1>When two requests<br><em>look the same.</em></h1>
+  <p>This fictional workflow shows how automation can fail, how a control catches the problem, and how a human decision restores the correct outcome. No real data or external submission.</p>
+  <div class="demo-toolbar">
+    <span id="demoCaseLabel" class="sample-label">Case A of 2 · Access requests</span>
+    <div class="demo-toolbar-actions">
+      <button type="button" class="mini-btn" id="demoSwitchCase">Try another case</button>
+      <button type="button" class="mini-btn" id="demoReset">Reset</button>
     </div>
-    <div class="record"><span>Access request</span><strong>A. Rivera</strong></div>
-    <div class="record"><span>Access request</span><strong>M. Chen</strong></div>
-    <div class="actions" id="choices">
-      <button type="button" class="pill" id="split">Keep separate</button>
-      <button type="button" class="pill white" id="merge">Merge</button>
+  </div>
+</section>
+<section class="rows demo-stages" id="workflowDemo">
+  <div class="demo-stage">
+    <div class="demo-stage-head">
+      <small>01</small>
+      <h2>Intake</h2>
+      <p>Two distinct synthetic records enter the queue with matching subject lines.</p>
     </div>
-    <div id="result" tabindex="-1" role="status" aria-live="polite" hidden></div>
-    <div class="actions" hidden id="again">
-      <button type="button" class="pill" id="reset">Replay</button>
-      <a class="pill white" href="capabilities.html">Capabilities<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+    <div class="record-grid" id="demoIntake"></div>
+  </div>
+
+  <div class="demo-stage">
+    <div class="demo-stage-head">
+      <small>02</small>
+      <h2>Automation</h2>
+      <p>An intentionally flawed matching rule evaluates the subject field alone and proposes a merge.</p>
     </div>
+    <div class="automation-box">
+      <div>
+        <span class="artifact-label">Flawed rule (v1)</span>
+        <pre class="rule-code" id="demoBadRule"></pre>
+      </div>
+      <div>
+        <span class="artifact-label">Proposed automated output</span>
+        <p id="demoProposal" class="proposal-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-stage">
+    <div class="demo-stage-head">
+      <small>03</small>
+      <h2>Review</h2>
+      <p>A control halts automatic execution because requester identities differ and approval states are unresolved. Choose how to proceed.</p>
+    </div>
+    <div class="review-alert" id="demoAlert"></div>
+    <div class="demo-choices" role="group" aria-label="Review decision">
+      <button type="button" class="demo-choice" data-demo-decision="merge">Merge</button>
+      <button type="button" class="demo-choice" data-demo-decision="separate">Keep separate</button>
+      <button type="button" class="demo-choice" data-demo-decision="info">Request more information</button>
+    </div>
+  </div>
+
+  <div class="demo-stage">
+    <div class="demo-stage-head">
+      <small>04</small>
+      <h2>Outcome</h2>
+      <p>Resulting synthetic record states based on your review selection.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="outcome-table">
+        <thead>
+          <tr>
+            <th scope="col">Record ID</th>
+            <th scope="col">Requester</th>
+            <th scope="col">Scope / Permission</th>
+            <th scope="col">Status</th>
+            <th scope="col">Risk / Audit Flag</th>
+          </tr>
+        </thead>
+        <tbody id="demoOutcomeBody"></tbody>
+      </table>
+    </div>
+    <p id="demoOutcomeNote" class="outcome-note" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="demo-stage">
+    <div class="demo-stage-head">
+      <small>05</small>
+      <h2>Correction</h2>
+      <p>Revise the matching rule to require matching identity and relevant fields, then compare before and after.</p>
+    </div>
+    <div class="automation-box">
+      <div>
+        <span class="artifact-label">Revised rule (v2)</span>
+        <pre class="rule-code" id="demoGoodRule"></pre>
+      </div>
+      <div class="correction-action">
+        <button type="button" class="btn-sample" id="demoApplyRule">Apply revised rule</button>
+        <p id="demoRuleDiff" class="proposal-text" role="status" aria-live="polite" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-stage">
+    <div class="demo-stage-head">
+      <small>06</small>
+      <h2>Evidence</h2>
+      <p>Structured record of source items, why automation stopped, the human decision, and resulting IDs.</p>
+    </div>
+    <dl class="evidence-list" id="demoEvidence"></dl>
+    <div class="sample-actions">
+      <button type="button" class="btn-ghost" id="demoResetBottom">Reset</button>
+      <button type="button" class="btn-ghost" id="demoSwitchBottom">Try another case</button>
+    </div>
+  </div>
+</section>
+<section class="close-band light">
+  <div class="demo-closing">
+    <p class="close-statement">A reliable workflow is not one that never makes a mistake. It is one that detects when the result is unsafe, makes the reason visible, and lets the right person decide what happens next.</p>
+    <p class="honesty-note">All fixtures and records shown are synthetic and illustrative.</p>
   </div>
 </section></main>
   <footer>
-    <a class="brand" href="index.html" aria-label="LEO home"><img src="assets/leo-logo.png" width="480" height="326" alt="LEO Legal Engineering &amp; Operations"></a>
+    <a class="brand" href="index.html" aria-label="LEO home"><img src="assets/leo-wordmark.png" width="328" height="125" alt="LEO"></a>
     <span>Turning human expertise into intelligent systems.</span>
     <a href="#top">Back to top ↑</a>
   </footer>
