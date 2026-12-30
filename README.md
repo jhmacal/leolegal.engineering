@@ -4,6 +4,10 @@ Built from a copy of `LEO-Threshold` (`001.jpg` reference) with `LEO-60.mp4` as 
 
 ## Current preview
 
+- 2026-12-30 09:06 EST. Added 14 interactive examples to Capabilities and Beyond Legal. Checked the example controls and mobile layout. Verify public pages and scripts after deployment.
+- Run `node build.cjs` after changing example data. The generator reads the four `portfolio-*.js` modules for the previews. The same modules run in the browser with `portfolio.js` and `portfolio.css`. Keep all six portfolio files with the pages.
+- Examples use sample records in memory. Closing an example preserves its state during the visit. Reset clears that example.
+
 - 2026-12-30: Four revised services, six interactive product previews, shorter Approach and Beyond Legal, shared navigation. Demo links hidden.
 - Contact uses Formspree. Local preview is available from index.html.
 

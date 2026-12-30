@@ -15,8 +15,13 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data:; media-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>Capabilities · Legal Engineering &amp; Operations</title>
-  <link rel="stylesheet" href="style.css?v=6">
-  <script defer src="site.js?v=6"></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script defer src="site.js?v=7"></script>
+  <link rel="stylesheet" href="portfolio.css?v=1">
+  <script defer src="portfolio-documents.js?v=1"></script>
+  <script defer src="portfolio-operations.js?v=1"></script>
+  <script defer src="portfolio-oversight.js?v=1"></script>
+  <script defer src="portfolio.js?v=1"></script>
 </head>
 <body id="top" class="page-capabilities">
   <a href="#main" class="skip">Skip to content</a>
@@ -65,13 +70,27 @@
           <h3>What you receive</h3>
           <p>A working automation, documented rules and handover instructions.</p>
         </div>
-        <div class="info-block">
-          <h3>Example</h3>
-          <p>Automatically organize incoming requests and route exceptions for review.</p>
-        </div>
-
       </div>
     </div>
+    <section class="lp-section" aria-label="Follow a renewal request">
+      <div class="lp-browse">
+        <div class="lp-intro"><h3>Follow a renewal request</h3><span>Interactive examples · Sample data</span></div>
+        <div class="lp-cards lp-count-1">
+          <article class="lp-card">
+          <div class="lp-headline">
+            <div class="lp-kicker">01 &nbsp; / &nbsp; Example</div>
+            <h3>Request routing</h3>
+            <p>Connect systems, stop at approval exceptions and resume without duplicates.</p>
+          </div>
+          <div class="lp-preview" aria-hidden="true"><div class="lp-flow"><div class="lp-good"><small>01 Inbox</small><b>Email 901</b></div><div class="lp-good"><small>02 Directory</small><b>V04</b></div><div class="lp-bad"><small>03 Approval</small><b>Owner missing</b></div><div class=""><small>04 Register</small><b>Waiting</b></div></div>
+      <section class="lp-panel"><small class="lp-label">RULE · RENEWALS</small><div class="lp-row"><span>Request amount</span><b class="">$6,400</b></div><div class="lp-row"><span>Approval limit</span><b class="">$5,000</b></div><div class="lp-row"><span>Fallback</span><b class="lp-active">Procurement lead</b></div></section></div>
+          <a class="lp-launch" href="#example-routing" data-example="routing" aria-label="Open example for Request routing">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        </article>
+        </div>
+        <noscript>Enable JavaScript to use the examples.</noscript>
+      </div>
+      <div class="lp-stage" hidden></div>
+    </section>
   </details>
 
   <details id="business-tools" open>
@@ -82,54 +101,111 @@
       <span aria-hidden="true">+</span>
     </summary>
 
-<section class="tool-portfolio" aria-label="Custom Business Tools portfolio">
-  <div class="portfolio-heading"><h3>Built around your work.</h3><span>Interactive prototypes · Synthetic data</span></div>
-  <div class="tool-grid">
-    <article class="tool-card">
-      <h3>Intelligent document comparison</h3><p>Identify changes between document versions.</p>
-      <div class="tool-window"><div class="tool-bar">COMPARE <span>V1 / V2</span></div>
-        <div class="tool-split"><div><small>Original</small><p>Notice: 30 days</p></div><div><small>Revised</small><p>Notice: <mark>60 days</mark></p></div></div>
-        <button type="button" data-tool="compare">Compare versions</button><output aria-live="polite">2 versions loaded</output>
+    <section class="lp-section" aria-label="Explore six tools">
+      <div class="lp-browse">
+        <div class="lp-intro"><h3>Explore six tools</h3><span>Interactive examples · Sample data</span></div>
+        <div class="lp-cards lp-count-6">
+          <article class="lp-card">
+          <div class="lp-headline">
+            <div class="lp-kicker">01 &nbsp; / &nbsp; Example</div>
+            <h3>Intelligent document comparison</h3>
+            <p>Trace a change in contract language to a new renewal deadline.</p>
+          </div>
+          <div class="lp-preview" aria-hidden="true">
+        <div class="lp-label">Service agreement · Renewal</div>
+        <div class="lp-grid">
+          <div class="lp-paper"><div class="lp-label">§ 8.2 · Signed</div><del>30 days</del></div>
+          <div class="lp-paper"><div class="lp-label">§ 9.2 · Draft</div><ins>60 days</ins></div>
+        </div>
+        <div class="lp-row"><span>Notice deadline</span><strong>May 31 → May 1</strong></div></div>
+          <a class="lp-launch" href="#example-compare" data-example="compare" aria-label="Open example for Intelligent document comparison">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        </article>
+          <article class="lp-card">
+          <div class="lp-headline">
+            <div class="lp-kicker">02 &nbsp; / &nbsp; Example</div>
+            <h3>Data extraction &amp; validation</h3>
+            <p>Match invoice totals and flag charges outside the purchase order.</p>
+          </div>
+          <div class="lp-preview" aria-hidden="true">
+        <div class="lp-paper">
+          <div class="lp-label">Invoice 204 · PO 771</div>
+          <div class="lp-row"><span>5 kits × $240</span><strong>$1,200</strong></div>
+          <div class="lp-row"><span>Freight</span><strong><mark>$50</mark></strong></div>
+        </div>
+        <div class="lp-row"><span>Amount due</span><strong>$1,250</strong></div></div>
+          <a class="lp-launch" href="#example-validate" data-example="validate" aria-label="Open example for Data extraction &amp; validation">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        </article>
+          <article class="lp-card">
+          <div class="lp-headline">
+            <div class="lp-kicker">03 &nbsp; / &nbsp; Example</div>
+            <h3>Custom AI assistants</h3>
+            <p>Check an answer against the policy that supports it.</p>
+          </div>
+          <div class="lp-preview" aria-hidden="true">
+        <div class="lp-label">Policy desk · Expenses</div>
+        <div class="lp-panel"><strong>Can I schedule the $720?</strong></div>
+        <div class="lp-note">Wait for written manager approval.</div>
+        <span class="lp-tag">Source · § 2.3</span></div>
+          <a class="lp-launch" href="#example-assistant" data-example="assistant" aria-label="Open example for Custom AI assistants">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        </article>
+          <article class="lp-card">
+          <div class="lp-headline">
+            <div class="lp-kicker">04 &nbsp; / &nbsp; Example</div>
+            <h3>Internal dashboards</h3>
+            <p>Find operational bottlenecks and act on the records behind them.</p>
+          </div>
+          <div class="lp-preview" aria-hidden="true"><div class="lp-stats"><div><small>Requests</small><strong>108</strong></div><div><small>Exceptions</small><strong>12</strong></div><div><small>Unassigned</small><strong>6</strong></div></div>
+      <svg class="lp-trend" viewBox="0 0 260 84" aria-hidden="true">
+        <g transform="translate(0 0)">
+          <rect x="10" y="30" width="32" height="30" fill="#8795a3"/>
+          <rect x="10" y="30" width="32" height="2" fill="#ffd600"/>
+          <text x="26" y="78" fill="#e5ebf2" font-size="11" text-anchor="middle">M</text>
+        </g><g transform="translate(52 0)">
+          <rect x="10" y="12" width="32" height="48" fill="#8795a3"/>
+          <rect x="10" y="12" width="32" height="4" fill="#ffd600"/>
+          <text x="26" y="78" fill="#e5ebf2" font-size="11" text-anchor="middle">Tu</text>
+        </g><g transform="translate(104 0)">
+          <rect x="10" y="22" width="32" height="38" fill="#8795a3"/>
+          <rect x="10" y="22" width="32" height="4" fill="#ffd600"/>
+          <text x="26" y="78" fill="#e5ebf2" font-size="11" text-anchor="middle">W</text>
+        </g><g transform="translate(156 0)">
+          <rect x="10" y="4" width="32" height="56" fill="#8795a3"/>
+          <rect x="10" y="4" width="32" height="10" fill="#ffd600"/>
+          <text x="26" y="78" fill="#e5ebf2" font-size="11" text-anchor="middle">Th</text>
+        </g><g transform="translate(208 0)">
+          <rect x="10" y="16" width="32" height="44" fill="#8795a3"/>
+          <rect x="10" y="16" width="32" height="4" fill="#ffd600"/>
+          <text x="26" y="78" fill="#e5ebf2" font-size="11" text-anchor="middle">F</text>
+        </g>
+      </svg>
+      <div class="lp-row"><span>Thursday exceptions</span><b class="lp-active">5 of 28</b></div></div>
+          <a class="lp-launch" href="#example-dashboard" data-example="dashboard" aria-label="Open example for Internal dashboards">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        </article>
+          <article class="lp-card">
+          <div class="lp-headline">
+            <div class="lp-kicker">05 &nbsp; / &nbsp; Example</div>
+            <h3>Intake &amp; case management</h3>
+            <p>Reconcile similar requests and assign cases with a traceable handoff.</p>
+          </div>
+          <div class="lp-preview" aria-hidden="true"><div class="lp-grid"><section class="lp-panel"><small class="lp-label">Inbox</small><div class="lp-row"><span>REQ 104</span><b class="lp-good">Assigned</b></div><div class="lp-row"><span>REQ 105</span><b class="lp-bad">New</b></div></section><section class="lp-panel lp-paper"><small class="lp-label">Match evidence</small><div class="lp-row"><span>Account</span><b class="">A17</b></div><div class="lp-row"><span>Order 104</span><b class="">804</b></div><div class="lp-row"><span>Order 105</span><b class="lp-bad">840</b></div></section></div>
+      <div class="lp-flow"><div class="lp-good"><small>Received</small><b>09:18</b></div><div class=""><small>Match</small><b>2 records</b></div><div class="lp-active"><small>Next</small><b>Review</b></div></div></div>
+          <a class="lp-launch" href="#example-case" data-example="case" aria-label="Open example for Intake &amp; case management">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        </article>
+          <article class="lp-card">
+          <div class="lp-headline">
+            <div class="lp-kicker">06 &nbsp; / &nbsp; Example</div>
+            <h3>Specialized desktop &amp; web applications</h3>
+            <p>Preview file operations, catch collisions and safely undo completed copies.</p>
+          </div>
+          <div class="lp-preview" aria-hidden="true"><section class="lp-panel"><small class="lp-label">VIRTUAL INTAKE / DRY RUN</small><div class="lp-row"><span>East · report.pdf</span><b class="">PDF/report.pdf</b></div><div class="lp-row"><span>West · report.pdf</span><b class="lp-bad">Collision</b></div><div class="lp-row"><span>West · notes.docx</span><b class="lp-good">Word/notes.docx</b></div></section>
+      <div class="lp-stats"><div><small>Files</small><strong>3</strong></div><div><small>Conflicts</small><strong>2</strong></div><div><small>Written</small><strong>0</strong></div></div></div>
+          <a class="lp-launch" href="#example-files" data-example="files" aria-label="Open example for Specialized desktop &amp; web applications">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        </article>
+        </div>
+        <noscript>Enable JavaScript to use the examples.</noscript>
       </div>
-    </article>
-    <article class="tool-card">
-      <h3>Data extraction &amp; validation</h3><p>Extract fields and flag inaccurate or missing data.</p>
-      <div class="tool-window"><div class="tool-bar">EXTRACT <span>INV-204</span></div>
-        <div class="tool-fields"><span>Invoice total</span><strong>$1,250</strong><label for="toolTotal">Recorded total</label><input id="toolTotal" type="number" value="1200" min="0"></div>
-        <button type="button" data-tool="validate">Validate fields</button><output aria-live="polite">Awaiting validation</output>
-      </div>
-    </article>
-    <article class="tool-card">
-      <h3>Custom AI assistants</h3><p>Answer work-specific questions with source references.</p>
-      <div class="tool-window"><div class="tool-bar">ASSISTANT <span>POLICY LIBRARY</span></div>
-        <label for="toolQuestion">Ask the knowledge base</label><select id="toolQuestion"><option value="expense">Expense approval threshold?</option><option value="review">When is review required?</option></select>
-        <button type="button" data-tool="assistant">Ask</button><output aria-live="polite">Select a sample question</output>
-      </div>
-    </article>
-    <article class="tool-card">
-      <h3>Internal dashboards</h3><p>Monitor activity, performance and operational exceptions.</p>
-      <div class="tool-window"><div class="tool-bar">OPERATIONS <span>LIVE PREVIEW</span></div>
-        <div class="tool-metrics"><div><strong id="toolMetric">24</strong><small id="toolMetricLabel">Requests</small></div><div><strong id="toolExceptions">3</strong><small>Exceptions</small></div></div>
-        <div class="tool-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <button type="button" data-tool="dashboard" aria-pressed="false">Show this week</button><output aria-live="polite">Today</output>
-      </div>
-    </article>
-    <article class="tool-card">
-      <h3>Intake &amp; case management</h3><p>Organize requests, assign cases and track review.</p>
-      <div class="tool-window"><div class="tool-bar">CASE QUEUE <span>2 RECORDS</span></div>
-        <div class="tool-fields"><span>REQ-104</span><strong>Assigned</strong><span>REQ-105</span><strong id="toolCase">New</strong></div>
-        <button type="button" data-tool="case">Assign REQ-105</button><output aria-live="polite">1 case awaiting assignment</output>
-      </div>
-    </article>
-    <article class="tool-card">
-      <h3>Specialized desktop &amp; web applications</h3><p>Build focused utilities around unique business workflows.</p>
-      <div class="tool-window"><div class="tool-bar">WORKSPACE <span>FILE UTILITY</span></div>
-        <div class="tool-fields"><span>report.pdf</span><strong>PDF</strong><span>notes.docx</span><strong>DOCX</strong></div>
-        <button type="button" data-tool="files">Organize files</button><output aria-live="polite">2 sample files</output>
-      </div>
-    </article>
-  </div>
-</section>
+      <div class="lp-stage" hidden></div>
+    </section>
   </details>
 
   <details id="ai-strategy">
@@ -156,51 +232,41 @@
           <h3>What you receive</h3>
           <p>An AI adoption plan, evaluation results, risk controls and operating documentation.</p>
         </div>
-        <div class="info-block">
-          <h3>Example</h3>
-          <p>Evaluate AI outputs against trusted sources and require review when a result fails quality or policy checks.</p>
-        </div>
-        <div class="cap-action">
-      <button type="button" class="btn-sample" data-sample-toggle="sample-eval" aria-expanded="false" aria-controls="sample-eval">View an evaluation example</button>
-      <div id="sample-eval" class="sample-box" hidden>
-        <div class="sample-head">
-          <span class="sample-label">Illustrative synthetic sample</span>
-          <span class="status-badge status-flag">Severity: High — Source discrepancy</span>
-        </div>
-        <div class="sample-compare">
-          <div>
-            <h4>Synthetic Agreement · Clause §4.2</h4>
-            <p>“Either party may terminate this agreement upon <strong>30 days’ written notice</strong> to the other party.”</p>
-          </div>
-          <div>
-            <h4>AI-Generated Summary Claim</h4>
-            <p>“Either party may <strong>terminate immediately without notice</strong> for convenience.”</p>
-          </div>
-        </div>
-        <dl class="sample-meta">
-          <div><dt>Error type</dt><dd>Unsupported claim / misstated notice period</dd></div>
-          <div><dt>Action</dt><dd>Flagged for human review before release</dd></div>
-          <div><dt>Recommendation</dt><dd>Revise prompt &amp; add mandatory clause-check gate</dd></div>
-        </dl>
-      </div>
-      <button type="button" class="btn-sample" data-sample-toggle="sample-gov" aria-expanded="false" aria-controls="sample-gov">View a sample governance control</button>
-      <div id="sample-gov" class="sample-box" hidden>
-        <div class="sample-head">
-          <span class="sample-label">Illustrative governance control</span>
-          <span id="govStatus" class="status-badge status-flag">Blocked — Expired source</span>
-        </div>
-        <dl class="sample-meta">
-          <div><dt>Cited source</dt><dd id="govSource">Policy v1.4 (Expired — superseded by v2.1)</dd></div>
-          <div><dt>Control rule</dt><dd>Block outbound draft when cited policy status is Expired or Archived.</dd></div>
-          <div><dt>Required action</dt><dd id="govAction">Reviewer must verify and link the current source before release.</dd></div>
-        </dl>
-        <div class="sample-actions">
-          <button type="button" class="btn-ghost" id="govConfirm">Confirm current source (Policy v2.1)</button>
-          <button type="button" class="btn-ghost" id="govReset" hidden>Reset control</button>
-        </div>
-      </div></div>
       </div>
     </div>
+    <section class="lp-section" aria-label="Evaluate and oversee AI">
+      <div class="lp-browse">
+        <div class="lp-intro"><h3>Evaluate and oversee AI</h3><span>Interactive examples · Sample data</span></div>
+        <div class="lp-cards lp-count-2">
+          <article class="lp-card">
+          <div class="lp-headline">
+            <div class="lp-kicker">01 &nbsp; / &nbsp; Example</div>
+            <h3>Candidate evaluation</h3>
+            <p>Compare two AI assistants against the same five review criteria.</p>
+          </div>
+          <div class="lp-preview" aria-hidden="true"><div class="lp-label">Agreement review · Five tests</div>
+      <div class="lp-row"><span>A · 4 / 5</span><strong class="lp-bad">Critical miss</strong></div>
+      <div class="lp-row"><span>B · 4 / 5</span><strong class="">Style miss</strong></div>
+      <div class="lp-paper">§ 4.2 &nbsp; <del>Immediately</del> &nbsp; <ins>30 days</ins></div></div>
+          <a class="lp-launch" href="#example-evaluation" data-example="evaluation" aria-label="Open example for Candidate evaluation">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        </article>
+          <article class="lp-card">
+          <div class="lp-headline">
+            <div class="lp-kicker">02 &nbsp; / &nbsp; Example</div>
+            <h3>Release review</h3>
+            <p>Track policy changes, retest a draft and record two approvals.</p>
+          </div>
+          <div class="lp-preview" aria-hidden="true"><div class="lp-label">Draft 18 · Internal pilot</div>
+      <div class="lp-row"><span>Policy 1.4</span><strong class="lp-bad">Expired</strong></div>
+      <div class="lp-row"><span>Policy 2.1</span><strong class="lp-good">Current</strong></div>
+      <div class="lp-note">Release on hold · 2 signatures pending</div></div>
+          <a class="lp-launch" href="#example-release" data-example="release" aria-label="Open example for Release review">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        </article>
+        </div>
+        <noscript>Enable JavaScript to use the examples.</noscript>
+      </div>
+      <div class="lp-stage" hidden></div>
+    </section>
   </details>
 
   <details id="training">
@@ -226,35 +292,28 @@
           <h3>What you receive</h3>
           <p>Tailored training, realistic exercises and reusable reference materials.</p>
         </div>
-        <div class="info-block">
-          <h3>Example</h3>
-          <p>Practice checking an AI-generated email against an internal policy before sending.</p>
-        </div>
-        <div class="cap-action">
-      <button type="button" class="btn-sample" data-sample-toggle="sample-train" aria-expanded="false" aria-controls="sample-train">View a sample training exercise</button>
-      <div id="sample-train" class="sample-box" hidden>
-        <div class="sample-head">
-          <span class="sample-label">Illustrative synthetic exercise</span>
-          <span class="status-badge status-hold">Source verification</span>
-        </div>
-        <div class="sample-compare">
-          <div>
-            <h4>Internal Expense Policy · §2.3</h4>
-            <p>“Expenses over <strong>$500</strong> require <strong>written manager sign-off</strong> before payout can be scheduled.”</p>
-          </div>
-          <div>
-            <h4>AI-Drafted Reply</h4>
-            <p>“Thanks for submitting your <strong>$720</strong> receipt. Your reimbursement is <strong>approved for payout today</strong>.”</p>
-          </div>
-        </div>
-        <div class="sample-actions">
-          <button type="button" class="btn-ghost" data-train-choice="approve">Approve as drafted</button>
-          <button type="button" class="btn-ghost" data-train-choice="flag">Flag for manager sign-off</button>
-        </div>
-        <p id="trainFeedback" class="sample-feedback" role="status" aria-live="polite" hidden></p>
-      </div></div>
       </div>
     </div>
+    <section class="lp-section" aria-label="Practice a payout review">
+      <div class="lp-browse">
+        <div class="lp-intro"><h3>Practice a payout review</h3><span>Interactive examples · Sample data</span></div>
+        <div class="lp-cards lp-count-1">
+          <article class="lp-card">
+          <div class="lp-headline">
+            <div class="lp-kicker">01 &nbsp; / &nbsp; Example</div>
+            <h3>Review practice</h3>
+            <p>Correct a reimbursement promise and apply the rule to a second claim.</p>
+          </div>
+          <div class="lp-preview" aria-hidden="true"><div class="lp-paper"><div class="lp-label">Draft reply · $720</div>
+       <p>We received your receipt. Your payment is <mark>approved for today.</mark></p></div>
+       <div class="lp-row"><span>Manager sign-off</span><strong class="lp-bad">Missing</strong></div></div>
+          <a class="lp-launch" href="#example-training" data-example="training" aria-label="Open example for Review practice">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        </article>
+        </div>
+        <noscript>Enable JavaScript to use the examples.</noscript>
+      </div>
+      <div class="lp-stage" hidden></div>
+    </section>
   </details>
 </section>
 <section class="close-band">

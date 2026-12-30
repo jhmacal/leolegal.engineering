@@ -31,9 +31,7 @@ const coreCapabilities = [
     short: 'Automate repetitive work and connect business systems.',
     desc: 'Connect the tools your team already uses and simplify how work moves between people and systems.',
     services: ['Process mapping and task routing', 'Document intake and data extraction', 'Business system integrations', 'Approvals, alerts and exception handling'],
-    receive: 'A working automation, documented rules and handover instructions.',
-    example: 'Automatically organize incoming requests and route exceptions for review.',
-    action: ''
+    receive: 'A working automation, documented rules and handover instructions.'
   },
   {
     id: 'business-tools',
@@ -41,7 +39,7 @@ const coreCapabilities = [
     title: 'Custom Business Tools',
     headline: 'Build tailored software, dashboards and internal applications.',
     short: 'Build tailored software, dashboards and internal applications.',
-    desc: '', services: [], receive: '', example: '', action: ''
+    desc: '', services: [], receive: ''
   },
   {
     id: 'ai-strategy',
@@ -51,47 +49,7 @@ const coreCapabilities = [
     short: 'Select, evaluate and deploy AI with effective quality, risk and oversight controls.',
     desc: 'Choose appropriate AI tools, assess their outputs and put practical controls in place before deployment.',
     services: ['AI strategy and tool selection', 'Output quality, factual accuracy and source verification', 'Risk assessment, data boundaries and approved use', 'Human review, approval and escalation', 'Ongoing evaluation and change management'],
-    receive: 'An AI adoption plan, evaluation results, risk controls and operating documentation.',
-    example: 'Evaluate AI outputs against trusted sources and require review when a result fails quality or policy checks.',
-    action: `
-      <button type="button" class="btn-sample" data-sample-toggle="sample-eval" aria-expanded="false" aria-controls="sample-eval">View an evaluation example</button>
-      <div id="sample-eval" class="sample-box" hidden>
-        <div class="sample-head">
-          <span class="sample-label">Illustrative synthetic sample</span>
-          <span class="status-badge status-flag">Severity: High — Source discrepancy</span>
-        </div>
-        <div class="sample-compare">
-          <div>
-            <h4>Synthetic Agreement · Clause §4.2</h4>
-            <p>“Either party may terminate this agreement upon <strong>30 days’ written notice</strong> to the other party.”</p>
-          </div>
-          <div>
-            <h4>AI-Generated Summary Claim</h4>
-            <p>“Either party may <strong>terminate immediately without notice</strong> for convenience.”</p>
-          </div>
-        </div>
-        <dl class="sample-meta">
-          <div><dt>Error type</dt><dd>Unsupported claim / misstated notice period</dd></div>
-          <div><dt>Action</dt><dd>Flagged for human review before release</dd></div>
-          <div><dt>Recommendation</dt><dd>Revise prompt &amp; add mandatory clause-check gate</dd></div>
-        </dl>
-      </div>
-      <button type="button" class="btn-sample" data-sample-toggle="sample-gov" aria-expanded="false" aria-controls="sample-gov">View a sample governance control</button>
-      <div id="sample-gov" class="sample-box" hidden>
-        <div class="sample-head">
-          <span class="sample-label">Illustrative governance control</span>
-          <span id="govStatus" class="status-badge status-flag">Blocked — Expired source</span>
-        </div>
-        <dl class="sample-meta">
-          <div><dt>Cited source</dt><dd id="govSource">Policy v1.4 (Expired — superseded by v2.1)</dd></div>
-          <div><dt>Control rule</dt><dd>Block outbound draft when cited policy status is Expired or Archived.</dd></div>
-          <div><dt>Required action</dt><dd id="govAction">Reviewer must verify and link the current source before release.</dd></div>
-        </dl>
-        <div class="sample-actions">
-          <button type="button" class="btn-ghost" id="govConfirm">Confirm current source (Policy v2.1)</button>
-          <button type="button" class="btn-ghost" id="govReset" hidden>Reset control</button>
-        </div>
-      </div>`
+    receive: 'An AI adoption plan, evaluation results, risk controls and operating documentation.'
   },
   {
     id: 'training',
@@ -101,31 +59,7 @@ const coreCapabilities = [
     short: 'Equip teams to use technology effectively in their everyday work.',
     desc: 'Build practical skills around the tools and recurring tasks your team uses every day.',
     services: ['Role-specific AI workshops', 'Prompting and everyday task design', 'Safe information handling and source verification', 'Playbooks and onboarding support'],
-    receive: 'Tailored training, realistic exercises and reusable reference materials.',
-    example: 'Practice checking an AI-generated email against an internal policy before sending.',
-    action: `
-      <button type="button" class="btn-sample" data-sample-toggle="sample-train" aria-expanded="false" aria-controls="sample-train">View a sample training exercise</button>
-      <div id="sample-train" class="sample-box" hidden>
-        <div class="sample-head">
-          <span class="sample-label">Illustrative synthetic exercise</span>
-          <span class="status-badge status-hold">Source verification</span>
-        </div>
-        <div class="sample-compare">
-          <div>
-            <h4>Internal Expense Policy · §2.3</h4>
-            <p>“Expenses over <strong>$500</strong> require <strong>written manager sign-off</strong> before payout can be scheduled.”</p>
-          </div>
-          <div>
-            <h4>AI-Drafted Reply</h4>
-            <p>“Thanks for submitting your <strong>$720</strong> receipt. Your reimbursement is <strong>approved for payout today</strong>.”</p>
-          </div>
-        </div>
-        <div class="sample-actions">
-          <button type="button" class="btn-ghost" data-train-choice="approve">Approve as drafted</button>
-          <button type="button" class="btn-ghost" data-train-choice="flag">Flag for manager sign-off</button>
-        </div>
-        <p id="trainFeedback" class="sample-feedback" role="status" aria-live="polite" hidden></p>
-      </div>`
+    receive: 'Tailored training, realistic exercises and reusable reference materials.'
   }
 ];
 
@@ -203,55 +137,62 @@ const homeBody = `
   <div class="pic">${photo('14', 'Overhead view of colleagues walking across a geometric yellow-and-black floor')}</div>
 </section>`;
 
-const toolPortfolio = `
-<section class="tool-portfolio" aria-label="Custom Business Tools portfolio">
-  <div class="portfolio-heading"><h3>Built around your work.</h3><span>Interactive prototypes · Synthetic data</span></div>
-  <div class="tool-grid">
-    <article class="tool-card">
-      <h3>Intelligent document comparison</h3><p>Identify changes between document versions.</p>
-      <div class="tool-window"><div class="tool-bar">COMPARE <span>V1 / V2</span></div>
-        <div class="tool-split"><div><small>Original</small><p>Notice: 30 days</p></div><div><small>Revised</small><p>Notice: <mark>60 days</mark></p></div></div>
-        <button type="button" data-tool="compare">Compare versions</button><output aria-live="polite">2 versions loaded</output>
+// Use the same data for static previews and interactive examples.
+const portfolioScripts = {
+  capabilities: ['documents', 'operations', 'oversight'],
+  'beyond-legal': ['industry']
+};
+for (const moduleName of Object.values(portfolioScripts).flat()) {
+  require('./portfolio-' + moduleName + '.js');
+}
+const examples = globalThis.LEOPortfolio;
+const industryNames = {
+  dispatch: 'Custom Business Tools',
+  knowledge: 'Data, Documentation & Knowledge Systems',
+  booking: 'Digital Products & Experiences',
+  story: 'Creative Technology & Production'
+};
+const capabilitiesExamples = {
+  workflows: ['routing'],
+  'business-tools': ['compare', 'validate', 'assistant', 'dashboard', 'case', 'files'],
+  'ai-strategy': ['evaluation', 'release'],
+  training: ['training']
+};
+const escapeText = s => s.replace(/&(?!(?:amp|quot|lt|gt|#39);)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function portfolio(ids, label) {
+  const cards = ids.map((id, i) => {
+    const { title, summary, preview } = examples[id];
+    const n = String(i + 1).padStart(2, '0');
+    return `<article class="lp-card">
+          <div class="lp-headline">
+            <div class="lp-kicker">${n} &nbsp; / &nbsp; ${escapeText(industryNames[id] || 'Example')}</div>
+            <h3>${escapeText(title)}</h3>
+            <p>${escapeText(summary)}</p>
+          </div>
+          <div class="lp-preview" aria-hidden="true">${preview}</div>
+          <a class="lp-launch" href="#example-${id}" data-example="${id}" aria-label="Open example for ${escapeText(title)}">Open example ${arrow}</a>
+        </article>`;
+  });
+  return `<section class="lp-section" aria-label="${escapeText(label)}">
+      <div class="lp-browse">
+        <div class="lp-intro"><h3>${escapeText(label)}</h3><span>Interactive examples · Sample data</span></div>
+        <div class="lp-cards lp-count-${ids.length}">
+          ${cards.join('\n          ')}
+        </div>
+        <noscript>Enable JavaScript to use the examples.</noscript>
       </div>
-    </article>
-    <article class="tool-card">
-      <h3>Data extraction &amp; validation</h3><p>Extract fields and flag inaccurate or missing data.</p>
-      <div class="tool-window"><div class="tool-bar">EXTRACT <span>INV-204</span></div>
-        <div class="tool-fields"><span>Invoice total</span><strong>$1,250</strong><label for="toolTotal">Recorded total</label><input id="toolTotal" type="number" value="1200" min="0"></div>
-        <button type="button" data-tool="validate">Validate fields</button><output aria-live="polite">Awaiting validation</output>
-      </div>
-    </article>
-    <article class="tool-card">
-      <h3>Custom AI assistants</h3><p>Answer work-specific questions with source references.</p>
-      <div class="tool-window"><div class="tool-bar">ASSISTANT <span>POLICY LIBRARY</span></div>
-        <label for="toolQuestion">Ask the knowledge base</label><select id="toolQuestion"><option value="expense">Expense approval threshold?</option><option value="review">When is review required?</option></select>
-        <button type="button" data-tool="assistant">Ask</button><output aria-live="polite">Select a sample question</output>
-      </div>
-    </article>
-    <article class="tool-card">
-      <h3>Internal dashboards</h3><p>Monitor activity, performance and operational exceptions.</p>
-      <div class="tool-window"><div class="tool-bar">OPERATIONS <span>LIVE PREVIEW</span></div>
-        <div class="tool-metrics"><div><strong id="toolMetric">24</strong><small id="toolMetricLabel">Requests</small></div><div><strong id="toolExceptions">3</strong><small>Exceptions</small></div></div>
-        <div class="tool-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <button type="button" data-tool="dashboard" aria-pressed="false">Show this week</button><output aria-live="polite">Today</output>
-      </div>
-    </article>
-    <article class="tool-card">
-      <h3>Intake &amp; case management</h3><p>Organize requests, assign cases and track review.</p>
-      <div class="tool-window"><div class="tool-bar">CASE QUEUE <span>2 RECORDS</span></div>
-        <div class="tool-fields"><span>REQ-104</span><strong>Assigned</strong><span>REQ-105</span><strong id="toolCase">New</strong></div>
-        <button type="button" data-tool="case">Assign REQ-105</button><output aria-live="polite">1 case awaiting assignment</output>
-      </div>
-    </article>
-    <article class="tool-card">
-      <h3>Specialized desktop &amp; web applications</h3><p>Build focused utilities around unique business workflows.</p>
-      <div class="tool-window"><div class="tool-bar">WORKSPACE <span>FILE UTILITY</span></div>
-        <div class="tool-fields"><span>report.pdf</span><strong>PDF</strong><span>notes.docx</span><strong>DOCX</strong></div>
-        <button type="button" data-tool="files">Organize files</button><output aria-live="polite">2 sample files</output>
-      </div>
-    </article>
-  </div>
-</section>`;
+      <div class="lp-stage" hidden></div>
+    </section>`;
+}
+
+function portfolioIncludes(page) {
+  return [
+    '<link rel="stylesheet" href="portfolio.css?v=1">',
+    ...portfolioScripts[page].map(name => '<script defer src="portfolio-' + name + '.js?v=1"></script>'),
+    '<script defer src="portfolio.js?v=1"></script>'
+  ].join('\n  ');
+}
 
 const capabilitiesBody = `
 <section class="cap pad">
@@ -272,7 +213,7 @@ const capabilitiesBody = `
       <p>${c.headline}</p>
       <span aria-hidden="true">+</span>
     </summary>
-    ${c.id === 'business-tools' ? toolPortfolio : `<div class="cap-detail">
+    ${c.id === 'business-tools' ? '' : `<div class="cap-detail">
       <div class="cap-overview">
         <p class="cap-lead">${c.desc}</p>
         <h3>Services</h3>
@@ -285,13 +226,9 @@ const capabilitiesBody = `
           <h3>What you receive</h3>
           <p>${c.receive}</p>
         </div>
-        <div class="info-block">
-          <h3>Example</h3>
-          <p>${c.example}</p>
-        </div>
-        ${c.action ? '<div class="cap-action">' + c.action + '</div>' : ''}
       </div>
     </div>`}
+    ${portfolio(capabilitiesExamples[c.id], c.id === 'business-tools' ? 'Explore six tools' : c.id === 'ai-strategy' ? 'Evaluate and oversee AI' : c.id === 'training' ? 'Practice a payout review' : 'Follow a renewal request')}
   </details>`).join('\n  ')}
 </section>
 <section class="close-band">
@@ -311,145 +248,15 @@ const beyondBody = `
     <p>We apply the same expertise to business operations, information systems, digital products and creative projects.</p>
   </div>
 </section>
-<section class="light pad beyond-offerings">
-  <div class="section-intro">
-    ${tag('Applications')}
-    <h2>Technology across industries.</h2>
-    <p class="honesty-note">Illustrative interfaces and original LEO development work.</p>
-  </div>
-  <div class="offering-grid">
-    <article class="offering-card">
-      <div class="offering-copy">
-        <small class="offering-num">01</small>
-        <h3>Custom Business Tools</h3>
-        <p>Build practical applications, dashboards and internal tools around your team’s needs.</p>
-
-      </div>
-      <div class="proof-box" id="queueDemo">
-        <div class="proof-head">
-          <span class="sample-label">Synthetic internal queue</span>
-          <div class="proof-filters" role="group" aria-label="Filter queue items">
-            <button type="button" class="mini-btn is-active" data-queue-filter="all">All</button>
-            <button type="button" class="mini-btn" data-queue-filter="exception">Exceptions</button>
-          </div>
-        </div>
-        <div class="queue-list">
-          <div class="queue-row" data-queue-type="processed">
-            <span class="queue-id">INQ-204</span>
-            <span>Vendor onboarding form</span>
-            <span class="status-badge status-ok">Processed</span>
-          </div>
-          <div class="queue-row" data-queue-type="exception" id="queueExceptionRow">
-            <span class="queue-id">INQ-205</span>
-            <span>Missing approval field</span>
-            <span class="status-badge status-flag" id="queueExceptionStatus">Exception</span>
-            <button type="button" class="mini-btn" id="queueReviewBtn">Mark reviewed</button>
-          </div>
-          <div class="queue-row" data-queue-type="queued">
-            <span class="queue-id">INQ-206</span>
-            <span>Renewal summary check</span>
-            <span class="status-badge status-hold">Queued</span>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="offering-card">
-      <div class="offering-copy">
-        <small class="offering-num">02</small>
-        <h3>Data, Documentation &amp; Knowledge Systems</h3>
-        <p>Organize documents and data into searchable, reliable information systems.</p>
-
-      </div>
-      <div class="proof-box">
-        <div class="proof-head">
-          <span class="sample-label">Synthetic version comparison · Vendor Retention Policy</span>
-          <span class="status-badge status-hold">2 changes flagged</span>
-        </div>
-        <div class="diff-grid">
-          <div class="diff-col">
-            <div class="diff-head">Version 1.0 (Previous)</div>
-            <div class="diff-line"><span class="diff-ref">§ 3.1</span><span>Retention window: <del>36 months</del></span></div>
-            <div class="diff-line"><span class="diff-ref">§ 5.4</span><span>Review cadence: <del>Quarterly</del></span></div>
-          </div>
-          <div class="diff-col">
-            <div class="diff-head">Version 1.1 (Proposed)</div>
-            <div class="diff-line"><span class="diff-ref">§ 3.1</span><span>Retention window: <ins>60 months</ins></span></div>
-            <div class="diff-line"><span class="diff-ref">§ 5.4</span><span>Review cadence: <ins>Semi-annual</ins></span></div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="offering-card">
-      <div class="offering-copy">
-        <small class="offering-num">03</small>
-        <h3>Digital Products &amp; Experiences</h3>
-        <p>Develop interactive products, websites and prototypes around real user needs.</p>
-
-      </div>
-      <div class="proof-box" id="productStepper">
-        <div class="proof-head">
-          <span class="sample-label">Synthetic product progression</span>
-        </div>
-        <div class="stepper-tabs" role="tablist" aria-label="Product stages">
-          <button type="button" class="mini-btn is-active" role="tab" aria-selected="true" data-stepper-tab="1">01 Concept</button>
-          <button type="button" class="mini-btn" role="tab" aria-selected="false" data-stepper-tab="2">02 Interactive mockup</button>
-          <button type="button" class="mini-btn" role="tab" aria-selected="false" data-stepper-tab="3">03 Completed visitor task</button>
-        </div>
-        <div class="stepper-panel" data-stepper-panel="1">
-          <p>Problem framed: visitors struggle to compare three service tiers. Draft journey maps a single choice to a scoped summary.</p>
-        </div>
-        <div class="stepper-panel" data-stepper-panel="2" hidden>
-          <p>Clickable wireframe validates hierarchy, plain-language labels, and keyboard focus order before full build.</p>
-        </div>
-        <div class="stepper-panel" data-stepper-panel="3" hidden>
-          <p class="stepper-prompt">Select a synthetic priority to preview a scoped output:</p>
-          <div class="proof-filters">
-            <button type="button" class="mini-btn" data-priority-opt="Clarify intake">Clarify intake</button>
-            <button type="button" class="mini-btn" data-priority-opt="Compare versions">Compare versions</button>
-            <button type="button" class="mini-btn" data-priority-opt="Train reviewers">Train reviewers</button>
-          </div>
-          <p id="priorityOutput" class="stepper-output" role="status" aria-live="polite">Choose a priority above to generate a synthetic scope preview.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="offering-card">
-      <div class="offering-copy">
-        <small class="offering-num">04</small>
-        <h3>Creative Technology &amp; Production</h3>
-        <p>Bring ideas to life through visual storytelling, creative direction and digital production.</p>
-
-      </div>
-      <div class="proof-box">
-        <div class="proof-head">
-          <span class="sample-label">Original LEO internal development frames</span>
-        </div>
-        <div class="frame-strip">
-          <figure>
-            <img src="assets/threshold.jpg" width="1600" height="900" decoding="async" alt="Meeting room transitioning into wireframe lines">
-            <figcaption>Stage 01 — Concept</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/19.jpg" width="1600" height="900" decoding="async" alt="Abstract converging white and yellow lines">
-            <figcaption>Stage 02 — Motion study</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/14.jpg" width="1600" height="900" decoding="async" alt="Overhead view of colleagues crossing a yellow-and-black floor">
-            <figcaption>Stage 03 — Production frame</figcaption>
-          </figure>
-        </div>
-        <p class="frame-caption">Original LEO development frames.</p>
-      </div>
-    </article>
-  </div>
+<section class="light pad beyond-offerings" id="applications">
+  ${tag('Applications')}
+  ${portfolio(Object.keys(industryNames), 'Technology across industries')}
 </section>
 <section class="pad beyond-sectors">
   <div class="section-intro">
     ${tag('Across industries')}
     <h2>Across industries.</h2>
-    <p class="honesty-note">Illustrative applications, including administrative healthcare workflows.</p>
+    <p class="honesty-note">Explore a related example for each industry.</p>
   </div>
   <div class="table-wrap">
     <table class="sector-table">
@@ -464,28 +271,28 @@ const beyondBody = `
       </thead>
       <tbody>
         <tr>
-          <th scope="row">Small business operations</th>
+          <th scope="row"><a class="lp-related" href="capabilities.html#example-routing">Small business operations</a></th>
           <td>Customer inquiries</td>
           <td>Extract details, categorize and route requests</td>
           <td>Resolve unclear or sensitive cases</td>
           <td>Organized request queue</td>
         </tr>
         <tr>
-          <th scope="row">Professional services</th>
+          <th scope="row"><a class="lp-related" href="capabilities.html#example-compare">Professional services</a></th>
           <td>Documents, emails, policies</td>
           <td>Compare versions, check completeness, assemble review materials</td>
           <td>Approve conclusions or communications</td>
           <td>Traceable review packet</td>
         </tr>
         <tr>
-          <th scope="row">Healthcare administration</th>
+          <th scope="row"><a class="lp-related" href="#example-dispatch">Healthcare administration</a></th>
           <td>Synthetic scheduling or administrative intake</td>
           <td>Organize records and route follow-up tasks</td>
           <td>Qualified staff handle care or sensitive decisions</td>
           <td>Administrative queue</td>
         </tr>
         <tr>
-          <th scope="row">Creative teams</th>
+          <th scope="row"><a class="lp-related" href="#example-story">Creative teams</a></th>
           <td>Project brief, scripts, image references</td>
           <td>Organize assets, compare versions, prototype interactions</td>
           <td>Creative director approves story/design</td>
@@ -741,6 +548,7 @@ pages.forEach(p => {
     return `<a href="${href}"${active}>${label}</a>`;
   }).join('\n      ');
 
+  const version = portfolioScripts[p.file] ? 7 : assetVersion;
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -758,8 +566,8 @@ pages.forEach(p => {
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">${p.extraHead}
   <meta http-equiv="Content-Security-Policy" content="${csp(p.file)}">
   <title>${p.title} · Legal Engineering &amp; Operations</title>
-  <link rel="stylesheet" href="style.css?v=${assetVersion}">
-  <script defer src="site.js?v=${assetVersion}"></script>
+  <link rel="stylesheet" href="style.css?v=${version}">
+  <script defer src="site.js?v=${version}"></script>${portfolioScripts[p.file] ? '\n  ' + portfolioIncludes(p.file) : ''}
 </head>
 <body id="top" class="page-${p.file}">
   <a href="#main" class="skip">Skip to content</a>
