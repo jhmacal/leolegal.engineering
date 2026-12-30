@@ -217,7 +217,7 @@ function portfolioIncludes(page) {
 }
 
 const filmHead = `
-  <link rel="stylesheet" href="header-film.css">
+  <link rel="stylesheet" href="header-film.css?v=center1">
   <script defer src="header-film.js"></script>`;
 
 const filmHeader = (file, description, page, heading, intro, portrait = false) => {
@@ -228,15 +228,14 @@ const filmHeader = (file, description, page, heading, intro, portrait = false) =
       <source media="(max-width: 640px)" srcset="assets/films/${file}-small.jpg" width="720" height="900">
       ${poster}
     </picture>` : poster}
-    <video id="page-film" data-file="assets/films/${file}" muted loop playsinline preload="none" aria-hidden="true" hidden></video>${portrait ? `
-    <h1>${heading}</h1>` : ''}
+    <video id="page-film" data-file="assets/films/${file}" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
+    <h1><span>${heading}</span></h1>
   </div>
   <div class="film-copy">
     <div class="film-label">
       ${tag(page)}
       <button type="button" aria-controls="page-film" hidden>Play</button>
-    </div>${portrait ? '' : `
-    <h1>${heading}</h1>`}
+    </div>
     <p>${intro}</p>
   </div>
 </section>`;
@@ -541,7 +540,7 @@ const pages = [
     canonical: 'https://leolegal.engineering/capabilities.html',
     extraHead: '',
     film: true,
-    filmStyle: '<link rel="stylesheet" href="acquisition.css">',
+    filmStyle: '<link rel="stylesheet" href="acquisition.css?v=center">',
     body: capabilitiesBody
   },
   {
