@@ -220,25 +220,32 @@ const filmHead = `
   <link rel="stylesheet" href="header-film.css">
   <script defer src="header-film.js"></script>`;
 
-const filmHeader = (file, description, page, heading, intro) => `<section class="film-header">
-  <div class="film-frame">
-    <img src="assets/films/${file}.jpg" alt="${description}" width="1280" height="720" fetchpriority="high">
-    <video id="page-film" data-file="assets/films/${file}" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
+const filmHeader = (file, description, page, heading, intro, portrait = false) => {
+  const poster = `<img src="assets/films/${file}.jpg" alt="${description}" width="1280" height="720" fetchpriority="high">`;
+  return `<section class="film-header">
+  <div class="film-frame${portrait ? ' film-portrait' : ''}">
+    ${portrait ? `<picture>
+      <source media="(max-width: 640px)" srcset="assets/films/${file}-small.jpg" width="720" height="900">
+      ${poster}
+    </picture>` : poster}
+    <video id="page-film" data-file="assets/films/${file}" muted loop playsinline preload="none" aria-hidden="true" hidden></video>${portrait ? `
+    <h1>${heading}</h1>` : ''}
   </div>
   <div class="film-copy">
     <div class="film-label">
       ${tag(page)}
       <button type="button" aria-controls="page-film" hidden>Play</button>
-    </div>
-    <h1>${heading}</h1>
+    </div>${portrait ? '' : `
+    <h1>${heading}</h1>`}
     <p>${intro}</p>
   </div>
 </section>`;
+};
 
 const capabilitiesBody = `
-${filmHeader('09-capabilities', 'A scanner routes a form with a missing check into a separate tray.', 'Capabilities',
+${filmHeader('acquisition', 'A reviewer examines a document grid, a passage lights up, and a team meets to discuss it.', 'Capabilities',
   'Practical AI.<br><em>Measurable work.</em>',
-  'We help organizations find the right work to automate, build the systems to support it, and verify that the technology performs as intended. Choose a capability to see what an engagement could produce.')}
+  'We help organizations find the right work to automate, build the systems to support it, and verify that the technology performs as intended. Choose a capability to see what an engagement could produce.', true)}
 <section class="light rows cap-list">
   ${coreCapabilities.map(c => `
   <details id="${c.id}" open>
@@ -534,6 +541,7 @@ const pages = [
     canonical: 'https://leolegal.engineering/capabilities.html',
     extraHead: '',
     film: true,
+    filmStyle: '<link rel="stylesheet" href="acquisition.css">',
     body: capabilitiesBody
   },
   {
@@ -597,7 +605,7 @@ pages.forEach(p => {
   <meta http-equiv="Content-Security-Policy" content="${csp(p.file)}">
   <title>${p.title} · Legal Engineering &amp; Operations</title>
   <link rel="stylesheet" href="style.css?v=${version}">
-  <script defer src="site.js?v=${version}"></script>${p.film ? filmHead : ""}${portfolioScripts[p.file] ? '\n  ' + portfolioIncludes(p.file) : ''}
+  <script defer src="site.js?v=${version}"></script>${p.film ? filmHead : ''}${p.filmStyle ? '\n  ' + p.filmStyle : ''}${portfolioScripts[p.file] ? '\n  ' + portfolioIncludes(p.file) : ''}
 </head>
 <body id="top" class="page-${p.file}">
   <a href="#main" class="skip">Skip to content</a>

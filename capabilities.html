@@ -19,6 +19,7 @@
   <script defer src="site.js?v=9"></script>
   <link rel="stylesheet" href="header-film.css">
   <script defer src="header-film.js"></script>
+  <link rel="stylesheet" href="acquisition.css">
   <link rel="stylesheet" href="portfolio.css?v=2">
   <script defer src="portfolio-documents.js?v=2"></script>
   <script defer src="portfolio-operations.js?v=2"></script>
@@ -39,16 +40,19 @@
   </header>
   <main id="main">
 <section class="film-header">
-  <div class="film-frame">
-    <img src="assets/films/09-capabilities.jpg" alt="A scanner routes a form with a missing check into a separate tray." width="1280" height="720" fetchpriority="high">
-    <video id="page-film" data-file="assets/films/09-capabilities" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
+  <div class="film-frame film-portrait">
+    <picture>
+      <source media="(max-width: 640px)" srcset="assets/films/acquisition-small.jpg" width="720" height="900">
+      <img src="assets/films/acquisition.jpg" alt="A reviewer examines a document grid, a passage lights up, and a team meets to discuss it." width="1280" height="720" fetchpriority="high">
+    </picture>
+    <video id="page-film" data-file="assets/films/acquisition" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
+    <h1>Practical AI.<br><em>Measurable work.</em></h1>
   </div>
   <div class="film-copy">
     <div class="film-label">
       <div class="tag">Capabilities</div>
       <button type="button" aria-controls="page-film" hidden>Play</button>
     </div>
-    <h1>Practical AI.<br><em>Measurable work.</em></h1>
     <p>We help organizations find the right work to automate, build the systems to support it, and verify that the technology performs as intended. Choose a capability to see what an engagement could produce.</p>
   </div>
 </section>
