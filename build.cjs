@@ -194,16 +194,29 @@ function portfolioIncludes(page) {
   ].join('\n  ');
 }
 
-const capabilitiesBody = `
-<section class="cap pad">
-  <img class="cap-bg" src="assets/19.jpg" width="1600" height="900" fetchpriority="high" alt="">
-  <div class="cap-scrim" aria-hidden="true"></div>
-  <div class="cap-inner">
-    ${tag('Capabilities')}
-    <h1>Practical AI.<br><em>Measurable work.</em></h1>
-    <p>We help organizations find the right work to automate, build the systems to support it, and verify that the technology performs as intended. Choose a capability to see what an engagement could produce.</p>
+const filmHead = `
+  <link rel="stylesheet" href="header-film.css">
+  <script defer src="header-film.js"></script>`;
+
+const filmHeader = (file, description, page, heading, intro) => `<section class="film-header">
+  <div class="film-frame">
+    <img src="assets/films/${file}.jpg" alt="${description}" width="1280" height="720" fetchpriority="high">
+    <video id="page-film" data-file="assets/films/${file}" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
   </div>
-</section>
+  <div class="film-copy">
+    <div class="film-label">
+      ${tag(page)}
+      <button type="button" aria-controls="page-film" hidden>Play</button>
+    </div>
+    <h1>${heading}</h1>
+    <p>${intro}</p>
+  </div>
+</section>`;
+
+const capabilitiesBody = `
+${filmHeader('09-capabilities', 'A scanner routes a form with a missing check into a separate tray.', 'Capabilities',
+  'Practical AI.<br><em>Measurable work.</em>',
+  'We help organizations find the right work to automate, build the systems to support it, and verify that the technology performs as intended. Choose a capability to see what an engagement could produce.')}
 <section class="light rows cap-list">
   ${coreCapabilities.map(c => `
   <details id="${c.id}"${c.id === 'business-tools' ? ' open' : ''}>
@@ -239,15 +252,9 @@ const capabilitiesBody = `
 </section>`;
 
 const beyondBody = `
-<section class="cap pad">
-  <img class="cap-bg" src="assets/14.jpg" width="1600" height="900" fetchpriority="high" alt="">
-  <div class="cap-scrim" aria-hidden="true"></div>
-  <div class="cap-inner">
-    ${tag('Beyond Legal')}
-    <h1>Intelligence has more than<br><em>one application.</em></h1>
-    <p>We apply the same expertise to business operations, information systems, digital products and creative projects.</p>
-  </div>
-</section>
+${filmHeader('07-beyond-legal', 'Optical sensors inspect a rotating golden apple and a machined gear.', 'Beyond Legal',
+  'Intelligence has more than<br><em>one application.</em>',
+  'We apply the same expertise to business operations, information systems, digital products and creative projects.')}
 <section class="light pad beyond-offerings" id="applications">
   ${tag('Applications')}
   ${portfolio(Object.keys(industryNames), 'Technology across industries')}
@@ -308,11 +315,9 @@ const beyondBody = `
 </section>`;
 
 const approachBody = `
-<section class="split flush approach-intro"><div class="yellow pad">
-  ${tag('Approach')}
-  <h1>Start with the work.</h1>
-  <p>We understand how your team works, build the right solution and verify the result.</p>
-</div><div class="pic">${photo('03', 'Colleagues at work')}</div></section>
+${filmHeader('08-approach', 'A printmaker aligns two layers of a yellow print and lifts the proof.', 'Approach',
+  'Start with the work.',
+  'We understand how your team works, build the right solution and verify the result.')}
 <section class="rows method-flow">
   ${methodStages.map(s => `
   <div class="step${s.isEvaluate ? ' step-evaluate' : ''}">
@@ -506,6 +511,7 @@ const pages = [
     description: 'Workflow Automation, Custom Business Tools, AI Strategy &amp; Governance, and AI Training &amp; Enablement from LEO.',
     canonical: 'https://leolegal.engineering/capabilities.html',
     extraHead: '',
+    film: true,
     body: capabilitiesBody
   },
   {
@@ -514,6 +520,7 @@ const pages = [
     description: 'Custom business tools, knowledge systems, digital products and creative technology across industries.',
     canonical: 'https://leolegal.engineering/beyond-legal.html',
     extraHead: '',
+    film: true,
     body: beyondBody
   },
   {
@@ -522,6 +529,7 @@ const pages = [
     description: 'How LEO understands, designs, builds, evaluates, and delivers practical AI and workflow systems.',
     canonical: 'https://leolegal.engineering/approach.html',
     extraHead: '',
+    film: true,
     body: approachBody
   },
   {
@@ -567,7 +575,7 @@ pages.forEach(p => {
   <meta http-equiv="Content-Security-Policy" content="${csp(p.file)}">
   <title>${p.title} · Legal Engineering &amp; Operations</title>
   <link rel="stylesheet" href="style.css?v=${version}">
-  <script defer src="site.js?v=${version}"></script>${portfolioScripts[p.file] ? '\n  ' + portfolioIncludes(p.file) : ''}
+  <script defer src="site.js?v=${version}"></script>${p.film ? filmHead : ""}${portfolioScripts[p.file] ? '\n  ' + portfolioIncludes(p.file) : ''}
 </head>
 <body id="top" class="page-${p.file}">
   <a href="#main" class="skip">Skip to content</a>

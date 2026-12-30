@@ -17,6 +17,8 @@
   <title>Beyond Legal · Legal Engineering &amp; Operations</title>
   <link rel="stylesheet" href="style.css?v=7">
   <script defer src="site.js?v=7"></script>
+  <link rel="stylesheet" href="header-film.css">
+  <script defer src="header-film.js"></script>
   <link rel="stylesheet" href="portfolio.css?v=1">
   <script defer src="portfolio-industry.js?v=1"></script>
   <script defer src="portfolio.js?v=1"></script>
@@ -34,11 +36,16 @@
     </nav>
   </header>
   <main id="main">
-<section class="cap pad">
-  <img class="cap-bg" src="assets/14.jpg" width="1600" height="900" fetchpriority="high" alt="">
-  <div class="cap-scrim" aria-hidden="true"></div>
-  <div class="cap-inner">
-    <div class="tag">Beyond Legal</div>
+<section class="film-header">
+  <div class="film-frame">
+    <img src="assets/films/07-beyond-legal.jpg" alt="Optical sensors inspect a rotating golden apple and a machined gear." width="1280" height="720" fetchpriority="high">
+    <video id="page-film" data-file="assets/films/07-beyond-legal" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
+  </div>
+  <div class="film-copy">
+    <div class="film-label">
+      <div class="tag">Beyond Legal</div>
+      <button type="button" aria-controls="page-film" hidden>Play</button>
+    </div>
     <h1>Intelligence has more than<br><em>one application.</em></h1>
     <p>We apply the same expertise to business operations, information systems, digital products and creative projects.</p>
   </div>
