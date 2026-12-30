@@ -1,10 +1,6 @@
 'use strict';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fmtTime = sec => {
-  const s = Math.max(0, Math.floor(Number.isFinite(sec) ? sec : 0));
-  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-};
 
 /* Transparent floating navbar transitions to dark once scrolled past hero */
 const siteHeader = document.querySelector('.page-index header');
@@ -45,14 +41,24 @@ const heroFallback = document.getElementById('heroFallback');
 const filmToggle = document.getElementById('filmToggle');
 
 if (heroVideo) {
+  heroVideo.muted = true;
+  heroVideo.defaultMuted = true;
+  heroVideo.loop = true;
+  heroVideo.playsInline = true;
+  let userPaused = false;
+
   const syncToggleLabel = () => {
     if (!filmToggle) return;
     const playing = !heroVideo.paused && !heroVideo.ended;
-    filmToggle.setAttribute('aria-pressed', String(playing));
-    filmToggle.setAttribute('aria-label', playing ? 'Pause background video' : 'Play background video');
+    filmToggle.setAttribute('aria-label', playing ? 'Pause background film' : 'Play background film');
     filmToggle.textContent = playing ? 'Pause' : 'Play';
   };
 
+  const attemptPlay = () => {
+    heroVideo.play().then(syncToggleLabel).catch(syncToggleLabel);
+  };
+
+  heroVideo.addEventListener('playing', syncToggleLabel);
   heroVideo.addEventListener('play', syncToggleLabel);
   heroVideo.addEventListener('pause', syncToggleLabel);
   heroVideo.addEventListener('ended', syncToggleLabel);
@@ -65,16 +71,21 @@ if (heroVideo) {
   if (filmToggle) {
     filmToggle.addEventListener('click', () => {
       if (heroVideo.paused || heroVideo.ended) {
+        userPaused = false;
         if (heroVideo.ended) heroVideo.currentTime = 0;
-        heroVideo.play().catch(() => {});
+        attemptPlay();
       } else {
+        userPaused = true;
         heroVideo.pause();
       }
     });
   }
 
   if (!reducedMotion) {
-    heroVideo.play().catch(syncToggleLabel);
+    attemptPlay();
+    heroVideo.addEventListener('canplay', () => {
+      if (!userPaused && heroVideo.paused) attemptPlay();
+    }, { once: true });
   } else {
     heroVideo.hidden = true;
     if (heroFallback) heroFallback.hidden = false;
@@ -99,11 +110,7 @@ if (dialog && modalVideo) {
     if (after) after.hidden = true;
     if (modalError) modalError.hidden = true;
     dialog.showModal();
-    if (heroVideo && Number.isFinite(heroVideo.currentTime) && trigger && trigger.id === 'filmExpand') {
-      try { modalVideo.currentTime = heroVideo.currentTime; } catch {}
-    } else {
-      try { modalVideo.currentTime = 0; } catch {}
-    }
+    try { modalVideo.currentTime = 0; } catch {}
     modalVideo.play().catch(() => {});
     if (closeBtn) closeBtn.focus();
   };

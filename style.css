@@ -107,12 +107,12 @@ a:hover svg, button:hover svg {
 }
 
 /* Header and Footer */
-header, footer, nav, .group, .pill, .actions, #watch, .explore, .cta, .links a, .try, .record, .film-bar, .film-controls, .form-actions {
+header, footer, nav, .group, .pill, .actions, #watch, .explore, .cta, .links a, .try, .record, .form-actions {
   display: flex;
   align-items: center;
 }
 
-header, footer, .cta, .try, .record, .links a, .film-bar {
+header, footer, .cta, .try, .record, .links a {
   justify-content: space-between;
 }
 
@@ -151,6 +151,103 @@ header {
   background: rgba(0, 0, 0, 0.88);
   backdrop-filter: blur(10px);
   border-bottom-color: #1c1c1c;
+}
+
+.page-index header .brand img {
+  width: auto;
+  height: clamp(24px, 2.2vw, 32px);
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.7));
+}
+
+.page-index header nav {
+  gap: clamp(24px, 3vw, 44px);
+  font-size: clamp(15px, 1.05vw, 18px);
+  font-weight: 700;
+}
+
+.page-index header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--w);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+  transition: color 0.2s ease;
+}
+
+.page-index header nav a:hover {
+  color: var(--y);
+}
+
+.page-index .hero-scrim {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.74) 0%, rgba(0, 0, 0, 0.34) 16%, rgba(0, 0, 0, 0.14) 48%, rgba(0, 0, 0, 0.24) 74%, rgba(0, 0, 0, 0.78) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.7) 38%, rgba(0, 0, 0, 0.34) 62%, rgba(0, 0, 0, 0.08) 84%);
+}
+
+.page-index .intro p {
+  max-width: 24em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+}
+
+.page-index .bg-toggle {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(6px);
+  color: rgba(248, 247, 243, 0.88);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.page-index .bg-toggle:hover {
+  border-color: var(--y);
+  color: var(--y);
+}
+
+.page-index .services .links {
+  display: grid;
+  gap: 12px;
+}
+
+.page-index .services .links a {
+  display: grid;
+  grid-template-columns: 2.6em 1fr auto;
+  align-items: center;
+  padding: clamp(18px, 1.6vw, 26px) clamp(20px, 1.8vw, 28px);
+  background: #121212;
+  border: 1px solid #242424;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: clamp(20px, 1.9vw, 30px);
+  min-height: 64px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.page-index .services .links a:last-child {
+  border-bottom: 1px solid #242424;
+}
+
+.page-index .services .links a:hover {
+  padding-left: clamp(20px, 1.8vw, 28px);
+  border-color: var(--y);
+  background: #171717;
+  color: var(--y);
+  transform: translateY(-1px);
+}
+
+.page-index .services .links .link-num {
+  font: 600 0.56em Menlo, ui-monospace, monospace;
+  color: var(--y);
+  letter-spacing: 0.04em;
+}
+
+.page-index .services .links .link-label {
+  line-height: 1.15;
 }
 
 .brand {
@@ -301,7 +398,7 @@ nav .pill {
 .intro {
   position: relative;
   z-index: 2;
-  max-width: 58vw;
+  max-width: min(58vw, 900px);
 }
 
 .tag {
@@ -457,11 +554,7 @@ nav .pill {
   margin-top: clamp(24px, 2.8vw, 44px);
 }
 
-.pad p {
-  color: #d6d6d6;
-}
-
-.light p {
+.pad p, .light p {
   color: #d6d6d6;
 }
 
@@ -998,6 +1091,18 @@ dialog video {
   nav.open {
     display: flex;
     flex-direction: column;
+  }
+
+  .page-index header nav {
+    gap: 0;
+  }
+
+  .page-index header nav a {
+    width: 100%;
+    font-size: 28px;
+    padding: 18px 0;
+    border-top: 1px solid #2a2a2a;
+    min-height: auto;
   }
 
   nav > a:not(.pill), .group {
