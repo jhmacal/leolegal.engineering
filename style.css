@@ -179,18 +179,42 @@ nav {
 }
 
 .badge {
-  font-size: 0.78em;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72em;
+  line-height: 1;
   color: var(--y);
   background: #2a250a;
-  padding: 0.36em 0.76em;
+  padding: 0.38em 0.75em;
   border-radius: 99px;
   white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-nav a:not(.pill):hover, nav [aria-current="page"], footer > a:hover {
+.badge:hover {
+  background: var(--y);
+  color: var(--k);
+}
+
+nav a:not(.pill):not(.badge) {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  padding-block: 4px;
+  transition: color 0.2s ease;
+}
+
+nav a:not(.pill):not(.badge):hover,
+footer > a:hover {
   color: var(--y);
+}
+
+nav a[aria-current="page"] {
+  color: var(--w);
   text-decoration: underline;
-  text-underline-offset: 0.42em;
+  text-decoration-color: var(--y);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
 }
 
 .pill {
