@@ -61,9 +61,28 @@
   const dispatch = {
     title: 'Field dispatch',
     summary: 'Match a repair to a crew, travel time and arrival window.',
-    preview: label('Repair 105 · Zone 04') +
-      row('Crew A', 'Late arrival', 'lp-bad') + track([[3, slate], [2, coral]], 6) +
-      row('Crew B', 'Noon to 2 pm', 'lp-good') + track([[2, slate], [1, mint], [2, gold]], 6),
+    preview: `<svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+      <g font-family="system-ui, sans-serif" font-size="13" fill="#f6f7fa">
+        <text x="7" y="17" font-weight="650">Cooling repair 105</text>
+        <text x="331" y="17" text-anchor="end" fill="#b9c5cf" font-family="monospace" font-size="12">WED / ZONE 04</text>
+        <path d="M76 43V121M118 43V121M160 43V121M202 43V121M244 43V121M286 43V121M328 43V121" stroke="#374452"/>
+        <g fill="#b9c5cf" font-size="12" text-anchor="middle" font-family="monospace">
+          <text x="76" y="37">09</text><text x="118" y="37">10</text><text x="160" y="37">11</text>
+          <text x="202" y="37" fill="#ffd600">12</text><text x="244" y="37">13</text><text x="286" y="37">14</text><text x="328" y="37">15</text>
+        </g>
+        <text x="7" y="66">Crew A</text><text x="7" y="104">Crew B</text>
+        <rect x="77" y="47" width="123" height="29" rx="4" fill="#171e26" stroke="#374452"/>
+        <rect x="204" y="47" width="81" height="29" rx="4" fill="#432828" stroke="#ff907a"/>
+        <text x="88" y="66">North install</text><text x="244" y="66" text-anchor="middle" fill="#ff907a">Late · 2 pm</text>
+        <rect x="77" y="85" width="81" height="29" rx="4" fill="#171e26" stroke="#374452"/>
+        <text x="88" y="104">Service</text>
+        <path class="lp-draw" pathLength="1" d="M164 100H194M187 93L194 100L187 107" stroke="#78e4bf" stroke-width="2" fill="none"/>
+        <g class="lp-pop lp-late"><rect x="204" y="85" width="81" height="29" rx="4" fill="#ffd600"/>
+          <text x="244" y="104" text-anchor="middle" fill="#0b1015" font-weight="700">Repair</text>
+          <path d="M297 99l6 6 13-14" stroke="#78e4bf" stroke-width="2.5" fill="none"/></g>
+        <path d="M202 41V122" stroke="#ffd600" stroke-dasharray="3 3"/><circle class="lp-blink" cx="202" cy="122" r="3" fill="#ffd600"/>
+      </g>
+    </svg>`,
     mount(root) {
       let crew = 0, slot = 0, occupied = false, reserved = false;
       const names = ['Crew A', 'Crew B', 'Crew C'];
@@ -116,9 +135,30 @@
   const knowledge = {
     title: 'Policy dependencies',
     summary: 'Trace policy changes to the records and owners they affect.',
-    preview: panel(label('Vendor retention · 1.1') +
-      row('§ 3.1', '<del>36</del> <ins>60 months</ins>') +
-      row('§ 5.4', 'Twice a year'), true) + row('3 records', '2 owners'),
+    preview: `<svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+      <g font-family="system-ui, sans-serif" font-size="13" fill="#f6f7fa">
+        <text x="7" y="17" font-weight="650">Vendor retention</text>
+        <text x="333" y="17" fill="#b9c5cf" text-anchor="end" font-family="monospace" font-size="12">3 LINKED RECORDS</text>
+        <rect x="7" y="30" width="133" height="94" rx="4" fill="#171e26" stroke="#374452"/>
+        <path d="M8 88H139" stroke="#374452"/>
+        <text x="17" y="48" fill="#b9c5cf" font-family="monospace" font-size="12">§ 3.1 / MONTHS</text>
+        <text x="17" y="76" fill="#ff907a" font-size="21">36</text>
+        <path d="M16 69H45" stroke="#ff907a" stroke-width="2"/>
+        <path d="M53 69H76M70 63L76 69L70 75" stroke="#b9c5cf" stroke-width="1.5" fill="none"/>
+        <text x="86" y="77" fill="#ffd600" font-size="25" font-weight="700">60</text>
+        <text x="17" y="110" fill="#78e4bf">§ 5.4 Review</text>
+        <g fill="none" stroke-width="1.8">
+          <path class="lp-draw" pathLength="1" d="M140 62H162Q168 62 168 56V49Q168 43 174 43H192M162 62Q168 62 168 68V70Q168 76 174 76H192" stroke="#ffd600"/>
+          <path class="lp-draw lp-late" pathLength="1" d="M140 106H160L172 110H192" stroke="#78e4bf"/>
+        </g>
+        <circle class="lp-blink" cx="140" cy="62" r="3.5" fill="#ffd600"/><circle cx="140" cy="106" r="3.5" fill="#78e4bf"/>
+        <g class="lp-pop lp-late">
+          <g fill="#171e26" stroke="#374452"><rect x="192" y="29" width="141" height="28" rx="4"/><rect x="192" y="62" width="141" height="28" rx="4"/><rect x="192" y="96" width="141" height="28" rx="4"/></g>
+          <circle cx="203" cy="43" r="3" fill="#ffd600"/><circle cx="203" cy="76" r="3" fill="#ffd600"/><circle cx="203" cy="110" r="3" fill="#78e4bf"/>
+          <text x="213" y="48">Archive rule</text><text x="213" y="81">Vendor checklist</text><text x="213" y="115">Review calendar</text>
+        </g>
+      </g>
+    </svg>`,
     mount(root) {
       const clauses = [
         { name: '§ 3.1 Retention', from: '36 months', to: '60 months',
@@ -170,9 +210,31 @@
   const booking = {
     title: 'Workshop booking',
     summary: 'Find a session for the whole group and review the booking.',
-    preview: label('Light &amp; form · June 12') +
-      row('10 am', '2 seats') + row('1 pm', '4 seats', 'lp-good') +
-      row('4 pm', 'Full', 'lp-bad') + row('3 guests', '$135'),
+    preview: `<svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+      <g font-family="system-ui, sans-serif" font-size="13" fill="#f6f7fa">
+        <text x="7" y="17" font-weight="650">Light &amp; form</text>
+        <text x="331" y="17" text-anchor="end" fill="#b9c5cf" font-family="monospace" font-size="12">JUN 12 / STUDIO B</text>
+        <rect x="6" y="61" width="211" height="31" rx="4" fill="#ffd600" fill-opacity=".08" stroke="#ffd600"/>
+        <text x="14" y="49">10 am</text><text x="14" y="81" fill="#ffd600" font-weight="700">1 pm</text><text x="14" y="113">4 pm</text>
+        <g stroke="#374452" stroke-width="13" stroke-dasharray="11 5">
+          <path d="M70 44H161M70 76H161M70 108H161"/>
+        </g>
+        <path d="M70 44H97M70 76H129" stroke="#78e4bf" stroke-width="13" stroke-dasharray="11 5"/>
+        <g class="lp-pop">
+          <path d="M70 76H113" stroke="#ffd600" stroke-width="13" stroke-dasharray="11 5"/>
+          <path d="M72 76l2 2 5-5M88 76l2 2 5-5M104 76l2 2 5-5" fill="none" stroke="#0b1015" stroke-width="1.5"/>
+        </g>
+        <text x="208" y="49" text-anchor="end" fill="#b9c5cf">2 left</text>
+        <text x="208" y="81" text-anchor="end" fill="#78e4bf">1 left</text>
+        <text x="208" y="113" text-anchor="end" fill="#ff907a">Full</text>
+        <g class="lp-pop lp-late" text-anchor="middle">
+          <rect x="229" y="29" width="104" height="95" rx="4" fill="#171e26" stroke="#374452"/>
+          <text x="281" y="51" fill="#b9c5cf" font-family="monospace" font-size="12">3 GUESTS</text>
+          <text x="281" y="82" font-size="26" font-weight="700" fill="#ffd600">$135</text>
+          <text x="281" y="106" fill="#b9c5cf">90 min</text>
+        </g>
+      </g>
+    </svg>`,
     mount(root) {
       const times = ['10 am', '1 pm', '4 pm'];
       const ends = ['11:30 am', '2:30 pm', '5:30 pm'];
@@ -237,7 +299,26 @@
   const story = {
     title: 'Production timeline',
     summary: 'Compare cuts and protect the closing shot while editing to time.',
-    preview: frames() + timeline('Cut A', baseline) + timeline('Cut B', [4, 5, 5]),
+    preview: `<svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+      <g font-family="system-ui, sans-serif" font-size="13" fill="#f6f7fa">
+        <text x="7" y="16" font-weight="650">Sequence review</text>
+        <text x="333" y="16" text-anchor="end" font-family="monospace" font-size="12" fill="#ff907a">+2 S OVER</text>
+        <image href="assets/threshold.jpg" x="7" y="24" width="105" height="53" preserveAspectRatio="xMidYMid slice"/>
+        <image href="assets/19.jpg" x="117" y="24" width="105" height="53" preserveAspectRatio="xMidYMid slice"/>
+        <image href="assets/14.jpg" x="227" y="24" width="106" height="53" preserveAspectRatio="xMidYMid slice"/>
+        <rect x="117" y="24" width="105" height="53" stroke="#ffd600" stroke-width="1.5" fill="none"/>
+        <text x="7" y="98">A</text><text x="7" y="122">B</text>
+        <g fill="#374452"><rect x="29" y="86" width="264" height="14" rx="2"/><rect x="29" y="110" width="264" height="14" rx="2"/></g>
+        <g fill="#b9c5cf"><rect x="29" y="86" width="74" height="14" rx="2"/><rect x="29" y="110" width="74" height="14" rx="2"/></g>
+        <rect x="105" y="86" width="54" height="14" rx="2" fill="#ffd600"/>
+        <rect x="161" y="86" width="94" height="14" rx="2" fill="#78e4bf"/>
+        <g class="lp-pop"><rect x="105" y="110" width="92" height="14" rx="2" fill="#ffd600"/>
+          <rect x="199" y="110" width="94" height="14" rx="2" fill="#78e4bf"/></g>
+        <path class="lp-draw lp-late" pathLength="1" d="M160 22V129" stroke="#f6f7fa" stroke-width="1.5"/>
+        <path class="lp-blink" d="M155 21H165L160 29Z" fill="#f6f7fa"/>
+        <text x="333" y="98" text-anchor="end">12 s</text><text x="333" y="122" text-anchor="end" fill="#ff907a">14 s</text>
+      </g>
+    </svg>`,
     mount(root) {
       const lengths = [4, 5, 5];
       let decision = 'Pending';

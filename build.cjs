@@ -152,6 +152,22 @@ const industryNames = {
   booking: 'Digital Products & Experiences',
   story: 'Creative Technology & Production'
 };
+const exampleTasks = {
+  routing: 'Route a vendor renewal',
+  compare: 'Check the renewal deadline',
+  validate: 'Reconcile invoice 204',
+  assistant: 'Verify a payment request',
+  dashboard: 'Find unassigned requests',
+  case: 'Check for a duplicate',
+  files: 'Resolve a filename conflict',
+  evaluation: 'Choose a candidate for a pilot',
+  release: 'Review a draft for release',
+  training: 'Correct a payout promise',
+  dispatch: 'Schedule a repair',
+  knowledge: 'Trace a policy change',
+  booking: 'Reserve three seats',
+  story: 'Fit a 12 second brief'
+};
 const capabilitiesExamples = {
   workflows: ['routing'],
   'business-tools': ['compare', 'validate', 'assistant', 'dashboard', 'case', 'files'],
@@ -161,36 +177,42 @@ const capabilitiesExamples = {
 const escapeText = s => s.replace(/&(?!(?:amp|quot|lt|gt|#39);)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function portfolio(ids, label) {
-  const cards = ids.map((id, i) => {
+  const cards = ids.map(id => {
     const { title, summary, preview } = examples[id];
-    const n = String(i + 1).padStart(2, '0');
-    return `<article class="lp-card">
+    const name = escapeText(title);
+    const category = industryNames[id];
+    return `<article class="lp-card" data-product="${id}">
           <div class="lp-headline">
-            <div class="lp-kicker">${n} &nbsp; / &nbsp; ${escapeText(industryNames[id] || 'Example')}</div>
-            <h3>${escapeText(title)}</h3>
-            <p>${escapeText(summary)}</p>
+            ${category ? '<div class="lp-kicker">' + escapeText(category) + '</div>' : ''}
+            <h3><button type="button" class="lp-toggle" data-example="${id}" aria-expanded="false" aria-controls="panel-${id}" aria-describedby="description-${id}">${name}<span class="lp-plus" aria-hidden="true"></span></button></h3>
+            <p id="description-${id}">${escapeText(summary)}</p>
           </div>
           <div class="lp-preview" aria-hidden="true">${preview}</div>
-          <a class="lp-launch" href="#example-${id}" data-example="${id}" aria-label="Open example for ${escapeText(title)}">Open example ${arrow}</a>
-        </article>`;
+        </article>
+        <section class="lp-stage" id="panel-${id}" aria-label="${name}" tabindex="-1" hidden>
+          <div class="lp-rail">
+            <h3>${exampleTasks[id]}</h3>
+            <button type="button" class="lp-reset">Reset</button>
+            <button type="button" class="lp-collapse" aria-label="Collapse ${name}"><span aria-hidden="true"></span></button>
+          </div>
+          <div class="lp-body"></div>
+        </section>`;
   });
   return `<section class="lp-section" aria-label="${escapeText(label)}">
-      <div class="lp-browse">
-        <div class="lp-intro"><h3>${escapeText(label)}</h3><span>Interactive examples · Sample data</span></div>
-        <div class="lp-cards lp-count-${ids.length}">
-          ${cards.join('\n          ')}
-        </div>
-        <noscript>Enable JavaScript to use the examples.</noscript>
+      <div class="lp-intro"><h3>${escapeText(label)}</h3><span>Interactive · Sample data</span></div>
+      <div class="lp-cards lp-count-${ids.length}">
+        ${cards.join('\n        ')}
       </div>
-      <div class="lp-stage" hidden></div>
+      <noscript>Enable JavaScript to use the tools.</noscript>
     </section>`;
 }
 
+
 function portfolioIncludes(page) {
   return [
-    '<link rel="stylesheet" href="portfolio.css?v=1">',
-    ...portfolioScripts[page].map(name => '<script defer src="portfolio-' + name + '.js?v=1"></script>'),
-    '<script defer src="portfolio.js?v=1"></script>'
+    '<link rel="stylesheet" href="portfolio.css?v=2">',
+    ...portfolioScripts[page].map(name => '<script defer src="portfolio-' + name + '.js?v=2"></script>'),
+    '<script defer src="portfolio.js?v=2"></script>'
   ].join('\n  ');
 }
 
@@ -219,7 +241,7 @@ ${filmHeader('09-capabilities', 'A scanner routes a form with a missing check in
   'We help organizations find the right work to automate, build the systems to support it, and verify that the technology performs as intended. Choose a capability to see what an engagement could produce.')}
 <section class="light rows cap-list">
   ${coreCapabilities.map(c => `
-  <details id="${c.id}"${c.id === 'business-tools' ? ' open' : ''}>
+  <details id="${c.id}" open>
     <summary>
       <small>${c.num}</small>
       <h2>${c.title}</h2>
@@ -556,7 +578,7 @@ pages.forEach(p => {
     return `<a href="${href}"${active}>${label}</a>`;
   }).join('\n      ');
 
-  const version = portfolioScripts[p.file] ? 7 : assetVersion;
+  const version = portfolioScripts[p.file] ? 8 : assetVersion;
   const html = `<!doctype html>
 <html lang="en">
 <head>

@@ -138,7 +138,7 @@ if (heroVideo) {
 }
 
 /* Open matching capability accordion from URL hash & handle legacy #beyond redirect */
-const openHashDetails = (initial = false) => {
+const openHashDetails = () => {
   const hash = window.location.hash;
   if (!hash) return;
   if (document.body.classList.contains('page-capabilities') && hash === '#beyond') {
@@ -149,16 +149,12 @@ const openHashDetails = (initial = false) => {
   const id = hash.slice(1);
   const target = document.getElementById(legacy[id] || id);
   if (target && target.tagName === 'DETAILS') {
-    if (initial) {
-      const portfolio = document.getElementById('business-tools');
-      if (portfolio && portfolio !== target) portfolio.open = false;
-    }
     target.open = true;
     target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
   }
 };
-openHashDetails(true);
-window.addEventListener('hashchange', () => openHashDetails());
+openHashDetails();
+window.addEventListener('hashchange', openHashDetails);
 
 /* Workflow Demonstration (test.html) */
 const workflowDemo = document.getElementById('workflowDemo');

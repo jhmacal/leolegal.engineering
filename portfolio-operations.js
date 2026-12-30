@@ -43,15 +43,36 @@
   const dashboard = {
     title: 'Internal dashboards',
     summary: 'Find operational bottlenecks and act on the records behind them.',
-    preview: `${stats([['Requests', '108'], ['Exceptions', '12'], ['Unassigned', days.flatMap(day => day.records).filter(record => !record[2]).length]])}
-      <svg class="lp-trend" viewBox="0 0 260 84" aria-hidden="true">
-        ${days.slice(0, 5).map((day, i) => `<g transform="translate(${i * 52} 0)">
-          <rect x="10" y="${60 - day.requests * 2}" width="32" height="${day.requests * 2}" fill="#8795a3"/>
-          <rect x="10" y="${60 - day.requests * 2}" width="32" height="${day.records.length * 2}" fill="#ffd600"/>
-          <text x="26" y="78" fill="#e5ebf2" font-size="11" text-anchor="middle">${day.short}</text>
-        </g>`).join('')}
-      </svg>
-      ${row('Thursday exceptions', '5 of 28', 'lp-active')}`,
+    preview: `<svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+        <rect x="4" y="6" width="91" height="68" rx="4" fill="#171e26" stroke="#374452"/>
+        <text x="14" y="23" fill="#b9c5cf" font-size="11.5" font-family="monospace">REQUESTS</text>
+        <text x="13" y="57" fill="#f6f7fa" font-size="32" font-weight="700">108</text>
+        <rect x="4" y="80" width="91" height="46" rx="4" fill="#171e26" stroke="#374452"/>
+        <text x="14" y="98" fill="#b9c5cf" font-size="11.5" font-family="monospace">EXCEPTIONS</text>
+        <text x="14" y="119" fill="#ffd600" font-size="20" font-weight="700">12</text>
+        <circle cx="79" cy="112" r="4" fill="#ffd600" class="lp-blink"/>
+        <rect x="103" y="6" width="233" height="120" rx="4" fill="#171e26" stroke="#374452"/>
+        <text x="113" y="22" fill="#b9c5cf" font-family="monospace" font-size="11.5">WEEKLY VOLUME</text>
+        <text x="326" y="22" text-anchor="end" fill="#ffd600" font-size="12">5 of 28</text>
+        <g stroke="#374452" stroke-width="0.7" opacity=".72">
+          <line x1="115" y1="43" x2="325" y2="43"/><line x1="115" y1="61" x2="325" y2="61"/>
+          <line x1="115" y1="79" x2="325" y2="79"/><line x1="115" y1="99" x2="325" y2="99"/>
+        </g>
+        <g fill="#728da6">
+          <rect class="lp-grow" x="125" y="64" width="22" height="35" rx="2"/><rect class="lp-grow" x="166" y="43" width="22" height="56" rx="2"/>
+          <rect class="lp-grow" x="207" y="55" width="22" height="44" rx="2"/><rect class="lp-grow" x="248" y="34" width="22" height="65" rx="2"/>
+          <rect class="lp-grow" x="289" y="48" width="22" height="51" rx="2"/>
+        </g>
+        <g fill="#ffd600">
+          <rect class="lp-grow" x="125" y="64" width="22" height="3"/><rect class="lp-grow" x="166" y="43" width="22" height="5"/>
+          <rect class="lp-grow" x="207" y="55" width="22" height="5"/><rect class="lp-blink" x="248" y="34" width="22" height="12"/>
+          <rect class="lp-grow" x="289" y="48" width="22" height="5"/>
+        </g>
+        <g font-size="12" font-family="monospace" fill="#b9c5cf" text-anchor="middle">
+          <text x="136" y="115">M</text><text x="177" y="115">Tu</text><text x="218" y="115">W</text>
+          <text x="259" y="115" fill="#ffd600">Th</text><text x="300" y="115">F</text>
+        </g>
+      </svg>`,
     mount(root) {
       const records = days.flatMap((day, dayIndex) => day.records.map(([id, reason, owner, time]) => ({ dayIndex, id, reason, owner, time })));
       let dayIndex = 3;
@@ -127,9 +148,30 @@
   const caseDesk = {
     title: 'Intake & case management',
     summary: 'Reconcile similar requests and assign cases with a traceable handoff.',
-    preview: `${grid(panel('Inbox', row('REQ 104', 'Assigned', 'lp-good') + row('REQ 105', 'New', 'lp-bad')),
-      panel('Match evidence', row('Account', 'A17') + row('Order 104', '804') + row('Order 105', '840', 'lp-bad'), true))}
-      ${flow([['Received', '09:18', 'lp-good'], ['Match', '2 records'], ['Next', 'Review', 'lp-active']])}`,
+    preview: `<svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+        <text x="7" y="15" fill="#b9c5cf" font-size="11.5" font-family="monospace">A17 · DAMAGE CLAIMS</text>
+        <text x="333" y="15" fill="#ffd600" font-size="11.5" font-family="monospace" text-anchor="end">2 RECORDS</text>
+        <rect x="5" y="22" width="113" height="40" rx="4" fill="#171e26" stroke="#374452"/>
+        <rect x="5" y="79" width="113" height="40" rx="4" fill="#171e26" stroke="#ffd600"/>
+        <g font-family="monospace" font-size="12" fill="#b9c5cf">
+          <text x="15" y="37">REQ 104</text><text x="15" y="94">REQ 105</text>
+        </g>
+        <text x="15" y="54" fill="#f6f7fa" font-size="15" font-weight="700">Order 804</text>
+        <text x="15" y="111" fill="#ffd600" font-size="15" font-weight="700">Order 840</text>
+        <path d="M118 42H132V66H142 M118 99H132V76H142" fill="none" stroke="#ffd600" stroke-width="1.5" pathLength="1" class="lp-draw"/>
+        <rect x="142" y="52" width="74" height="38" rx="4" fill="#171e26" stroke="#ffd600"/>
+        <text x="179" y="67" fill="#ffd600" text-anchor="middle" font-size="11.5" font-family="monospace">MATCH</text>
+        <text x="179" y="82" fill="#f6f7fa" font-size="13" text-anchor="middle">Distinct</text>
+        <path d="M216 66H228V42H235 M216 76H228V99H235" fill="none" stroke="#78e4bf" stroke-width="1.5" pathLength="1" class="lp-draw lp-late"/>
+        <g class="lp-pop lp-late">
+          <rect x="235" y="22" width="100" height="40" rx="4" fill="#171e26" stroke="#374452"/>
+          <text x="244" y="38" fill="#b9c5cf" font-family="monospace" font-size="11.5">OWNER</text>
+          <text x="244" y="54" fill="#78e4bf" font-size="14">M. Rivera</text>
+          <rect x="235" y="79" width="100" height="40" rx="4" fill="#171e26" stroke="#374452"/>
+          <text x="244" y="95" fill="#b9c5cf" font-family="monospace" font-size="11.5">NEW OWNER</text>
+          <text x="244" y="111" fill="#78e4bf" font-size="14">J. Kim</text>
+        </g>
+      </svg>`,
     mount(root) {
       let order = '840';
       let decision = '';
@@ -231,9 +273,31 @@
   const files = {
     title: 'Specialized desktop & web applications',
     summary: 'Preview file operations, catch collisions and safely undo completed copies.',
-    preview: `${panel('VIRTUAL INTAKE / DRY RUN', row('East · report.pdf', 'PDF/report.pdf') +
-      row('West · report.pdf', 'Collision', 'lp-bad') + row('West · notes.docx', 'Word/notes.docx', 'lp-good'))}
-      ${stats([['Files', '3'], ['Conflicts', '2'], ['Written', '0']])}`,
+    preview: `<svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+        <rect x="5" y="6" width="123" height="120" rx="4" fill="#171e26" stroke="#374452"/>
+        <text x="14" y="23" fill="#b9c5cf" font-family="monospace" font-size="11.5">INTAKE / APRIL</text>
+        <g fill="none" stroke="#7891a9" stroke-width="1.3">
+          <path d="M14 32h11l4 4h11v13H14z M14 63h11l4 4h11V80H14z"/>
+          <path d="M27 49v10h10 M27 80v10h10v21"/>
+        </g>
+        <g fill="#f6f7fa" font-size="13"><text x="45" y="45">East</text><text x="45" y="76">West</text></g>
+        <g fill="#b9c5cf" font-family="monospace" font-size="12">
+          <text x="43" y="59">report.pdf</text><text x="43" y="90">report.pdf</text><text x="43" y="111">notes.docx</text>
+        </g>
+        <g fill="none" pathLength="1">
+          <path d="M128 53H141V39H155 M128 85H141V39H155" stroke="#ff907a" stroke-width="1.5" pathLength="1" class="lp-draw"/>
+          <path d="M128 109H155" stroke="#78e4bf" stroke-width="1.5" pathLength="1" class="lp-draw"/>
+        </g>
+        <rect x="155" y="6" width="180" height="72" rx="4" fill="#171e26" stroke="#ff907a"/>
+        <path d="M166 17l7 13h-14z" fill="none" stroke="#ff907a" stroke-width="1.3" class="lp-blink"/>
+        <text x="182" y="27" fill="#ff907a" font-size="12.5" font-weight="700">NAME COLLISION</text>
+        <text x="166" y="47" fill="#f6f7fa" font-family="monospace" font-size="12">PDF/report.pdf</text>
+        <text x="166" y="65" fill="#78e4bf" font-family="monospace" font-size="11.5" class="lp-pop lp-late">PDF/West_report.pdf</text>
+        <rect x="155" y="85" width="180" height="41" rx="4" fill="#171e26" stroke="#374452"/>
+        <text x="166" y="101" fill="#78e4bf" font-size="11.5" font-family="monospace">READY</text>
+        <text x="166" y="117" fill="#f6f7fa" font-size="12" font-family="monospace">Word/notes.docx</text>
+        <text x="329" y="101" fill="#b9c5cf" text-anchor="end" font-size="11.5">DRY RUN</text>
+      </svg>`,
     mount(root) {
       let includeRegion = false;
       let simulatedFailure = false;
@@ -314,8 +378,36 @@
   const routing = {
     title: 'Request routing',
     summary: 'Connect systems, stop at approval exceptions and resume without duplicates.',
-    preview: `${flow([['01 Inbox', 'Email 901', 'lp-good'], ['02 Directory', 'V04', 'lp-good'], ['03 Approval', 'Owner missing', 'lp-bad'], ['04 Register', 'Waiting']])}
-      ${panel('RULE · RENEWALS', row('Request amount', '$6,400') + row('Approval limit', '$5,000') + row('Fallback', 'Procurement lead', 'lp-active'))}`,
+    preview: `<svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+        <text x="5" y="15" fill="#b9c5cf" font-size="11.5" font-family="monospace">RUN 812</text>
+        <text x="335" y="15" fill="#ffd600" font-size="12" text-anchor="end">APPROVAL REQUIRED</text>
+        <g fill="none" stroke-width="1.5">
+          <path d="M72 53H88 M155 53H171" stroke="#78e4bf" pathLength="1" class="lp-draw"/>
+          <path d="M254 53H269" stroke="#ffd600" stroke-dasharray="3 3" pathLength="1" class="lp-draw lp-late"/>
+        </g>
+        <g fill="#171e26">
+          <rect x="5" y="30" width="67" height="46" rx="4" stroke="#374452"/>
+          <rect x="88" y="30" width="67" height="46" rx="4" stroke="#374452"/>
+          <rect x="171" y="30" width="83" height="46" rx="4" stroke="#ffd600"/>
+          <rect x="269" y="30" width="66" height="46" rx="4" stroke="#374452"/>
+        </g>
+        <g font-size="12" font-family="monospace" text-anchor="middle" fill="#b9c5cf">
+          <text x="38" y="46">INBOX</text><text x="121" y="46">VENDOR</text><text x="212" y="46" fill="#ffd600">APPROVAL</text><text x="302" y="46">REGISTER</text>
+        </g>
+        <g font-size="14" text-anchor="middle">
+          <text x="38" y="64" fill="#78e4bf">901</text><text x="121" y="64" fill="#78e4bf">V04</text>
+          <text x="212" y="64" fill="#ffd600">Paused</text><text x="302" y="64" fill="#b9c5cf">Waiting</text>
+        </g>
+        <path d="M212 76V85H170V92" stroke="#ffd600" stroke-width="1.4" fill="none" pathLength="1" class="lp-draw lp-late"/>
+        <circle cx="212" cy="77" r="3.5" fill="#ffd600" class="lp-blink"/>
+        <rect x="5" y="92" width="330" height="34" rx="4" fill="#171e26" stroke="#374452"/>
+        <text x="15" y="106" fill="#b9c5cf" font-size="11.5" font-family="monospace">AMOUNT</text>
+        <text x="15" y="120" fill="#f6f7fa" font-size="15" font-weight="700">$6,400</text>
+        <line x1="100" y1="99" x2="100" y2="119" stroke="#374452"/>
+        <text x="112" y="107" fill="#b9c5cf" font-size="11.5" font-family="monospace">FALLBACK</text>
+        <text x="112" y="120" fill="#78e4bf" font-size="13" class="lp-pop lp-late">Procurement lead</text>
+        <text x="325" y="120" text-anchor="end" fill="#ffd600" font-size="12">1 request</text>
+      </svg>`,
     mount(root) {
       let owner = '';
       let decision = '';

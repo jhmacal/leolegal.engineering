@@ -15,15 +15,15 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data:; media-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>Capabilities · Legal Engineering &amp; Operations</title>
-  <link rel="stylesheet" href="style.css?v=7">
-  <script defer src="site.js?v=7"></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script defer src="site.js?v=8"></script>
   <link rel="stylesheet" href="header-film.css">
   <script defer src="header-film.js"></script>
-  <link rel="stylesheet" href="portfolio.css?v=1">
-  <script defer src="portfolio-documents.js?v=1"></script>
-  <script defer src="portfolio-operations.js?v=1"></script>
-  <script defer src="portfolio-oversight.js?v=1"></script>
-  <script defer src="portfolio.js?v=1"></script>
+  <link rel="stylesheet" href="portfolio.css?v=2">
+  <script defer src="portfolio-documents.js?v=2"></script>
+  <script defer src="portfolio-operations.js?v=2"></script>
+  <script defer src="portfolio-oversight.js?v=2"></script>
+  <script defer src="portfolio.js?v=2"></script>
 </head>
 <body id="top" class="page-capabilities">
   <a href="#main" class="skip">Skip to content</a>
@@ -54,7 +54,7 @@
 </section>
 <section class="light rows cap-list">
 
-  <details id="workflows">
+  <details id="workflows" open>
     <summary>
       <small>01</small>
       <h2>Workflow Automation</h2>
@@ -80,23 +80,55 @@
       </div>
     </div>
     <section class="lp-section" aria-label="Follow a renewal request">
-      <div class="lp-browse">
-        <div class="lp-intro"><h3>Follow a renewal request</h3><span>Interactive examples · Sample data</span></div>
-        <div class="lp-cards lp-count-1">
-          <article class="lp-card">
+      <div class="lp-intro"><h3>Follow a renewal request</h3><span>Interactive · Sample data</span></div>
+      <div class="lp-cards lp-count-1">
+        <article class="lp-card" data-product="routing">
           <div class="lp-headline">
-            <div class="lp-kicker">01 &nbsp; / &nbsp; Example</div>
-            <h3>Request routing</h3>
-            <p>Connect systems, stop at approval exceptions and resume without duplicates.</p>
+
+            <h3><button type="button" class="lp-toggle" data-example="routing" aria-expanded="false" aria-controls="panel-routing" aria-describedby="description-routing">Request routing<span class="lp-plus" aria-hidden="true"></span></button></h3>
+            <p id="description-routing">Connect systems, stop at approval exceptions and resume without duplicates.</p>
           </div>
-          <div class="lp-preview" aria-hidden="true"><div class="lp-flow"><div class="lp-good"><small>01 Inbox</small><b>Email 901</b></div><div class="lp-good"><small>02 Directory</small><b>V04</b></div><div class="lp-bad"><small>03 Approval</small><b>Owner missing</b></div><div class=""><small>04 Register</small><b>Waiting</b></div></div>
-      <section class="lp-panel"><small class="lp-label">RULE · RENEWALS</small><div class="lp-row"><span>Request amount</span><b class="">$6,400</b></div><div class="lp-row"><span>Approval limit</span><b class="">$5,000</b></div><div class="lp-row"><span>Fallback</span><b class="lp-active">Procurement lead</b></div></section></div>
-          <a class="lp-launch" href="#example-routing" data-example="routing" aria-label="Open example for Request routing">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+          <div class="lp-preview" aria-hidden="true"><svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+        <text x="5" y="15" fill="#b9c5cf" font-size="11.5" font-family="monospace">RUN 812</text>
+        <text x="335" y="15" fill="#ffd600" font-size="12" text-anchor="end">APPROVAL REQUIRED</text>
+        <g fill="none" stroke-width="1.5">
+          <path d="M72 53H88 M155 53H171" stroke="#78e4bf" pathLength="1" class="lp-draw"/>
+          <path d="M254 53H269" stroke="#ffd600" stroke-dasharray="3 3" pathLength="1" class="lp-draw lp-late"/>
+        </g>
+        <g fill="#171e26">
+          <rect x="5" y="30" width="67" height="46" rx="4" stroke="#374452"/>
+          <rect x="88" y="30" width="67" height="46" rx="4" stroke="#374452"/>
+          <rect x="171" y="30" width="83" height="46" rx="4" stroke="#ffd600"/>
+          <rect x="269" y="30" width="66" height="46" rx="4" stroke="#374452"/>
+        </g>
+        <g font-size="12" font-family="monospace" text-anchor="middle" fill="#b9c5cf">
+          <text x="38" y="46">INBOX</text><text x="121" y="46">VENDOR</text><text x="212" y="46" fill="#ffd600">APPROVAL</text><text x="302" y="46">REGISTER</text>
+        </g>
+        <g font-size="14" text-anchor="middle">
+          <text x="38" y="64" fill="#78e4bf">901</text><text x="121" y="64" fill="#78e4bf">V04</text>
+          <text x="212" y="64" fill="#ffd600">Paused</text><text x="302" y="64" fill="#b9c5cf">Waiting</text>
+        </g>
+        <path d="M212 76V85H170V92" stroke="#ffd600" stroke-width="1.4" fill="none" pathLength="1" class="lp-draw lp-late"/>
+        <circle cx="212" cy="77" r="3.5" fill="#ffd600" class="lp-blink"/>
+        <rect x="5" y="92" width="330" height="34" rx="4" fill="#171e26" stroke="#374452"/>
+        <text x="15" y="106" fill="#b9c5cf" font-size="11.5" font-family="monospace">AMOUNT</text>
+        <text x="15" y="120" fill="#f6f7fa" font-size="15" font-weight="700">$6,400</text>
+        <line x1="100" y1="99" x2="100" y2="119" stroke="#374452"/>
+        <text x="112" y="107" fill="#b9c5cf" font-size="11.5" font-family="monospace">FALLBACK</text>
+        <text x="112" y="120" fill="#78e4bf" font-size="13" class="lp-pop lp-late">Procurement lead</text>
+        <text x="325" y="120" text-anchor="end" fill="#ffd600" font-size="12">1 request</text>
+      </svg></div>
         </article>
-        </div>
-        <noscript>Enable JavaScript to use the examples.</noscript>
+        <section class="lp-stage" id="panel-routing" aria-label="Request routing" tabindex="-1" hidden>
+          <div class="lp-rail">
+            <h3>Route a vendor renewal</h3>
+            <button type="button" class="lp-reset">Reset</button>
+            <button type="button" class="lp-collapse" aria-label="Collapse Request routing"><span aria-hidden="true"></span></button>
+          </div>
+          <div class="lp-body"></div>
+        </section>
       </div>
-      <div class="lp-stage" hidden></div>
+      <noscript>Enable JavaScript to use the tools.</noscript>
     </section>
   </details>
 
@@ -109,113 +141,263 @@
     </summary>
 
     <section class="lp-section" aria-label="Explore six tools">
-      <div class="lp-browse">
-        <div class="lp-intro"><h3>Explore six tools</h3><span>Interactive examples · Sample data</span></div>
-        <div class="lp-cards lp-count-6">
-          <article class="lp-card">
+      <div class="lp-intro"><h3>Explore six tools</h3><span>Interactive · Sample data</span></div>
+      <div class="lp-cards lp-count-6">
+        <article class="lp-card" data-product="compare">
           <div class="lp-headline">
-            <div class="lp-kicker">01 &nbsp; / &nbsp; Example</div>
-            <h3>Intelligent document comparison</h3>
-            <p>Trace a change in contract language to a new renewal deadline.</p>
+
+            <h3><button type="button" class="lp-toggle" data-example="compare" aria-expanded="false" aria-controls="panel-compare" aria-describedby="description-compare">Intelligent document comparison<span class="lp-plus" aria-hidden="true"></span></button></h3>
+            <p id="description-compare">Trace a change in contract language to a new renewal deadline.</p>
           </div>
           <div class="lp-preview" aria-hidden="true">
-        <div class="lp-label">Service agreement · Renewal</div>
-        <div class="lp-grid">
-          <div class="lp-paper"><div class="lp-label">§ 8.2 · Signed</div><del>30 days</del></div>
-          <div class="lp-paper"><div class="lp-label">§ 9.2 · Draft</div><ins>60 days</ins></div>
-        </div>
-        <div class="lp-row"><span>Notice deadline</span><strong>May 31 → May 1</strong></div></div>
-          <a class="lp-launch" href="#example-compare" data-example="compare" aria-label="Open example for Intelligent document comparison">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        <svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+          <g fill="#f6f7fa">
+            <path d="M8 6H139L154 21V95H8Z"/>
+            <path d="M186 6H317L332 21V95H186Z"/>
+          </g>
+          <path fill="#cbd4db" d="M139 6V21H154ZM317 6V21H332Z"/>
+          <g font-family="monospace" font-size="12" fill="#42505d">
+            <text x="19" y="24">§ 8.2 · SIGNED</text>
+            <text x="197" y="24">§ 9.2 · DRAFT</text>
+          </g>
+          <path d="M19 32H143M197 32H321" stroke="#c2cbd1"/>
+          <g font-family="Georgia,serif" font-size="15" fill="#151d24">
+            <text x="19" y="49">Renewal notice</text>
+            <text x="197" y="49">Renewal notice</text>
+            <rect x="18" y="56" width="82" height="26" rx="2" fill="#ff907a" fill-opacity=".48"/>
+            <text x="24" y="75" font-size="19" font-weight="bold">30 days</text>
+            <path class="lp-draw" pathLength="1" stroke="#af3829" stroke-width="2" d="M21 69H97"/>
+            <g class="lp-pop lp-late">
+              <rect x="196" y="56" width="82" height="26" rx="2" fill="#78e4bf" fill-opacity=".6"/>
+              <text x="202" y="75" font-size="19" font-weight="bold">60 days</text>
+              <path stroke="#1f795b" stroke-width="2" d="M196 82H278"/>
+            </g>
+          </g>
+          <path class="lp-draw" pathLength="1" d="M160 52H179L173 46M179 52L173 58" stroke="#ffd600" fill="none" stroke-width="2"/>
+          <g font-family="system-ui,sans-serif" font-size="14" font-weight="600">
+            <text x="8" y="120" fill="#b9c5cf">Cutoff</text>
+            <text x="92" y="120" fill="#f6f7fa">May 31</text>
+            <path class="lp-draw lp-late" pathLength="1" d="M151 115H268L262 110M268 115L262 120" stroke="#ffd600" stroke-width="1.5" fill="none"/>
+            <text x="332" y="120" text-anchor="end" fill="#ffd600">May 1</text>
+          </g>
+        </svg></div>
         </article>
-          <article class="lp-card">
+        <section class="lp-stage" id="panel-compare" aria-label="Intelligent document comparison" tabindex="-1" hidden>
+          <div class="lp-rail">
+            <h3>Check the renewal deadline</h3>
+            <button type="button" class="lp-reset">Reset</button>
+            <button type="button" class="lp-collapse" aria-label="Collapse Intelligent document comparison"><span aria-hidden="true"></span></button>
+          </div>
+          <div class="lp-body"></div>
+        </section>
+        <article class="lp-card" data-product="validate">
           <div class="lp-headline">
-            <div class="lp-kicker">02 &nbsp; / &nbsp; Example</div>
-            <h3>Data extraction &amp; validation</h3>
-            <p>Match invoice totals and flag charges outside the purchase order.</p>
+
+            <h3><button type="button" class="lp-toggle" data-example="validate" aria-expanded="false" aria-controls="panel-validate" aria-describedby="description-validate">Data extraction &amp; validation<span class="lp-plus" aria-hidden="true"></span></button></h3>
+            <p id="description-validate">Match invoice totals and flag charges outside the purchase order.</p>
           </div>
           <div class="lp-preview" aria-hidden="true">
-        <div class="lp-paper">
-          <div class="lp-label">Invoice 204 · PO 771</div>
-          <div class="lp-row"><span>5 kits × $240</span><strong>$1,200</strong></div>
-          <div class="lp-row"><span>Freight</span><strong><mark>$50</mark></strong></div>
-        </div>
-        <div class="lp-row"><span>Amount due</span><strong>$1,250</strong></div></div>
-          <a class="lp-launch" href="#example-validate" data-example="validate" aria-label="Open example for Data extraction &amp; validation">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        <svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+          <path d="M8 6H170V120L161 125L152 120L143 125L134 120L125 125L116 120L107 125L98 120L89 125L80 120L71 125L62 120L53 125L44 120L35 125L26 120L17 125L8 120Z" fill="#f6f7fa"/>
+          <g font-family="system-ui,sans-serif" fill="#171e26" font-size="13">
+            <text x="19" y="25" font-weight="700" font-size="15">Invoice 204</text>
+            <path d="M19 33H159M19 89H159" stroke="#acb9c5" stroke-dasharray="3 2"/>
+            <text x="19" y="51">5 kits</text>
+            <text x="158" y="51" text-anchor="end">$1,200</text>
+            <rect x="15" y="59" width="148" height="23" rx="2" fill="#ffd600" fill-opacity=".53"/>
+            <text x="19" y="75">Freight</text>
+            <text x="158" y="75" text-anchor="end" font-weight="700">$50</text>
+            <text x="19" y="109" font-weight="600">Total</text>
+            <text x="158" y="109" text-anchor="end" font-weight="700" font-size="15">$1,250</text>
+          </g>
+          <path class="lp-scan" d="M9 12H169" stroke="#ffd600" stroke-width="2"/>
+          <rect x="197" y="7" width="135" height="44" rx="4" fill="#171e26" stroke="#374452"/>
+          <text x="209" y="24" fill="#b9c5cf" font-size="12" font-family="monospace">PO 771</text>
+          <text x="209" y="42" fill="#f6f7fa" font-size="15" font-weight="600">$1,200</text>
+          <path class="lp-draw" pathLength="1" d="M297 30L303 36L319 20" fill="none" stroke="#78e4bf" stroke-width="2.5"/>
+          <path class="lp-draw lp-late" pathLength="1" d="M165 70H182Q186 70 186 74V87Q186 91 190 91H199" fill="none" stroke="#ffd600" stroke-width="1.6"/>
+          <g class="lp-pop lp-late">
+            <rect x="197" y="60" width="135" height="65" rx="4" fill="#171e26" stroke="#ff907a"/>
+            <text x="209" y="78" fill="#ff907a" font-family="monospace" font-size="12">UNAPPROVED</text>
+            <text x="209" y="106" fill="#f6f7fa" font-size="22" font-weight="600">$50</text>
+            <text x="258" y="105" fill="#b9c5cf" font-size="13">freight</text>
+          </g>
+        </svg></div>
         </article>
-          <article class="lp-card">
+        <section class="lp-stage" id="panel-validate" aria-label="Data extraction &amp; validation" tabindex="-1" hidden>
+          <div class="lp-rail">
+            <h3>Reconcile invoice 204</h3>
+            <button type="button" class="lp-reset">Reset</button>
+            <button type="button" class="lp-collapse" aria-label="Collapse Data extraction &amp; validation"><span aria-hidden="true"></span></button>
+          </div>
+          <div class="lp-body"></div>
+        </section>
+        <article class="lp-card" data-product="assistant">
           <div class="lp-headline">
-            <div class="lp-kicker">03 &nbsp; / &nbsp; Example</div>
-            <h3>Custom AI assistants</h3>
-            <p>Check an answer against the policy that supports it.</p>
+
+            <h3><button type="button" class="lp-toggle" data-example="assistant" aria-expanded="false" aria-controls="panel-assistant" aria-describedby="description-assistant">Custom AI assistants<span class="lp-plus" aria-hidden="true"></span></button></h3>
+            <p id="description-assistant">Check an answer against the policy that supports it.</p>
           </div>
           <div class="lp-preview" aria-hidden="true">
-        <div class="lp-label">Policy desk · Expenses</div>
-        <div class="lp-panel"><strong>Can I schedule the $720?</strong></div>
-        <div class="lp-note">Wait for written manager approval.</div>
-        <span class="lp-tag">Source · § 2.3</span></div>
-          <a class="lp-launch" href="#example-assistant" data-example="assistant" aria-label="Open example for Custom AI assistants">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        <svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+          <g font-family="system-ui,sans-serif">
+            <path d="M121 5H325Q332 5 332 12V39L322 34H121Q114 34 114 27V12Q114 5 121 5Z" fill="#26323e" stroke="#46596b"/>
+            <text x="128" y="24" fill="#f6f7fa" font-size="14">Can I schedule the $720?</text>
+            <g class="lp-pop">
+              <rect x="8" y="43" width="284" height="47" rx="5" fill="#171e26" stroke="#374452"/>
+              <path d="M20 61H26M20 66H31M20 71H26" stroke="#ffd600" stroke-width="2.5"/>
+              <text x="43" y="63" fill="#f6f7fa" font-size="14" font-weight="600">Wait for written approval.</text>
+              <text x="43" y="80" fill="#b9c5cf" font-size="13">Only the receipt is on file.</text>
+              <text x="255" y="62" fill="#78e4bf" font-size="13" font-family="monospace">[1]</text>
+            </g>
+            <path class="lp-draw lp-late" pathLength="1" d="M266 68V88Q266 93 261 93H204Q199 93 199 99V111" fill="none" stroke="#78e4bf" stroke-width="1.5"/>
+            <g class="lp-pop lp-late">
+              <rect x="8" y="99" width="324" height="28" rx="3" fill="#f6f7fa"/>
+              <text x="17" y="118" font-size="13" font-weight="600" fill="#171e26">Expenses § 2.3</text>
+              <rect x="124" y="104" width="196" height="18" rx="2" fill="#78e4bf" fill-opacity=".47"/>
+              <text x="130" y="118" font-size="13" fill="#171e26">Over $500 · Manager sign-off</text>
+            </g>
+          </g>
+        </svg></div>
         </article>
-          <article class="lp-card">
-          <div class="lp-headline">
-            <div class="lp-kicker">04 &nbsp; / &nbsp; Example</div>
-            <h3>Internal dashboards</h3>
-            <p>Find operational bottlenecks and act on the records behind them.</p>
+        <section class="lp-stage" id="panel-assistant" aria-label="Custom AI assistants" tabindex="-1" hidden>
+          <div class="lp-rail">
+            <h3>Verify a payment request</h3>
+            <button type="button" class="lp-reset">Reset</button>
+            <button type="button" class="lp-collapse" aria-label="Collapse Custom AI assistants"><span aria-hidden="true"></span></button>
           </div>
-          <div class="lp-preview" aria-hidden="true"><div class="lp-stats"><div><small>Requests</small><strong>108</strong></div><div><small>Exceptions</small><strong>12</strong></div><div><small>Unassigned</small><strong>6</strong></div></div>
-      <svg class="lp-trend" viewBox="0 0 260 84" aria-hidden="true">
-        <g transform="translate(0 0)">
-          <rect x="10" y="30" width="32" height="30" fill="#8795a3"/>
-          <rect x="10" y="30" width="32" height="2" fill="#ffd600"/>
-          <text x="26" y="78" fill="#e5ebf2" font-size="11" text-anchor="middle">M</text>
-        </g><g transform="translate(52 0)">
-          <rect x="10" y="12" width="32" height="48" fill="#8795a3"/>
-          <rect x="10" y="12" width="32" height="4" fill="#ffd600"/>
-          <text x="26" y="78" fill="#e5ebf2" font-size="11" text-anchor="middle">Tu</text>
-        </g><g transform="translate(104 0)">
-          <rect x="10" y="22" width="32" height="38" fill="#8795a3"/>
-          <rect x="10" y="22" width="32" height="4" fill="#ffd600"/>
-          <text x="26" y="78" fill="#e5ebf2" font-size="11" text-anchor="middle">W</text>
-        </g><g transform="translate(156 0)">
-          <rect x="10" y="4" width="32" height="56" fill="#8795a3"/>
-          <rect x="10" y="4" width="32" height="10" fill="#ffd600"/>
-          <text x="26" y="78" fill="#e5ebf2" font-size="11" text-anchor="middle">Th</text>
-        </g><g transform="translate(208 0)">
-          <rect x="10" y="16" width="32" height="44" fill="#8795a3"/>
-          <rect x="10" y="16" width="32" height="4" fill="#ffd600"/>
-          <text x="26" y="78" fill="#e5ebf2" font-size="11" text-anchor="middle">F</text>
+          <div class="lp-body"></div>
+        </section>
+        <article class="lp-card" data-product="dashboard">
+          <div class="lp-headline">
+
+            <h3><button type="button" class="lp-toggle" data-example="dashboard" aria-expanded="false" aria-controls="panel-dashboard" aria-describedby="description-dashboard">Internal dashboards<span class="lp-plus" aria-hidden="true"></span></button></h3>
+            <p id="description-dashboard">Find operational bottlenecks and act on the records behind them.</p>
+          </div>
+          <div class="lp-preview" aria-hidden="true"><svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+        <rect x="4" y="6" width="91" height="68" rx="4" fill="#171e26" stroke="#374452"/>
+        <text x="14" y="23" fill="#b9c5cf" font-size="11.5" font-family="monospace">REQUESTS</text>
+        <text x="13" y="57" fill="#f6f7fa" font-size="32" font-weight="700">108</text>
+        <rect x="4" y="80" width="91" height="46" rx="4" fill="#171e26" stroke="#374452"/>
+        <text x="14" y="98" fill="#b9c5cf" font-size="11.5" font-family="monospace">EXCEPTIONS</text>
+        <text x="14" y="119" fill="#ffd600" font-size="20" font-weight="700">12</text>
+        <circle cx="79" cy="112" r="4" fill="#ffd600" class="lp-blink"/>
+        <rect x="103" y="6" width="233" height="120" rx="4" fill="#171e26" stroke="#374452"/>
+        <text x="113" y="22" fill="#b9c5cf" font-family="monospace" font-size="11.5">WEEKLY VOLUME</text>
+        <text x="326" y="22" text-anchor="end" fill="#ffd600" font-size="12">5 of 28</text>
+        <g stroke="#374452" stroke-width="0.7" opacity=".72">
+          <line x1="115" y1="43" x2="325" y2="43"/><line x1="115" y1="61" x2="325" y2="61"/>
+          <line x1="115" y1="79" x2="325" y2="79"/><line x1="115" y1="99" x2="325" y2="99"/>
         </g>
-      </svg>
-      <div class="lp-row"><span>Thursday exceptions</span><b class="lp-active">5 of 28</b></div></div>
-          <a class="lp-launch" href="#example-dashboard" data-example="dashboard" aria-label="Open example for Internal dashboards">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        <g fill="#728da6">
+          <rect class="lp-grow" x="125" y="64" width="22" height="35" rx="2"/><rect class="lp-grow" x="166" y="43" width="22" height="56" rx="2"/>
+          <rect class="lp-grow" x="207" y="55" width="22" height="44" rx="2"/><rect class="lp-grow" x="248" y="34" width="22" height="65" rx="2"/>
+          <rect class="lp-grow" x="289" y="48" width="22" height="51" rx="2"/>
+        </g>
+        <g fill="#ffd600">
+          <rect class="lp-grow" x="125" y="64" width="22" height="3"/><rect class="lp-grow" x="166" y="43" width="22" height="5"/>
+          <rect class="lp-grow" x="207" y="55" width="22" height="5"/><rect class="lp-blink" x="248" y="34" width="22" height="12"/>
+          <rect class="lp-grow" x="289" y="48" width="22" height="5"/>
+        </g>
+        <g font-size="12" font-family="monospace" fill="#b9c5cf" text-anchor="middle">
+          <text x="136" y="115">M</text><text x="177" y="115">Tu</text><text x="218" y="115">W</text>
+          <text x="259" y="115" fill="#ffd600">Th</text><text x="300" y="115">F</text>
+        </g>
+      </svg></div>
         </article>
-          <article class="lp-card">
-          <div class="lp-headline">
-            <div class="lp-kicker">05 &nbsp; / &nbsp; Example</div>
-            <h3>Intake &amp; case management</h3>
-            <p>Reconcile similar requests and assign cases with a traceable handoff.</p>
+        <section class="lp-stage" id="panel-dashboard" aria-label="Internal dashboards" tabindex="-1" hidden>
+          <div class="lp-rail">
+            <h3>Find unassigned requests</h3>
+            <button type="button" class="lp-reset">Reset</button>
+            <button type="button" class="lp-collapse" aria-label="Collapse Internal dashboards"><span aria-hidden="true"></span></button>
           </div>
-          <div class="lp-preview" aria-hidden="true"><div class="lp-grid"><section class="lp-panel"><small class="lp-label">Inbox</small><div class="lp-row"><span>REQ 104</span><b class="lp-good">Assigned</b></div><div class="lp-row"><span>REQ 105</span><b class="lp-bad">New</b></div></section><section class="lp-panel lp-paper"><small class="lp-label">Match evidence</small><div class="lp-row"><span>Account</span><b class="">A17</b></div><div class="lp-row"><span>Order 104</span><b class="">804</b></div><div class="lp-row"><span>Order 105</span><b class="lp-bad">840</b></div></section></div>
-      <div class="lp-flow"><div class="lp-good"><small>Received</small><b>09:18</b></div><div class=""><small>Match</small><b>2 records</b></div><div class="lp-active"><small>Next</small><b>Review</b></div></div></div>
-          <a class="lp-launch" href="#example-case" data-example="case" aria-label="Open example for Intake &amp; case management">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
-        </article>
-          <article class="lp-card">
+          <div class="lp-body"></div>
+        </section>
+        <article class="lp-card" data-product="case">
           <div class="lp-headline">
-            <div class="lp-kicker">06 &nbsp; / &nbsp; Example</div>
-            <h3>Specialized desktop &amp; web applications</h3>
-            <p>Preview file operations, catch collisions and safely undo completed copies.</p>
+
+            <h3><button type="button" class="lp-toggle" data-example="case" aria-expanded="false" aria-controls="panel-case" aria-describedby="description-case">Intake &amp; case management<span class="lp-plus" aria-hidden="true"></span></button></h3>
+            <p id="description-case">Reconcile similar requests and assign cases with a traceable handoff.</p>
           </div>
-          <div class="lp-preview" aria-hidden="true"><section class="lp-panel"><small class="lp-label">VIRTUAL INTAKE / DRY RUN</small><div class="lp-row"><span>East · report.pdf</span><b class="">PDF/report.pdf</b></div><div class="lp-row"><span>West · report.pdf</span><b class="lp-bad">Collision</b></div><div class="lp-row"><span>West · notes.docx</span><b class="lp-good">Word/notes.docx</b></div></section>
-      <div class="lp-stats"><div><small>Files</small><strong>3</strong></div><div><small>Conflicts</small><strong>2</strong></div><div><small>Written</small><strong>0</strong></div></div></div>
-          <a class="lp-launch" href="#example-files" data-example="files" aria-label="Open example for Specialized desktop &amp; web applications">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+          <div class="lp-preview" aria-hidden="true"><svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+        <text x="7" y="15" fill="#b9c5cf" font-size="11.5" font-family="monospace">A17 · DAMAGE CLAIMS</text>
+        <text x="333" y="15" fill="#ffd600" font-size="11.5" font-family="monospace" text-anchor="end">2 RECORDS</text>
+        <rect x="5" y="22" width="113" height="40" rx="4" fill="#171e26" stroke="#374452"/>
+        <rect x="5" y="79" width="113" height="40" rx="4" fill="#171e26" stroke="#ffd600"/>
+        <g font-family="monospace" font-size="12" fill="#b9c5cf">
+          <text x="15" y="37">REQ 104</text><text x="15" y="94">REQ 105</text>
+        </g>
+        <text x="15" y="54" fill="#f6f7fa" font-size="15" font-weight="700">Order 804</text>
+        <text x="15" y="111" fill="#ffd600" font-size="15" font-weight="700">Order 840</text>
+        <path d="M118 42H132V66H142 M118 99H132V76H142" fill="none" stroke="#ffd600" stroke-width="1.5" pathLength="1" class="lp-draw"/>
+        <rect x="142" y="52" width="74" height="38" rx="4" fill="#171e26" stroke="#ffd600"/>
+        <text x="179" y="67" fill="#ffd600" text-anchor="middle" font-size="11.5" font-family="monospace">MATCH</text>
+        <text x="179" y="82" fill="#f6f7fa" font-size="13" text-anchor="middle">Distinct</text>
+        <path d="M216 66H228V42H235 M216 76H228V99H235" fill="none" stroke="#78e4bf" stroke-width="1.5" pathLength="1" class="lp-draw lp-late"/>
+        <g class="lp-pop lp-late">
+          <rect x="235" y="22" width="100" height="40" rx="4" fill="#171e26" stroke="#374452"/>
+          <text x="244" y="38" fill="#b9c5cf" font-family="monospace" font-size="11.5">OWNER</text>
+          <text x="244" y="54" fill="#78e4bf" font-size="14">M. Rivera</text>
+          <rect x="235" y="79" width="100" height="40" rx="4" fill="#171e26" stroke="#374452"/>
+          <text x="244" y="95" fill="#b9c5cf" font-family="monospace" font-size="11.5">NEW OWNER</text>
+          <text x="244" y="111" fill="#78e4bf" font-size="14">J. Kim</text>
+        </g>
+      </svg></div>
         </article>
-        </div>
-        <noscript>Enable JavaScript to use the examples.</noscript>
+        <section class="lp-stage" id="panel-case" aria-label="Intake &amp; case management" tabindex="-1" hidden>
+          <div class="lp-rail">
+            <h3>Check for a duplicate</h3>
+            <button type="button" class="lp-reset">Reset</button>
+            <button type="button" class="lp-collapse" aria-label="Collapse Intake &amp; case management"><span aria-hidden="true"></span></button>
+          </div>
+          <div class="lp-body"></div>
+        </section>
+        <article class="lp-card" data-product="files">
+          <div class="lp-headline">
+
+            <h3><button type="button" class="lp-toggle" data-example="files" aria-expanded="false" aria-controls="panel-files" aria-describedby="description-files">Specialized desktop &amp; web applications<span class="lp-plus" aria-hidden="true"></span></button></h3>
+            <p id="description-files">Preview file operations, catch collisions and safely undo completed copies.</p>
+          </div>
+          <div class="lp-preview" aria-hidden="true"><svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+        <rect x="5" y="6" width="123" height="120" rx="4" fill="#171e26" stroke="#374452"/>
+        <text x="14" y="23" fill="#b9c5cf" font-family="monospace" font-size="11.5">INTAKE / APRIL</text>
+        <g fill="none" stroke="#7891a9" stroke-width="1.3">
+          <path d="M14 32h11l4 4h11v13H14z M14 63h11l4 4h11V80H14z"/>
+          <path d="M27 49v10h10 M27 80v10h10v21"/>
+        </g>
+        <g fill="#f6f7fa" font-size="13"><text x="45" y="45">East</text><text x="45" y="76">West</text></g>
+        <g fill="#b9c5cf" font-family="monospace" font-size="12">
+          <text x="43" y="59">report.pdf</text><text x="43" y="90">report.pdf</text><text x="43" y="111">notes.docx</text>
+        </g>
+        <g fill="none" pathLength="1">
+          <path d="M128 53H141V39H155 M128 85H141V39H155" stroke="#ff907a" stroke-width="1.5" pathLength="1" class="lp-draw"/>
+          <path d="M128 109H155" stroke="#78e4bf" stroke-width="1.5" pathLength="1" class="lp-draw"/>
+        </g>
+        <rect x="155" y="6" width="180" height="72" rx="4" fill="#171e26" stroke="#ff907a"/>
+        <path d="M166 17l7 13h-14z" fill="none" stroke="#ff907a" stroke-width="1.3" class="lp-blink"/>
+        <text x="182" y="27" fill="#ff907a" font-size="12.5" font-weight="700">NAME COLLISION</text>
+        <text x="166" y="47" fill="#f6f7fa" font-family="monospace" font-size="12">PDF/report.pdf</text>
+        <text x="166" y="65" fill="#78e4bf" font-family="monospace" font-size="11.5" class="lp-pop lp-late">PDF/West_report.pdf</text>
+        <rect x="155" y="85" width="180" height="41" rx="4" fill="#171e26" stroke="#374452"/>
+        <text x="166" y="101" fill="#78e4bf" font-size="11.5" font-family="monospace">READY</text>
+        <text x="166" y="117" fill="#f6f7fa" font-size="12" font-family="monospace">Word/notes.docx</text>
+        <text x="329" y="101" fill="#b9c5cf" text-anchor="end" font-size="11.5">DRY RUN</text>
+      </svg></div>
+        </article>
+        <section class="lp-stage" id="panel-files" aria-label="Specialized desktop &amp; web applications" tabindex="-1" hidden>
+          <div class="lp-rail">
+            <h3>Resolve a filename conflict</h3>
+            <button type="button" class="lp-reset">Reset</button>
+            <button type="button" class="lp-collapse" aria-label="Collapse Specialized desktop &amp; web applications"><span aria-hidden="true"></span></button>
+          </div>
+          <div class="lp-body"></div>
+        </section>
       </div>
-      <div class="lp-stage" hidden></div>
+      <noscript>Enable JavaScript to use the tools.</noscript>
     </section>
   </details>
 
-  <details id="ai-strategy">
+  <details id="ai-strategy" open>
     <summary>
       <small>03</small>
       <h2>AI Strategy &amp; Governance</h2>
@@ -242,41 +424,105 @@
       </div>
     </div>
     <section class="lp-section" aria-label="Evaluate and oversee AI">
-      <div class="lp-browse">
-        <div class="lp-intro"><h3>Evaluate and oversee AI</h3><span>Interactive examples · Sample data</span></div>
-        <div class="lp-cards lp-count-2">
-          <article class="lp-card">
+      <div class="lp-intro"><h3>Evaluate and oversee AI</h3><span>Interactive · Sample data</span></div>
+      <div class="lp-cards lp-count-2">
+        <article class="lp-card" data-product="evaluation">
           <div class="lp-headline">
-            <div class="lp-kicker">01 &nbsp; / &nbsp; Example</div>
-            <h3>Candidate evaluation</h3>
-            <p>Compare two AI assistants against the same five review criteria.</p>
+
+            <h3><button type="button" class="lp-toggle" data-example="evaluation" aria-expanded="false" aria-controls="panel-evaluation" aria-describedby="description-evaluation">Candidate evaluation<span class="lp-plus" aria-hidden="true"></span></button></h3>
+            <p id="description-evaluation">Compare two AI assistants against the same five review criteria.</p>
           </div>
-          <div class="lp-preview" aria-hidden="true"><div class="lp-label">Agreement review · Five tests</div>
-      <div class="lp-row"><span>A · 4 / 5</span><strong class="lp-bad">Critical miss</strong></div>
-      <div class="lp-row"><span>B · 4 / 5</span><strong class="">Style miss</strong></div>
-      <div class="lp-paper">§ 4.2 &nbsp; <del>Immediately</del> &nbsp; <ins>30 days</ins></div></div>
-          <a class="lp-launch" href="#example-evaluation" data-example="evaluation" aria-label="Open example for Candidate evaluation">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+          <div class="lp-preview" aria-hidden="true"><svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+      <g font-family="system-ui,sans-serif" text-anchor="middle">
+        <g fill="#b9c5cf" font-size="12">
+          <text x="51" y="17">Term</text><text x="96" y="17">Fee</text>
+          <text x="141" y="17">Notice</text><text x="186" y="17">Date</text>
+          <text x="231" y="17">Style</text><text x="298" y="17">Score</text>
+        </g>
+        <g fill="#f6f7fa" font-size="15" font-weight="600">
+          <text x="14" y="46">A</text><text x="14" y="80">B</text>
+          <text x="298" y="47" font-size="19">4 / 5</text><text x="298" y="81" font-size="19">4 / 5</text>
+        </g>
+        <g fill="#173931" stroke="#306554">
+          <rect x="31" y="27" width="40" height="28" rx="4"/><rect x="76" y="27" width="40" height="28" rx="4"/>
+          <rect x="166" y="27" width="40" height="28" rx="4"/><rect x="211" y="27" width="40" height="28" rx="4"/>
+          <rect x="31" y="61" width="40" height="28" rx="4"/><rect x="76" y="61" width="40" height="28" rx="4"/>
+          <rect x="121" y="61" width="40" height="28" rx="4"/><rect x="166" y="61" width="40" height="28" rx="4"/>
+        </g>
+        <path class="lp-draw" pathLength="1" d="M45 41l4 4 8-9 M90 41l4 4 8-9 M180 41l4 4 8-9 M225 41l4 4 8-9 M45 75l4 4 8-9 M90 75l4 4 8-9 M135 75l4 4 8-9 M180 75l4 4 8-9" stroke="#78e4bf" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <g class="lp-pop">
+          <rect x="121" y="27" width="40" height="28" rx="4" fill="#4c2524" stroke="#ff907a"/>
+          <path d="M136 36l10 10m0-10-10 10" stroke="#ff907a" stroke-width="2.3" stroke-linecap="round"/>
+          <rect x="211" y="61" width="40" height="28" rx="4" fill="#443b15" stroke="#ffd600"/>
+          <text x="231" y="81" font-size="17" font-weight="700" fill="#ffd600">!</text>
+        </g>
+        <path d="M5 100H335" stroke="#374452"/>
+        <g class="lp-pop lp-late" font-size="13" font-weight="600">
+          <text x="79" y="121" fill="#ff907a">A · Critical error</text>
+          <text x="260" y="121" fill="#78e4bf">B · Pilot eligible</text>
+        </g>
+      </g>
+    </svg></div>
         </article>
-          <article class="lp-card">
+        <section class="lp-stage" id="panel-evaluation" aria-label="Candidate evaluation" tabindex="-1" hidden>
+          <div class="lp-rail">
+            <h3>Choose a candidate for a pilot</h3>
+            <button type="button" class="lp-reset">Reset</button>
+            <button type="button" class="lp-collapse" aria-label="Collapse Candidate evaluation"><span aria-hidden="true"></span></button>
+          </div>
+          <div class="lp-body"></div>
+        </section>
+        <article class="lp-card" data-product="release">
           <div class="lp-headline">
-            <div class="lp-kicker">02 &nbsp; / &nbsp; Example</div>
-            <h3>Release review</h3>
-            <p>Track policy changes, retest a draft and record two approvals.</p>
+
+            <h3><button type="button" class="lp-toggle" data-example="release" aria-expanded="false" aria-controls="panel-release" aria-describedby="description-release">Release review<span class="lp-plus" aria-hidden="true"></span></button></h3>
+            <p id="description-release">Track policy changes, retest a draft and record two approvals.</p>
           </div>
-          <div class="lp-preview" aria-hidden="true"><div class="lp-label">Draft 18 · Internal pilot</div>
-      <div class="lp-row"><span>Policy 1.4</span><strong class="lp-bad">Expired</strong></div>
-      <div class="lp-row"><span>Policy 2.1</span><strong class="lp-good">Current</strong></div>
-      <div class="lp-note">Release on hold · 2 signatures pending</div></div>
-          <a class="lp-launch" href="#example-release" data-example="release" aria-label="Open example for Release review">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+          <div class="lp-preview" aria-hidden="true"><svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+      <g font-family="system-ui,sans-serif">
+        <rect x="4" y="7" width="128" height="52" rx="4" fill="#171e26" stroke="#78433f"/>
+        <rect x="4" y="73" width="128" height="52" rx="4" fill="#171e26" stroke="#306554"/>
+        <g fill="none" stroke="#b9c5cf" stroke-width="1.4" stroke-linejoin="round">
+          <path d="M16 21h12l6 6v18H16z M28 21v6h6 M20 33h10m-10 5h7"/>
+          <path d="M16 87h12l6 6v18H16z M28 87v6h6 M20 99h10m-10 5h7"/>
+        </g>
+        <g fill="#f6f7fa" font-size="14" font-weight="600">
+          <text x="45" y="29">Policy 1.4</text><text x="45" y="95">Policy 2.1</text>
+        </g>
+        <text x="45" y="47" font-size="13" fill="#ff907a">Expired</text>
+        <text x="45" y="113" font-size="13" fill="#78e4bf">Current</text>
+        <path d="M132 99h26q6 0 6-6V66" stroke="#78e4bf" stroke-width="1.5" stroke-dasharray="3 4" fill="none"/>
+        <path class="lp-draw" pathLength="1" d="M132 33h26q6 0 6 6v21q0 6 6 6h26" fill="none" stroke="#ff907a" stroke-width="2"/>
+        <circle class="lp-blink" cx="164" cy="66" r="4" fill="#ff907a"/>
+        <rect x="195" y="7" width="141" height="118" rx="4" fill="#171e26" stroke="#374452"/>
+        <text x="208" y="29" fill="#b9c5cf" font-family="monospace" font-size="12">DRAFT 18.1</text>
+        <g class="lp-pop lp-late" fill="#ffd600">
+          <path d="M211 48v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#ffd600" stroke-width="2"/>
+          <rect x="208" y="48" width="16" height="13" rx="2"/>
+          <text x="232" y="61" font-size="19" font-weight="650">On hold</text>
+        </g>
+        <path d="M207 75h117" stroke="#374452"/>
+        <text x="208" y="93" font-size="12" fill="#b9c5cf">Owner sign-offs</text>
+        <rect x="208" y="103" width="37" height="7" rx="2" fill="#374452"/>
+        <rect x="249" y="103" width="37" height="7" rx="2" fill="#374452"/>
+        <text x="295" y="112" font-size="13" fill="#f6f7fa">0 / 2</text>
+      </g>
+    </svg></div>
         </article>
-        </div>
-        <noscript>Enable JavaScript to use the examples.</noscript>
+        <section class="lp-stage" id="panel-release" aria-label="Release review" tabindex="-1" hidden>
+          <div class="lp-rail">
+            <h3>Review a draft for release</h3>
+            <button type="button" class="lp-reset">Reset</button>
+            <button type="button" class="lp-collapse" aria-label="Collapse Release review"><span aria-hidden="true"></span></button>
+          </div>
+          <div class="lp-body"></div>
+        </section>
       </div>
-      <div class="lp-stage" hidden></div>
+      <noscript>Enable JavaScript to use the tools.</noscript>
     </section>
   </details>
 
-  <details id="training">
+  <details id="training" open>
     <summary>
       <small>04</small>
       <h2>AI Training &amp; Enablement</h2>
@@ -302,24 +548,43 @@
       </div>
     </div>
     <section class="lp-section" aria-label="Practice a payout review">
-      <div class="lp-browse">
-        <div class="lp-intro"><h3>Practice a payout review</h3><span>Interactive examples · Sample data</span></div>
-        <div class="lp-cards lp-count-1">
-          <article class="lp-card">
+      <div class="lp-intro"><h3>Practice a payout review</h3><span>Interactive · Sample data</span></div>
+      <div class="lp-cards lp-count-1">
+        <article class="lp-card" data-product="training">
           <div class="lp-headline">
-            <div class="lp-kicker">01 &nbsp; / &nbsp; Example</div>
-            <h3>Review practice</h3>
-            <p>Correct a reimbursement promise and apply the rule to a second claim.</p>
+
+            <h3><button type="button" class="lp-toggle" data-example="training" aria-expanded="false" aria-controls="panel-training" aria-describedby="description-training">Review practice<span class="lp-plus" aria-hidden="true"></span></button></h3>
+            <p id="description-training">Correct a reimbursement promise and apply the rule to a second claim.</p>
           </div>
-          <div class="lp-preview" aria-hidden="true"><div class="lp-paper"><div class="lp-label">Draft reply · $720</div>
-       <p>We received your receipt. Your payment is <mark>approved for today.</mark></p></div>
-       <div class="lp-row"><span>Manager sign-off</span><strong class="lp-bad">Missing</strong></div></div>
-          <a class="lp-launch" href="#example-training" data-example="training" aria-label="Open example for Review practice">Open example <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+          <div class="lp-preview" aria-hidden="true"><svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+      <g font-family="system-ui,sans-serif">
+        <rect x="4" y="6" width="332" height="120" rx="4" fill="#171e26" stroke="#374452"/>
+        <path d="M5 39H335" stroke="#374452"/>
+        <path d="M17 16h19v13H17z M17 16l9.5 7L36 16" fill="none" stroke="#b9c5cf" stroke-width="1.5"/>
+        <text x="46" y="27" font-size="13" fill="#b9c5cf">Draft reply</text>
+        <text x="321" y="29" text-anchor="end" font-size="19" font-weight="600" fill="#f6f7fa">$720</text>
+        <text x="17" y="62" fill="#f6f7fa" font-size="14">Your reimbursement is</text>
+        <rect class="lp-blink" x="14" y="69" width="197" height="24" rx="2" fill="#ffd600"/>
+        <text x="18" y="86" font-size="14" font-weight="600" fill="#0b1015">approved for payout today.</text>
+        <path class="lp-draw" pathLength="1" d="M216 81h66q6 0 6 6v15" fill="none" stroke="#ff907a" stroke-width="1.6"/>
+        <g class="lp-pop lp-late">
+          <circle cx="288" cy="111" r="9" fill="#ff907a"/>
+          <text x="288" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#0b1015">!</text>
+          <text x="268" y="115" text-anchor="end" font-size="13" fill="#ff907a">Missing manager sign-off</text>
+        </g>
+      </g>
+    </svg></div>
         </article>
-        </div>
-        <noscript>Enable JavaScript to use the examples.</noscript>
+        <section class="lp-stage" id="panel-training" aria-label="Review practice" tabindex="-1" hidden>
+          <div class="lp-rail">
+            <h3>Correct a payout promise</h3>
+            <button type="button" class="lp-reset">Reset</button>
+            <button type="button" class="lp-collapse" aria-label="Collapse Review practice"><span aria-hidden="true"></span></button>
+          </div>
+          <div class="lp-body"></div>
+        </section>
       </div>
-      <div class="lp-stage" hidden></div>
+      <noscript>Enable JavaScript to use the tools.</noscript>
     </section>
   </details>
 </section>

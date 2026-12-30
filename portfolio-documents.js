@@ -309,34 +309,95 @@
       title: 'Intelligent document comparison',
       summary: 'Trace a change in contract language to a new renewal deadline.',
       preview: `
-        ${label('Service agreement · Renewal')}
-        <div class="lp-grid">
-          <div class="lp-paper">${label('§ 8.2 · Signed')}<del>30 days</del></div>
-          <div class="lp-paper">${label('§ 9.2 · Draft')}<ins>60 days</ins></div>
-        </div>
-        ${row('Notice deadline', 'May 31 → May 1')}`,
+        <svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+          <g fill="#f6f7fa">
+            <path d="M8 6H139L154 21V95H8Z"/>
+            <path d="M186 6H317L332 21V95H186Z"/>
+          </g>
+          <path fill="#cbd4db" d="M139 6V21H154ZM317 6V21H332Z"/>
+          <g font-family="monospace" font-size="12" fill="#42505d">
+            <text x="19" y="24">§ 8.2 · SIGNED</text>
+            <text x="197" y="24">§ 9.2 · DRAFT</text>
+          </g>
+          <path d="M19 32H143M197 32H321" stroke="#c2cbd1"/>
+          <g font-family="Georgia,serif" font-size="15" fill="#151d24">
+            <text x="19" y="49">Renewal notice</text>
+            <text x="197" y="49">Renewal notice</text>
+            <rect x="18" y="56" width="82" height="26" rx="2" fill="#ff907a" fill-opacity=".48"/>
+            <text x="24" y="75" font-size="19" font-weight="bold">30 days</text>
+            <path class="lp-draw" pathLength="1" stroke="#af3829" stroke-width="2" d="M21 69H97"/>
+            <g class="lp-pop lp-late">
+              <rect x="196" y="56" width="82" height="26" rx="2" fill="#78e4bf" fill-opacity=".6"/>
+              <text x="202" y="75" font-size="19" font-weight="bold">60 days</text>
+              <path stroke="#1f795b" stroke-width="2" d="M196 82H278"/>
+            </g>
+          </g>
+          <path class="lp-draw" pathLength="1" d="M160 52H179L173 46M179 52L173 58" stroke="#ffd600" fill="none" stroke-width="2"/>
+          <g font-family="system-ui,sans-serif" font-size="14" font-weight="600">
+            <text x="8" y="120" fill="#b9c5cf">Cutoff</text>
+            <text x="92" y="120" fill="#f6f7fa">May 31</text>
+            <path class="lp-draw lp-late" pathLength="1" d="M151 115H268L262 110M268 115L262 120" stroke="#ffd600" stroke-width="1.5" fill="none"/>
+            <text x="332" y="120" text-anchor="end" fill="#ffd600">May 1</text>
+          </g>
+        </svg>`,
       mount: mountComparison
     },
     validate: {
       title: 'Data extraction & validation',
       summary: 'Match invoice totals and flag charges outside the purchase order.',
       preview: `
-        <div class="lp-paper">
-          ${label('Invoice 204 · PO 771')}
-          ${row('5 kits × $240', '$1,200')}
-          ${row('Freight', '<mark>$50</mark>')}
-        </div>
-        ${row('Amount due', '$1,250')}`,
+        <svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+          <path d="M8 6H170V120L161 125L152 120L143 125L134 120L125 125L116 120L107 125L98 120L89 125L80 120L71 125L62 120L53 125L44 120L35 125L26 120L17 125L8 120Z" fill="#f6f7fa"/>
+          <g font-family="system-ui,sans-serif" fill="#171e26" font-size="13">
+            <text x="19" y="25" font-weight="700" font-size="15">Invoice 204</text>
+            <path d="M19 33H159M19 89H159" stroke="#acb9c5" stroke-dasharray="3 2"/>
+            <text x="19" y="51">5 kits</text>
+            <text x="158" y="51" text-anchor="end">$1,200</text>
+            <rect x="15" y="59" width="148" height="23" rx="2" fill="#ffd600" fill-opacity=".53"/>
+            <text x="19" y="75">Freight</text>
+            <text x="158" y="75" text-anchor="end" font-weight="700">$50</text>
+            <text x="19" y="109" font-weight="600">Total</text>
+            <text x="158" y="109" text-anchor="end" font-weight="700" font-size="15">$1,250</text>
+          </g>
+          <path class="lp-scan" d="M9 12H169" stroke="#ffd600" stroke-width="2"/>
+          <rect x="197" y="7" width="135" height="44" rx="4" fill="#171e26" stroke="#374452"/>
+          <text x="209" y="24" fill="#b9c5cf" font-size="12" font-family="monospace">PO 771</text>
+          <text x="209" y="42" fill="#f6f7fa" font-size="15" font-weight="600">$1,200</text>
+          <path class="lp-draw" pathLength="1" d="M297 30L303 36L319 20" fill="none" stroke="#78e4bf" stroke-width="2.5"/>
+          <path class="lp-draw lp-late" pathLength="1" d="M165 70H182Q186 70 186 74V87Q186 91 190 91H199" fill="none" stroke="#ffd600" stroke-width="1.6"/>
+          <g class="lp-pop lp-late">
+            <rect x="197" y="60" width="135" height="65" rx="4" fill="#171e26" stroke="#ff907a"/>
+            <text x="209" y="78" fill="#ff907a" font-family="monospace" font-size="12">UNAPPROVED</text>
+            <text x="209" y="106" fill="#f6f7fa" font-size="22" font-weight="600">$50</text>
+            <text x="258" y="105" fill="#b9c5cf" font-size="13">freight</text>
+          </g>
+        </svg>`,
       mount: mountInvoice
     },
     assistant: {
       title: 'Custom AI assistants',
       summary: 'Check an answer against the policy that supports it.',
       preview: `
-        ${label('Policy desk · Expenses')}
-        <div class="lp-panel"><strong>Can I schedule the $720?</strong></div>
-        <div class="lp-note">Wait for written manager approval.</div>
-        <span class="lp-tag">Source · § 2.3</span>`,
+        <svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+          <g font-family="system-ui,sans-serif">
+            <path d="M121 5H325Q332 5 332 12V39L322 34H121Q114 34 114 27V12Q114 5 121 5Z" fill="#26323e" stroke="#46596b"/>
+            <text x="128" y="24" fill="#f6f7fa" font-size="14">Can I schedule the $720?</text>
+            <g class="lp-pop">
+              <rect x="8" y="43" width="284" height="47" rx="5" fill="#171e26" stroke="#374452"/>
+              <path d="M20 61H26M20 66H31M20 71H26" stroke="#ffd600" stroke-width="2.5"/>
+              <text x="43" y="63" fill="#f6f7fa" font-size="14" font-weight="600">Wait for written approval.</text>
+              <text x="43" y="80" fill="#b9c5cf" font-size="13">Only the receipt is on file.</text>
+              <text x="255" y="62" fill="#78e4bf" font-size="13" font-family="monospace">[1]</text>
+            </g>
+            <path class="lp-draw lp-late" pathLength="1" d="M266 68V88Q266 93 261 93H204Q199 93 199 99V111" fill="none" stroke="#78e4bf" stroke-width="1.5"/>
+            <g class="lp-pop lp-late">
+              <rect x="8" y="99" width="324" height="28" rx="3" fill="#f6f7fa"/>
+              <text x="17" y="118" font-size="13" font-weight="600" fill="#171e26">Expenses § 2.3</text>
+              <rect x="124" y="104" width="196" height="18" rx="2" fill="#78e4bf" fill-opacity=".47"/>
+              <text x="130" y="118" font-size="13" fill="#171e26">Over $500 · Manager sign-off</text>
+            </g>
+          </g>
+        </svg>`,
       mount: mountAssistant
     }
   });

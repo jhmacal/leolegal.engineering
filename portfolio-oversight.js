@@ -45,10 +45,37 @@
   const evaluation = {
     title: 'Candidate evaluation',
     summary: 'Compare two AI assistants against the same five review criteria.',
-    preview: `<div class="lp-label">Agreement review · Five tests</div>
-      ${row('A · 4 / 5', 'Critical miss', 'lp-bad')}
-      ${row('B · 4 / 5', 'Style miss')}
-      <div class="lp-paper">§ 4.2 &nbsp; <del>Immediately</del> &nbsp; <ins>30 days</ins></div>`,
+    preview: `<svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+      <g font-family="system-ui,sans-serif" text-anchor="middle">
+        <g fill="#b9c5cf" font-size="12">
+          <text x="51" y="17">Term</text><text x="96" y="17">Fee</text>
+          <text x="141" y="17">Notice</text><text x="186" y="17">Date</text>
+          <text x="231" y="17">Style</text><text x="298" y="17">Score</text>
+        </g>
+        <g fill="#f6f7fa" font-size="15" font-weight="600">
+          <text x="14" y="46">A</text><text x="14" y="80">B</text>
+          <text x="298" y="47" font-size="19">4 / 5</text><text x="298" y="81" font-size="19">4 / 5</text>
+        </g>
+        <g fill="#173931" stroke="#306554">
+          <rect x="31" y="27" width="40" height="28" rx="4"/><rect x="76" y="27" width="40" height="28" rx="4"/>
+          <rect x="166" y="27" width="40" height="28" rx="4"/><rect x="211" y="27" width="40" height="28" rx="4"/>
+          <rect x="31" y="61" width="40" height="28" rx="4"/><rect x="76" y="61" width="40" height="28" rx="4"/>
+          <rect x="121" y="61" width="40" height="28" rx="4"/><rect x="166" y="61" width="40" height="28" rx="4"/>
+        </g>
+        <path class="lp-draw" pathLength="1" d="M45 41l4 4 8-9 M90 41l4 4 8-9 M180 41l4 4 8-9 M225 41l4 4 8-9 M45 75l4 4 8-9 M90 75l4 4 8-9 M135 75l4 4 8-9 M180 75l4 4 8-9" stroke="#78e4bf" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <g class="lp-pop">
+          <rect x="121" y="27" width="40" height="28" rx="4" fill="#4c2524" stroke="#ff907a"/>
+          <path d="M136 36l10 10m0-10-10 10" stroke="#ff907a" stroke-width="2.3" stroke-linecap="round"/>
+          <rect x="211" y="61" width="40" height="28" rx="4" fill="#443b15" stroke="#ffd600"/>
+          <text x="231" y="81" font-size="17" font-weight="700" fill="#ffd600">!</text>
+        </g>
+        <path d="M5 100H335" stroke="#374452"/>
+        <g class="lp-pop lp-late" font-size="13" font-weight="600">
+          <text x="79" y="121" fill="#ff907a">A · Critical error</text>
+          <text x="260" y="121" fill="#78e4bf">B · Pilot eligible</text>
+        </g>
+      </g>
+    </svg>`,
     mount(root) {
       let selected = 2;
       let minimum = 4;
@@ -108,10 +135,36 @@
   const release = {
     title: 'Release review',
     summary: 'Track policy changes, retest a draft and record two approvals.',
-    preview: `<div class="lp-label">Draft 18 · Internal pilot</div>
-      ${row('Policy 1.4', 'Expired', 'lp-bad')}
-      ${row('Policy 2.1', 'Current', 'lp-good')}
-      <div class="lp-note">Release on hold · 2 signatures pending</div>`,
+    preview: `<svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+      <g font-family="system-ui,sans-serif">
+        <rect x="4" y="7" width="128" height="52" rx="4" fill="#171e26" stroke="#78433f"/>
+        <rect x="4" y="73" width="128" height="52" rx="4" fill="#171e26" stroke="#306554"/>
+        <g fill="none" stroke="#b9c5cf" stroke-width="1.4" stroke-linejoin="round">
+          <path d="M16 21h12l6 6v18H16z M28 21v6h6 M20 33h10m-10 5h7"/>
+          <path d="M16 87h12l6 6v18H16z M28 87v6h6 M20 99h10m-10 5h7"/>
+        </g>
+        <g fill="#f6f7fa" font-size="14" font-weight="600">
+          <text x="45" y="29">Policy 1.4</text><text x="45" y="95">Policy 2.1</text>
+        </g>
+        <text x="45" y="47" font-size="13" fill="#ff907a">Expired</text>
+        <text x="45" y="113" font-size="13" fill="#78e4bf">Current</text>
+        <path d="M132 99h26q6 0 6-6V66" stroke="#78e4bf" stroke-width="1.5" stroke-dasharray="3 4" fill="none"/>
+        <path class="lp-draw" pathLength="1" d="M132 33h26q6 0 6 6v21q0 6 6 6h26" fill="none" stroke="#ff907a" stroke-width="2"/>
+        <circle class="lp-blink" cx="164" cy="66" r="4" fill="#ff907a"/>
+        <rect x="195" y="7" width="141" height="118" rx="4" fill="#171e26" stroke="#374452"/>
+        <text x="208" y="29" fill="#b9c5cf" font-family="monospace" font-size="12">DRAFT 18.1</text>
+        <g class="lp-pop lp-late" fill="#ffd600">
+          <path d="M211 48v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#ffd600" stroke-width="2"/>
+          <rect x="208" y="48" width="16" height="13" rx="2"/>
+          <text x="232" y="61" font-size="19" font-weight="650">On hold</text>
+        </g>
+        <path d="M207 75h117" stroke="#374452"/>
+        <text x="208" y="93" font-size="12" fill="#b9c5cf">Owner sign-offs</text>
+        <rect x="208" y="103" width="37" height="7" rx="2" fill="#374452"/>
+        <rect x="249" y="103" width="37" height="7" rx="2" fill="#374452"/>
+        <text x="295" y="112" font-size="13" fill="#f6f7fa">0 / 2</text>
+      </g>
+    </svg>`,
     mount(root) {
       let draft = 18;
       let revision = 1;
@@ -182,9 +235,24 @@
   const training = {
     title: 'Review practice',
     summary: 'Correct a reimbursement promise and apply the rule to a second claim.',
-    preview: `<div class="lp-paper"><div class="lp-label">Draft reply · $720</div>
-       <p>We received your receipt. Your payment is <mark>approved for today.</mark></p></div>
-       ${row('Manager sign-off', 'Missing', 'lp-bad')}`,
+    preview: `<svg class="lp-signal" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+      <g font-family="system-ui,sans-serif">
+        <rect x="4" y="6" width="332" height="120" rx="4" fill="#171e26" stroke="#374452"/>
+        <path d="M5 39H335" stroke="#374452"/>
+        <path d="M17 16h19v13H17z M17 16l9.5 7L36 16" fill="none" stroke="#b9c5cf" stroke-width="1.5"/>
+        <text x="46" y="27" font-size="13" fill="#b9c5cf">Draft reply</text>
+        <text x="321" y="29" text-anchor="end" font-size="19" font-weight="600" fill="#f6f7fa">$720</text>
+        <text x="17" y="62" fill="#f6f7fa" font-size="14">Your reimbursement is</text>
+        <rect class="lp-blink" x="14" y="69" width="197" height="24" rx="2" fill="#ffd600"/>
+        <text x="18" y="86" font-size="14" font-weight="600" fill="#0b1015">approved for payout today.</text>
+        <path class="lp-draw" pathLength="1" d="M216 81h66q6 0 6 6v15" fill="none" stroke="#ff907a" stroke-width="1.6"/>
+        <g class="lp-pop lp-late">
+          <circle cx="288" cy="111" r="9" fill="#ff907a"/>
+          <text x="288" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#0b1015">!</text>
+          <text x="268" y="115" text-anchor="end" font-size="13" fill="#ff907a">Missing manager sign-off</text>
+        </g>
+      </g>
+    </svg>`,
     mount(root) {
       let second = false;
       let step = 0;
