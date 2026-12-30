@@ -523,7 +523,7 @@ const approachBody = `
     <p>LEO combines legal expertise, technology and creative problem-solving to build practical systems for people and organizations.</p>
     <p class="about-end">Turning human expertise into intelligent systems.</p>
   </div>
-  <div class="pic">${photo('28', 'Two colleagues discussing a workflow at a dark conference table')}</div>
+  <div class="pic"><img class="cover" src="assets/supervisor.png" width="1672" height="941" loading="lazy" decoding="async" alt="A supervisor and her colleague review a screen together"></div>
 </section>`;
 
 const testBody = `
