@@ -2,8 +2,13 @@
 
 Built from a copy of `LEO-Threshold` (`001.jpg` reference) with `LEO-60.mp4` as the header film. Original source files were left untouched.
 
+## Current preview
+
+- 2026-12-30: Four revised services, six interactive product previews, shorter Approach and Beyond Legal, shared navigation. Demo links hidden.
+- Contact uses Formspree. Local preview is available from index.html.
+
 ## What's here
-- 6 pages: `index.html`, `leo.html`, `capabilities.html`, `approach.html`, `contact.html`, `test.html`
+- 7 pages: `index.html`, `leo.html`, `capabilities.html`, `beyond-legal.html`, `approach.html`, `contact.html`, `test.html`
 - Generator: `build.cjs` (run `node build.cjs` after edits)
 - Styles & logic: `style.css`, `site.js`
 - Domain file: `CNAME` (`leolegal.engineering`)
@@ -14,6 +19,6 @@ Built from a copy of `LEO-Threshold` (`001.jpg` reference) with `LEO-60.mp4` as 
   - `favicon.svg` + 8 supporting JPGs
 
 ## Before going live on `leolegal.engineering`
-1. Connect a real form destination on `contact.html` (right now it saves drafts locally in `localStorage`).
+1. Confirm live Formspree delivery before promoting intake.
 2. Remove `<meta name="robots" content="noindex,nofollow">` in `build.cjs` and re-run `node build.cjs`.
 3. Upload this folder to Cloudflare Pages, Netlify, or GitHub Pages and point `leolegal.engineering` DNS to it.

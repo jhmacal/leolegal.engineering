@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#070707">
-  <meta name="description" content="AI Evaluation, Workflow Automation, Team Training, and AI Governance from LEO Legal Engineering & Operations.">
+  <meta name="description" content="Workflow Automation, Custom Business Tools, AI Strategy &amp; Governance, and AI Training &amp; Enablement from LEO.">
   <meta name="robots" content="noindex,nofollow">
   <meta property="og:title" content="Capabilities · LEO Legal Engineering &amp; Operations">
-  <meta property="og:description" content="AI Evaluation, Workflow Automation, Team Training, and AI Governance from LEO Legal Engineering & Operations.">
+  <meta property="og:description" content="Workflow Automation, Custom Business Tools, AI Strategy &amp; Governance, and AI Training &amp; Enablement from LEO.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://leolegal.engineering/capabilities.html">
   <meta property="og:image" content="https://leolegal.engineering/assets/threshold.jpg">
@@ -15,8 +15,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data:; media-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>Capabilities · Legal Engineering &amp; Operations</title>
-  <link rel="stylesheet" href="style.css?v=5">
-  <script defer src="site.js?v=5"></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script defer src="site.js?v=6"></script>
 </head>
 <body id="top" class="page-capabilities">
   <a href="#main" class="skip">Skip to content</a>
@@ -41,37 +41,126 @@
   </div>
 </section>
 <section class="light rows cap-list">
-  
-  <details id="evaluation">
+
+  <details id="workflows">
     <summary>
       <small>01</small>
-      <h2>AI Evaluation</h2>
-      <p>Know whether your AI is ready.</p>
+      <h2>Workflow Automation</h2>
+      <p>Automate repetitive work and connect business systems.</p>
       <span aria-hidden="true">+</span>
     </summary>
     <div class="cap-detail">
       <div class="cap-overview">
-        <p class="cap-lead">Evaluate what an AI system actually produces before relying on it. We define the expected result with subject-matter experts, construct representative cases, compare outputs against trusted references, track errors and identify when the system needs human review.</p>
+        <p class="cap-lead">Connect the tools your team already uses and simplify how work moves between people and systems.</p>
         <h3>Services</h3>
         <ul class="service-list">
-          <li>AI output quality and factual accuracy assessment</li>
-          <li>Prompt and model comparison for a defined task</li>
-          <li>Legal and domain-specific evaluation cases</li>
-          <li>Citation, source fidelity and missing-information checks</li>
-          <li>Failure analysis, regression checks and readiness recommendations</li>
+          <li>Process mapping and task routing</li>
+          <li>Document intake and data extraction</li>
+          <li>Business system integrations</li>
+          <li>Approvals, alerts and exception handling</li>
         </ul>
       </div>
       <div class="cap-outcomes">
         <div class="info-block">
           <h3>What you receive</h3>
-          <p>Evaluation criteria, a test set, an error register grouped by severity, evidence-backed findings, and a recommendation to proceed, revise or stop.</p>
+          <p>A working automation, documented rules and handover instructions.</p>
         </div>
         <div class="info-block">
           <h3>Illustrative example</h3>
-          <p>Compare an AI-generated contract summary against a synthetic agreement and expected answer. A referenced clause does not support a claim. Mark the output for human review and show the specific source discrepancy.</p>
+          <p>Automatically organize incoming requests and route exceptions for review.</p>
+        </div>
+
+      </div>
+    </div>
+  </details>
+
+  <details id="business-tools" open>
+    <summary>
+      <small>02</small>
+      <h2>Custom Business Tools</h2>
+      <p>Build tailored software, dashboards and internal applications.</p>
+      <span aria-hidden="true">+</span>
+    </summary>
+
+<section class="tool-portfolio" aria-label="Custom Business Tools portfolio">
+  <div class="portfolio-heading"><h3>Built around your work.</h3><span>Interactive prototypes · Synthetic data</span></div>
+  <div class="tool-grid">
+    <article class="tool-card">
+      <h3>Intelligent document comparison</h3><p>Identify changes between document versions.</p>
+      <div class="tool-window"><div class="tool-bar">COMPARE <span>V1 / V2</span></div>
+        <div class="tool-split"><div><small>Original</small><p>Notice: 30 days</p></div><div><small>Revised</small><p>Notice: <mark>60 days</mark></p></div></div>
+        <button type="button" data-tool="compare">Compare versions</button><output aria-live="polite">2 versions loaded</output>
+      </div>
+    </article>
+    <article class="tool-card">
+      <h3>Data extraction &amp; validation</h3><p>Extract fields and flag inaccurate or missing data.</p>
+      <div class="tool-window"><div class="tool-bar">EXTRACT <span>INV-204</span></div>
+        <div class="tool-fields"><span>Invoice total</span><strong>$1,250</strong><label for="toolTotal">Recorded total</label><input id="toolTotal" type="number" value="1200" min="0"></div>
+        <button type="button" data-tool="validate">Validate fields</button><output aria-live="polite">Awaiting validation</output>
+      </div>
+    </article>
+    <article class="tool-card">
+      <h3>Custom AI assistants</h3><p>Answer work-specific questions with source references.</p>
+      <div class="tool-window"><div class="tool-bar">ASSISTANT <span>POLICY LIBRARY</span></div>
+        <label for="toolQuestion">Ask the knowledge base</label><select id="toolQuestion"><option value="expense">Expense approval threshold?</option><option value="review">When is review required?</option></select>
+        <button type="button" data-tool="assistant">Ask</button><output aria-live="polite">Select a sample question</output>
+      </div>
+    </article>
+    <article class="tool-card">
+      <h3>Internal dashboards</h3><p>Monitor activity, performance and operational exceptions.</p>
+      <div class="tool-window"><div class="tool-bar">OPERATIONS <span>LIVE PREVIEW</span></div>
+        <div class="tool-metrics"><div><strong id="toolMetric">24</strong><small id="toolMetricLabel">Requests</small></div><div><strong id="toolExceptions">3</strong><small>Exceptions</small></div></div>
+        <div class="tool-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <button type="button" data-tool="dashboard" aria-pressed="false">Show this week</button><output aria-live="polite">Today</output>
+      </div>
+    </article>
+    <article class="tool-card">
+      <h3>Intake &amp; case management</h3><p>Organize requests, assign cases and track review.</p>
+      <div class="tool-window"><div class="tool-bar">CASE QUEUE <span>2 RECORDS</span></div>
+        <div class="tool-fields"><span>REQ-104</span><strong>Assigned</strong><span>REQ-105</span><strong id="toolCase">New</strong></div>
+        <button type="button" data-tool="case">Assign REQ-105</button><output aria-live="polite">1 case awaiting assignment</output>
+      </div>
+    </article>
+    <article class="tool-card">
+      <h3>Specialized desktop &amp; web applications</h3><p>Build focused utilities around unique business workflows.</p>
+      <div class="tool-window"><div class="tool-bar">WORKSPACE <span>FILE UTILITY</span></div>
+        <div class="tool-fields"><span>report.pdf</span><strong>PDF</strong><span>notes.docx</span><strong>DOCX</strong></div>
+        <button type="button" data-tool="files">Organize files</button><output aria-live="polite">2 sample files</output>
+      </div>
+    </article>
+  </div>
+</section>
+  </details>
+
+  <details id="ai-strategy">
+    <summary>
+      <small>03</small>
+      <h2>AI Strategy &amp; Governance</h2>
+      <p>Select, evaluate and deploy AI with effective quality, risk and oversight controls.</p>
+      <span aria-hidden="true">+</span>
+    </summary>
+    <div class="cap-detail">
+      <div class="cap-overview">
+        <p class="cap-lead">Choose appropriate AI tools, assess their outputs and put practical controls in place before deployment.</p>
+        <h3>Services</h3>
+        <ul class="service-list">
+          <li>AI strategy and tool selection</li>
+          <li>Output quality, factual accuracy and source verification</li>
+          <li>Risk assessment, data boundaries and approved use</li>
+          <li>Human review, approval and escalation</li>
+          <li>Ongoing evaluation and change management</li>
+        </ul>
+      </div>
+      <div class="cap-outcomes">
+        <div class="info-block">
+          <h3>What you receive</h3>
+          <p>An AI adoption plan, evaluation results, risk controls and operating documentation.</p>
+        </div>
+        <div class="info-block">
+          <h3>Illustrative example</h3>
+          <p>Evaluate AI outputs against trusted sources and require review when a result fails quality or policy checks.</p>
         </div>
         <div class="cap-action">
-          
       <button type="button" class="btn-sample" data-sample-toggle="sample-eval" aria-expanded="false" aria-controls="sample-eval">View an evaluation example</button>
       <div id="sample-eval" class="sample-box" hidden>
         <div class="sample-head">
@@ -94,77 +183,54 @@
           <div><dt>Recommendation</dt><dd>Revise prompt &amp; add mandatory clause-check gate</dd></div>
         </dl>
       </div>
+      <button type="button" class="btn-sample" data-sample-toggle="sample-gov" aria-expanded="false" aria-controls="sample-gov">View a sample governance control</button>
+      <div id="sample-gov" class="sample-box" hidden>
+        <div class="sample-head">
+          <span class="sample-label">Illustrative governance control</span>
+          <span id="govStatus" class="status-badge status-flag">Blocked — Expired source</span>
         </div>
+        <dl class="sample-meta">
+          <div><dt>Cited source</dt><dd id="govSource">Policy v1.4 (Expired — superseded by v2.1)</dd></div>
+          <div><dt>Control rule</dt><dd>Block outbound draft when cited policy status is Expired or Archived.</dd></div>
+          <div><dt>Required action</dt><dd id="govAction">Reviewer must verify and link the current source before release.</dd></div>
+        </dl>
+        <div class="sample-actions">
+          <button type="button" class="btn-ghost" id="govConfirm">Confirm current source (Policy v2.1)</button>
+          <button type="button" class="btn-ghost" id="govReset" hidden>Reset control</button>
+        </div>
+      </div></div>
       </div>
     </div>
   </details>
-  
-  <details id="workflows">
-    <summary>
-      <small>02</small>
-      <h2>Workflow Automation</h2>
-      <p>Automate the repetition, not the judgment.</p>
-      <span aria-hidden="true">+</span>
-    </summary>
-    <div class="cap-detail">
-      <div class="cap-overview">
-        <p class="cap-lead">Turn existing business processes into practical automated workflows. We map how work moves between people, documents and tools; automate suitable repetitive steps; and create clear exception paths for anything requiring expertise or approval.</p>
-        <h3>Services</h3>
-        <ul class="service-list">
-          <li>Process mapping, task triage, handoff and bottleneck analysis</li>
-          <li>Document intake, extraction, routing and classification</li>
-          <li>AI-assisted document generation with review</li>
-          <li>Integrations between forms, email, spreadsheets, databases and business applications</li>
-          <li>Custom rules, alerts, exception queues, approvals and audit trails</li>
-          <li>Prototype-to-deployment support and handover</li>
-        </ul>
-      </div>
-      <div class="cap-outcomes">
-        <div class="info-block">
-          <h3>What you receive</h3>
-          <p>A process map, working automation or scoped pilot, documented rules and integrations, exception/recovery logic, validation results and instructions for your team.</p>
-        </div>
-        <div class="info-block">
-          <h3>Illustrative example</h3>
-          <p>An intake system classifies two requests, extracts relevant fields and creates separate records. It flags a possible duplicate for review rather than silently merging different people.</p>
-        </div>
-        <div class="cap-action">
-          <a class="pill" href="test.html">Explore a workflow demonstration<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20 20 4 M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </details>
-  
+
   <details id="training">
     <summary>
-      <small>03</small>
-      <h2>Team Training</h2>
-      <p>Give people tools they can actually use.</p>
+      <small>04</small>
+      <h2>AI Training &amp; Enablement</h2>
+      <p>Equip teams to use technology effectively in their everyday work.</p>
       <span aria-hidden="true">+</span>
     </summary>
     <div class="cap-detail">
       <div class="cap-overview">
-        <p class="cap-lead">Train teams on their own roles and recurring tasks instead of delivering generic AI lectures. We develop practical exercises that teach people how to use AI, spot unreliable results, check sources and know when not to use it.</p>
+        <p class="cap-lead">Build practical skills around the tools and recurring tasks your team uses every day.</p>
         <h3>Services</h3>
         <ul class="service-list">
-          <li>AI literacy for legal and other professional teams</li>
-          <li>Role-specific prompting and task design</li>
-          <li>Training on approved tools and safe information handling</li>
-          <li>Workshops for verifying answers, spotting errors and reviewing sources</li>
-          <li>Reusable playbooks, exercises and onboarding support</li>
+          <li>Role-specific AI workshops</li>
+          <li>Prompting and everyday task design</li>
+          <li>Safe information handling and source verification</li>
+          <li>Playbooks and onboarding support</li>
         </ul>
       </div>
       <div class="cap-outcomes">
         <div class="info-block">
           <h3>What you receive</h3>
-          <p>A tailored workshop or training program, realistic practice scenarios, a review checklist, reference materials, and feedback that identifies remaining gaps.</p>
+          <p>Tailored training, realistic exercises and reusable reference materials.</p>
         </div>
         <div class="info-block">
           <h3>Illustrative example</h3>
-          <p>A team reviews an AI-generated email against the original policy and identifies when to correct the result or seek approval.</p>
+          <p>Practice checking an AI-generated email against an internal policy before sending.</p>
         </div>
         <div class="cap-action">
-          
       <button type="button" class="btn-sample" data-sample-toggle="sample-train" aria-expanded="false" aria-controls="sample-train">View a sample training exercise</button>
       <div id="sample-train" class="sample-box" hidden>
         <div class="sample-head">
@@ -186,59 +252,7 @@
           <button type="button" class="btn-ghost" data-train-choice="flag">Flag for manager sign-off</button>
         </div>
         <p id="trainFeedback" class="sample-feedback" role="status" aria-live="polite" hidden></p>
-      </div>
-        </div>
-      </div>
-    </div>
-  </details>
-  
-  <details id="governance">
-    <summary>
-      <small>04</small>
-      <h2>AI Governance</h2>
-      <p>Make oversight part of the system.</p>
-      <span aria-hidden="true">+</span>
-    </summary>
-    <div class="cap-detail">
-      <div class="cap-overview">
-        <p class="cap-lead">Translate organizational requirements into the way AI is used every day. Define what tools and information may be used, which outputs require review, who owns decisions and how changes are evaluated over time.</p>
-        <h3>Services</h3>
-        <ul class="service-list">
-          <li>AI use-case and risk inventory</li>
-          <li>Acceptable-use rules, data boundaries and reviewer responsibilities</li>
-          <li>Approval processes for outputs, tools and changes</li>
-          <li>Model/prompt change records and escalation procedures</li>
-          <li>Retesting schedules, documentation and evidence retention</li>
-        </ul>
-      </div>
-      <div class="cap-outcomes">
-        <div class="info-block">
-          <h3>What you receive</h3>
-          <p>An approved-use matrix, named decision roles, review and escalation procedures, change/retest criteria and practical operating documentation.</p>
-        </div>
-        <div class="info-block">
-          <h3>Illustrative example</h3>
-          <p>An AI response uses an expired internal source. The system blocks the proposed message, displays the reason and resumes only after a reviewer confirms the current source.</p>
-        </div>
-        <div class="cap-action">
-          
-      <button type="button" class="btn-sample" data-sample-toggle="sample-gov" aria-expanded="false" aria-controls="sample-gov">View a sample governance control</button>
-      <div id="sample-gov" class="sample-box" hidden>
-        <div class="sample-head">
-          <span class="sample-label">Illustrative governance control</span>
-          <span id="govStatus" class="status-badge status-flag">Blocked — Expired source</span>
-        </div>
-        <dl class="sample-meta">
-          <div><dt>Cited source</dt><dd id="govSource">Policy v1.4 (Expired — superseded by v2.1)</dd></div>
-          <div><dt>Control rule</dt><dd>Block outbound draft when cited policy status is Expired or Archived.</dd></div>
-          <div><dt>Required action</dt><dd id="govAction">Reviewer must verify and link the current source before release.</dd></div>
-        </dl>
-        <div class="sample-actions">
-          <button type="button" class="btn-ghost" id="govConfirm">Confirm current source (Policy v2.1)</button>
-          <button type="button" class="btn-ghost" id="govReset" hidden>Reset control</button>
-        </div>
-      </div>
-        </div>
+      </div></div>
       </div>
     </div>
   </details>

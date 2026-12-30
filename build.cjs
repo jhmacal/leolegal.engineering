@@ -16,7 +16,7 @@ const navItems = [
 ];
 
 const contactEndpoint = 'https://formspree.io/f/mzegwben';
-const assetVersion = 5;
+const assetVersion = 6;
 function csp(page) {
   const destination = page === 'contact' ? contactEndpoint : "'none'";
   return `default-src 'self' file:; img-src 'self' file: data:; media-src 'self' file:; connect-src ${destination}; form-action ${destination}; base-uri 'none'`;
@@ -24,21 +24,35 @@ function csp(page) {
 
 const coreCapabilities = [
   {
-    id: 'evaluation',
+    id: 'workflows',
     num: '01',
-    title: 'AI Evaluation',
-    headline: 'Know whether your AI is ready.',
-    short: 'Find out whether an AI tool is accurate, reliable and ready for real work.',
-    desc: 'Evaluate what an AI system actually produces before relying on it. We define the expected result with subject-matter experts, construct representative cases, compare outputs against trusted references, track errors and identify when the system needs human review.',
-    services: [
-      'AI output quality and factual accuracy assessment',
-      'Prompt and model comparison for a defined task',
-      'Legal and domain-specific evaluation cases',
-      'Citation, source fidelity and missing-information checks',
-      'Failure analysis, regression checks and readiness recommendations'
-    ],
-    receive: 'Evaluation criteria, a test set, an error register grouped by severity, evidence-backed findings, and a recommendation to proceed, revise or stop.',
-    example: 'Compare an AI-generated contract summary against a synthetic agreement and expected answer. A referenced clause does not support a claim. Mark the output for human review and show the specific source discrepancy.',
+    title: 'Workflow Automation',
+    headline: 'Automate repetitive work and connect business systems.',
+    short: 'Automate repetitive work and connect business systems.',
+    desc: 'Connect the tools your team already uses and simplify how work moves between people and systems.',
+    services: ['Process mapping and task routing', 'Document intake and data extraction', 'Business system integrations', 'Approvals, alerts and exception handling'],
+    receive: 'A working automation, documented rules and handover instructions.',
+    example: 'Automatically organize incoming requests and route exceptions for review.',
+    action: ''
+  },
+  {
+    id: 'business-tools',
+    num: '02',
+    title: 'Custom Business Tools',
+    headline: 'Build tailored software, dashboards and internal applications.',
+    short: 'Build tailored software, dashboards and internal applications.',
+    desc: '', services: [], receive: '', example: '', action: ''
+  },
+  {
+    id: 'ai-strategy',
+    num: '03',
+    title: 'AI Strategy &amp; Governance',
+    headline: 'Select, evaluate and deploy AI with effective quality, risk and oversight controls.',
+    short: 'Select, evaluate and deploy AI with effective quality, risk and oversight controls.',
+    desc: 'Choose appropriate AI tools, assess their outputs and put practical controls in place before deployment.',
+    services: ['AI strategy and tool selection', 'Output quality, factual accuracy and source verification', 'Risk assessment, data boundaries and approved use', 'Human review, approval and escalation', 'Ongoing evaluation and change management'],
+    receive: 'An AI adoption plan, evaluation results, risk controls and operating documentation.',
+    example: 'Evaluate AI outputs against trusted sources and require review when a result fails quality or policy checks.',
     action: `
       <button type="button" class="btn-sample" data-sample-toggle="sample-eval" aria-expanded="false" aria-controls="sample-eval">View an evaluation example</button>
       <div id="sample-eval" class="sample-box" hidden>
@@ -61,43 +75,34 @@ const coreCapabilities = [
           <div><dt>Action</dt><dd>Flagged for human review before release</dd></div>
           <div><dt>Recommendation</dt><dd>Revise prompt &amp; add mandatory clause-check gate</dd></div>
         </dl>
+      </div>
+      <button type="button" class="btn-sample" data-sample-toggle="sample-gov" aria-expanded="false" aria-controls="sample-gov">View a sample governance control</button>
+      <div id="sample-gov" class="sample-box" hidden>
+        <div class="sample-head">
+          <span class="sample-label">Illustrative governance control</span>
+          <span id="govStatus" class="status-badge status-flag">Blocked — Expired source</span>
+        </div>
+        <dl class="sample-meta">
+          <div><dt>Cited source</dt><dd id="govSource">Policy v1.4 (Expired — superseded by v2.1)</dd></div>
+          <div><dt>Control rule</dt><dd>Block outbound draft when cited policy status is Expired or Archived.</dd></div>
+          <div><dt>Required action</dt><dd id="govAction">Reviewer must verify and link the current source before release.</dd></div>
+        </dl>
+        <div class="sample-actions">
+          <button type="button" class="btn-ghost" id="govConfirm">Confirm current source (Policy v2.1)</button>
+          <button type="button" class="btn-ghost" id="govReset" hidden>Reset control</button>
+        </div>
       </div>`
   },
   {
-    id: 'workflows',
-    num: '02',
-    title: 'Workflow Automation',
-    headline: 'Automate the repetition, not the judgment.',
-    short: 'Remove repetitive manual steps and keep critical decisions with the right people.',
-    desc: 'Turn existing business processes into practical automated workflows. We map how work moves between people, documents and tools; automate suitable repetitive steps; and create clear exception paths for anything requiring expertise or approval.',
-    services: [
-      'Process mapping, task triage, handoff and bottleneck analysis',
-      'Document intake, extraction, routing and classification',
-      'AI-assisted document generation with review',
-      'Integrations between forms, email, spreadsheets, databases and business applications',
-      'Custom rules, alerts, exception queues, approvals and audit trails',
-      'Prototype-to-deployment support and handover'
-    ],
-    receive: 'A process map, working automation or scoped pilot, documented rules and integrations, exception/recovery logic, validation results and instructions for your team.',
-    example: 'An intake system classifies two requests, extracts relevant fields and creates separate records. It flags a possible duplicate for review rather than silently merging different people.',
-    action: link('Explore a workflow demonstration', 'test.html')
-  },
-  {
     id: 'training',
-    num: '03',
-    title: 'Team Training',
-    headline: 'Give people tools they can actually use.',
-    short: 'Help your team use AI on the work they actually do.',
-    desc: 'Train teams on their own roles and recurring tasks instead of delivering generic AI lectures. We develop practical exercises that teach people how to use AI, spot unreliable results, check sources and know when not to use it.',
-    services: [
-      'AI literacy for legal and other professional teams',
-      'Role-specific prompting and task design',
-      'Training on approved tools and safe information handling',
-      'Workshops for verifying answers, spotting errors and reviewing sources',
-      'Reusable playbooks, exercises and onboarding support'
-    ],
-    receive: 'A tailored workshop or training program, realistic practice scenarios, a review checklist, reference materials, and feedback that identifies remaining gaps.',
-    example: 'A team reviews an AI-generated email against the original policy and identifies when to correct the result or seek approval.',
+    num: '04',
+    title: 'AI Training &amp; Enablement',
+    headline: 'Equip teams to use technology effectively in their everyday work.',
+    short: 'Equip teams to use technology effectively in their everyday work.',
+    desc: 'Build practical skills around the tools and recurring tasks your team uses every day.',
+    services: ['Role-specific AI workshops', 'Prompting and everyday task design', 'Safe information handling and source verification', 'Playbooks and onboarding support'],
+    receive: 'Tailored training, realistic exercises and reusable reference materials.',
+    example: 'Practice checking an AI-generated email against an internal policy before sending.',
     action: `
       <button type="button" class="btn-sample" data-sample-toggle="sample-train" aria-expanded="false" aria-controls="sample-train">View a sample training exercise</button>
       <div id="sample-train" class="sample-box" hidden>
@@ -121,40 +126,6 @@ const coreCapabilities = [
         </div>
         <p id="trainFeedback" class="sample-feedback" role="status" aria-live="polite" hidden></p>
       </div>`
-  },
-  {
-    id: 'governance',
-    num: '04',
-    title: 'AI Governance',
-    headline: 'Make oversight part of the system.',
-    short: 'Set clear rules for AI use, oversight, approval and ongoing review.',
-    desc: 'Translate organizational requirements into the way AI is used every day. Define what tools and information may be used, which outputs require review, who owns decisions and how changes are evaluated over time.',
-    services: [
-      'AI use-case and risk inventory',
-      'Acceptable-use rules, data boundaries and reviewer responsibilities',
-      'Approval processes for outputs, tools and changes',
-      'Model/prompt change records and escalation procedures',
-      'Retesting schedules, documentation and evidence retention'
-    ],
-    receive: 'An approved-use matrix, named decision roles, review and escalation procedures, change/retest criteria and practical operating documentation.',
-    example: 'An AI response uses an expired internal source. The system blocks the proposed message, displays the reason and resumes only after a reviewer confirms the current source.',
-    action: `
-      <button type="button" class="btn-sample" data-sample-toggle="sample-gov" aria-expanded="false" aria-controls="sample-gov">View a sample governance control</button>
-      <div id="sample-gov" class="sample-box" hidden>
-        <div class="sample-head">
-          <span class="sample-label">Illustrative governance control</span>
-          <span id="govStatus" class="status-badge status-flag">Blocked — Expired source</span>
-        </div>
-        <dl class="sample-meta">
-          <div><dt>Cited source</dt><dd id="govSource">Policy v1.4 (Expired — superseded by v2.1)</dd></div>
-          <div><dt>Control rule</dt><dd>Block outbound draft when cited policy status is Expired or Archived.</dd></div>
-          <div><dt>Required action</dt><dd id="govAction">Reviewer must verify and link the current source before release.</dd></div>
-        </dl>
-        <div class="sample-actions">
-          <button type="button" class="btn-ghost" id="govConfirm">Confirm current source (Policy v2.1)</button>
-          <button type="button" class="btn-ghost" id="govReset" hidden>Reset control</button>
-        </div>
-      </div>`
   }
 ];
 
@@ -162,38 +133,28 @@ const methodStages = [
   {
     num: '01',
     title: 'Understand',
-    desc: 'Observe the existing process, identify where time is lost and agree on what a good result looks like.',
-    artifactLabel: 'Stage artifact · Process map',
-    artifactText: 'Mapped synthetic access-intake flow: form → inbox triage → ticket log → manager approval.'
+    desc: 'Observe the existing process, identify where time is lost and agree on what a good result looks like.'
   },
   {
     num: '02',
     title: 'Design',
-    desc: 'Decide which steps can be automated, where information comes from and which decisions must remain with people.',
-    artifactLabel: 'Stage artifact · Decision boundary',
-    artifactText: 'Automation extracts fields and routes tickets. Duplicate merges and access approvals remain human decisions.'
+    desc: 'Decide which steps can be automated, where information comes from and which decisions must remain with people.'
   },
   {
     num: '03',
     title: 'Build',
-    desc: 'Develop the smallest useful version, with realistic inputs, clear error handling and practical interfaces.',
-    artifactLabel: 'Stage artifact · Scoped pilot',
-    artifactText: 'Working intake prototype built with synthetic fixtures, exception queue, and audit log fields.'
+    desc: 'Develop the smallest useful version, with realistic inputs, clear error handling and practical interfaces.'
   },
   {
     num: '04',
     title: 'Evaluate',
     desc: 'Introduce known failures, check expected against observed results, improve the system and verify it again against agreed criteria.',
-    artifactLabel: 'Stage artifact · Failure & correction record',
-    artifactText: 'Injected failure: two distinct requesters shared the same subject line and the v1 rule merged them. Fix: required matching requester identity + email + request fields. Re-test passed.',
     isEvaluate: true
   },
   {
     num: '05',
     title: 'Deliver',
-    desc: 'Provide the working solution, documentation, ownership, training and a plan for maintaining it.',
-    artifactLabel: 'Stage artifact · Handover packet',
-    artifactText: 'Documented rules, reviewer checklist, escalation owner, and quarterly retest schedule.'
+    desc: 'Provide the working solution, documentation, ownership, training and a plan for maintaining it.'
   }
 ];
 
@@ -207,7 +168,7 @@ const homeBody = `
   <div class="intro">
     ${tag('Legal Engineering &amp; Operations')}
     <h1>Working<br><em>Intelligence</em></h1>
-    <p>We automate workflows, evaluate AI systems, and train teams to use AI confidently and effectively.</p>
+    <p>We automate workflows, build custom business tools, guide AI adoption and equip teams to use technology effectively.</p>
   </div>
   <div class="hero-corner">
     <button type="button" id="filmToggle" class="bg-toggle" aria-controls="heroVideo" aria-label="Pause background film">Pause</button>
@@ -242,6 +203,56 @@ const homeBody = `
   <div class="pic">${photo('14', 'Overhead view of colleagues walking across a geometric yellow-and-black floor')}</div>
 </section>`;
 
+const toolPortfolio = `
+<section class="tool-portfolio" aria-label="Custom Business Tools portfolio">
+  <div class="portfolio-heading"><h3>Built around your work.</h3><span>Interactive prototypes · Synthetic data</span></div>
+  <div class="tool-grid">
+    <article class="tool-card">
+      <h3>Intelligent document comparison</h3><p>Identify changes between document versions.</p>
+      <div class="tool-window"><div class="tool-bar">COMPARE <span>V1 / V2</span></div>
+        <div class="tool-split"><div><small>Original</small><p>Notice: 30 days</p></div><div><small>Revised</small><p>Notice: <mark>60 days</mark></p></div></div>
+        <button type="button" data-tool="compare">Compare versions</button><output aria-live="polite">2 versions loaded</output>
+      </div>
+    </article>
+    <article class="tool-card">
+      <h3>Data extraction &amp; validation</h3><p>Extract fields and flag inaccurate or missing data.</p>
+      <div class="tool-window"><div class="tool-bar">EXTRACT <span>INV-204</span></div>
+        <div class="tool-fields"><span>Invoice total</span><strong>$1,250</strong><label for="toolTotal">Recorded total</label><input id="toolTotal" type="number" value="1200" min="0"></div>
+        <button type="button" data-tool="validate">Validate fields</button><output aria-live="polite">Awaiting validation</output>
+      </div>
+    </article>
+    <article class="tool-card">
+      <h3>Custom AI assistants</h3><p>Answer work-specific questions with source references.</p>
+      <div class="tool-window"><div class="tool-bar">ASSISTANT <span>POLICY LIBRARY</span></div>
+        <label for="toolQuestion">Ask the knowledge base</label><select id="toolQuestion"><option value="expense">Expense approval threshold?</option><option value="review">When is review required?</option></select>
+        <button type="button" data-tool="assistant">Ask</button><output aria-live="polite">Select a sample question</output>
+      </div>
+    </article>
+    <article class="tool-card">
+      <h3>Internal dashboards</h3><p>Monitor activity, performance and operational exceptions.</p>
+      <div class="tool-window"><div class="tool-bar">OPERATIONS <span>LIVE PREVIEW</span></div>
+        <div class="tool-metrics"><div><strong id="toolMetric">24</strong><small id="toolMetricLabel">Requests</small></div><div><strong id="toolExceptions">3</strong><small>Exceptions</small></div></div>
+        <div class="tool-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <button type="button" data-tool="dashboard" aria-pressed="false">Show this week</button><output aria-live="polite">Today</output>
+      </div>
+    </article>
+    <article class="tool-card">
+      <h3>Intake &amp; case management</h3><p>Organize requests, assign cases and track review.</p>
+      <div class="tool-window"><div class="tool-bar">CASE QUEUE <span>2 RECORDS</span></div>
+        <div class="tool-fields"><span>REQ-104</span><strong>Assigned</strong><span>REQ-105</span><strong id="toolCase">New</strong></div>
+        <button type="button" data-tool="case">Assign REQ-105</button><output aria-live="polite">1 case awaiting assignment</output>
+      </div>
+    </article>
+    <article class="tool-card">
+      <h3>Specialized desktop &amp; web applications</h3><p>Build focused utilities around unique business workflows.</p>
+      <div class="tool-window"><div class="tool-bar">WORKSPACE <span>FILE UTILITY</span></div>
+        <div class="tool-fields"><span>report.pdf</span><strong>PDF</strong><span>notes.docx</span><strong>DOCX</strong></div>
+        <button type="button" data-tool="files">Organize files</button><output aria-live="polite">2 sample files</output>
+      </div>
+    </article>
+  </div>
+</section>`;
+
 const capabilitiesBody = `
 <section class="cap pad">
   <img class="cap-bg" src="assets/19.jpg" width="1600" height="900" fetchpriority="high" alt="">
@@ -254,14 +265,14 @@ const capabilitiesBody = `
 </section>
 <section class="light rows cap-list">
   ${coreCapabilities.map(c => `
-  <details id="${c.id}">
+  <details id="${c.id}"${c.id === 'business-tools' ? ' open' : ''}>
     <summary>
       <small>${c.num}</small>
       <h2>${c.title}</h2>
       <p>${c.headline}</p>
       <span aria-hidden="true">+</span>
     </summary>
-    <div class="cap-detail">
+    ${c.id === 'business-tools' ? toolPortfolio : `<div class="cap-detail">
       <div class="cap-overview">
         <p class="cap-lead">${c.desc}</p>
         <h3>Services</h3>
@@ -278,11 +289,9 @@ const capabilitiesBody = `
           <h3>Illustrative example</h3>
           <p>${c.example}</p>
         </div>
-        <div class="cap-action">
-          ${c.action}
-        </div>
+        ${c.action ? '<div class="cap-action">' + c.action + '</div>' : ''}
       </div>
-    </div>
+    </div>`}
   </details>`).join('\n  ')}
 </section>
 <section class="close-band">
@@ -299,25 +308,22 @@ const beyondBody = `
   <div class="cap-inner">
     ${tag('Beyond Legal')}
     <h1>Intelligence has more than<br><em>one application.</em></h1>
-    <p>LEO began at the intersection of law and technology. The same skills can support organizations outside legal: the systems people use, the information they rely on, the work they repeat, and the ideas they want to bring to life.</p>
+    <p>We apply the same expertise to business operations, information systems, digital products and creative projects.</p>
   </div>
 </section>
 <section class="light pad beyond-offerings">
   <div class="section-intro">
-    ${tag('Additional offerings')}
-    <h2>Additional capability offerings.</h2>
-    <p class="honesty-note">All visual examples below are synthetic interfaces or original internal LEO work — not client case studies.</p>
+    ${tag('Applications')}
+    <h2>Technology across industries.</h2>
+    <p class="honesty-note">Illustrative interfaces and original LEO development work.</p>
   </div>
   <div class="offering-grid">
     <article class="offering-card">
       <div class="offering-copy">
         <small class="offering-num">01</small>
-        <h3>Custom Software &amp; Internal Tools</h3>
-        <p>When an existing tool does not fit the work, build a focused one that does. We design practical internal applications, interactive dashboards, document utilities, and prototypes around the people who will use them.</p>
-        <dl class="offering-meta">
-          <div><dt>Examples</dt><dd>Lightweight case managers, task queues, record comparison tools, internal document assistants, tailored dashboards, desktop utilities, custom browser interfaces.</dd></div>
-          <div><dt>Deliverable</dt><dd>A scoped functional prototype or application, documented data and integration requirements, deployment/handover instructions, and agreed acceptance criteria.</dd></div>
-        </dl>
+        <h3>Custom Business Tools</h3>
+        <p>Build practical applications, dashboards and internal tools around your team’s needs.</p>
+
       </div>
       <div class="proof-box" id="queueDemo">
         <div class="proof-head">
@@ -352,11 +358,8 @@ const beyondBody = `
       <div class="offering-copy">
         <small class="offering-num">02</small>
         <h3>Data, Documentation &amp; Knowledge Systems</h3>
-        <p>Make information easier to find, understand and act on. We organize fragmented documents and structured data into usable, searchable resources and reporting tools, with clear source references and ownership.</p>
-        <dl class="offering-meta">
-          <div><dt>Examples</dt><dd>Knowledge bases, internal search and retrieval, document inventories, version comparison, structured data extraction, recurring reporting, operational dashboards, source-linked summaries.</dd></div>
-          <div><dt>Deliverable</dt><dd>Organized data model or knowledge system, source map, search/retrieval or reporting interface, quality checks and maintenance instructions.</dd></div>
-        </dl>
+        <p>Organize documents and data into searchable, reliable information systems.</p>
+
       </div>
       <div class="proof-box">
         <div class="proof-head">
@@ -382,11 +385,8 @@ const beyondBody = `
       <div class="offering-copy">
         <small class="offering-num">03</small>
         <h3>Digital Products &amp; Experiences</h3>
-        <p>Bring an idea from an early concept to an interactive product. We combine research, information design, product prototyping and software development to turn complex requirements into experiences that people can understand and use.</p>
-        <dl class="offering-meta">
-          <div><dt>Examples</dt><dd>Product prototypes, visual explainers, interactive websites, decision tools, educational applications, digital experience design.</dd></div>
-          <div><dt>Deliverable</dt><dd>User journey, interface mockups, interactive prototype or scoped implementation, accessible design and product handover.</dd></div>
-        </dl>
+        <p>Develop interactive products, websites and prototypes around real user needs.</p>
+
       </div>
       <div class="proof-box" id="productStepper">
         <div class="proof-head">
@@ -419,11 +419,8 @@ const beyondBody = `
       <div class="offering-copy">
         <small class="offering-num">04</small>
         <h3>Creative Technology &amp; Production</h3>
-        <p>Technology can be a creative medium as well as a business tool. We develop visual narratives and digital experiences using a combination of creative direction, interactive design, production tools and AI-assisted workflows.</p>
-        <dl class="offering-meta">
-          <div><dt>Examples</dt><dd>Creative concept development, brand storytelling, visual scripts, storyboards and motion concepts, web-based interactive storytelling, creative workflow systems, digital media prototypes.</dd></div>
-          <div><dt>Deliverable</dt><dd>Creative brief, visual direction, storyboard or concept frames, and agreed production assets or interactive prototype. Full-scale production is scoped separately.</dd></div>
-        </dl>
+        <p>Bring ideas to life through visual storytelling, creative direction and digital production.</p>
+
       </div>
       <div class="proof-box">
         <div class="proof-head">
@@ -443,7 +440,7 @@ const beyondBody = `
             <figcaption>Stage 03 — Production frame</figcaption>
           </figure>
         </div>
-        <p class="frame-caption">Original LEO internal development frames labeled by stage. Not commissioned client work.</p>
+        <p class="frame-caption">Original LEO development frames.</p>
       </div>
     </article>
   </div>
@@ -451,8 +448,8 @@ const beyondBody = `
 <section class="pad beyond-sectors">
   <div class="section-intro">
     ${tag('Across industries')}
-    <h2>How these services apply across industries.</h2>
-    <p class="honesty-note">Each row is a synthetic, illustrative workflow — not a client case study or revenue claim. The healthcare example covers administrative operations only.</p>
+    <h2>Across industries.</h2>
+    <p class="honesty-note">Illustrative applications, including administrative healthcare workflows.</p>
   </div>
   <div class="table-wrap">
     <table class="sector-table">
@@ -504,38 +501,26 @@ const beyondBody = `
 </section>`;
 
 const approachBody = `
-<section class="yellow pad">
+<section class="split flush approach-intro"><div class="yellow pad">
   ${tag('Approach')}
   <h1>Start with the work.</h1>
-  <p>The people closest to a process know where it breaks. We use that knowledge to design automation and AI systems that serve the work instead of forcing the work to adapt to a tool.</p>
-</section>
+  <p>We understand how your team works, build the right solution and verify the result.</p>
+</div><div class="pic">${photo('03', 'Colleagues at work')}</div></section>
 <section class="rows method-flow">
-  <div class="flow-banner">
-    <span class="sample-label">Continuous synthetic workflow (illustrative)</span>
-    <p>Tracking one access-intake pilot through design, injected failure, correction, and handover.</p>
-  </div>
   ${methodStages.map(s => `
   <div class="step${s.isEvaluate ? ' step-evaluate' : ''}">
     <small>${s.num}</small>
     <h2>${s.title}</h2>
     <div class="step-content">
       <p>${s.desc}</p>
-      <div class="stage-artifact${s.isEvaluate ? ' artifact-flagged' : ''}">
-        <span class="artifact-label">${s.artifactLabel}</span>
-        <p>${s.artifactText}</p>
-      </div>
     </div>
   </div>`).join('\n  ')}
-</section>
-<section class="try">
-  <h3>See the failure and correction interactively</h3>
-  ${link('Explore a workflow demonstration', 'test.html')}
 </section>
 <section id="about" class="light split flush about-leo">
   <div class="pad">
     ${tag('About LEO')}
     <h2>Expertise made <em>useful.</em></h2>
-    <p>LEO connects professional expertise, technology and creative problem-solving. Its founder combines legal training with hands-on experience designing and evaluating AI-enabled systems, bringing a practical understanding of both complex work and the people responsible for its outcome.</p>
+    <p>LEO combines legal expertise, technology and creative problem-solving to build practical systems for people and organizations.</p>
     <p class="about-end">Turning human expertise into intelligent systems.</p>
   </div>
   <div class="pic">${photo('28', 'Two colleagues discussing a workflow at a dark conference table')}</div>
@@ -703,7 +688,7 @@ const pages = [
   {
     file: 'index',
     title: 'Working Intelligence',
-    description: 'We automate workflows, evaluate AI systems, and train teams to use AI confidently and effectively.',
+    description: 'We automate workflows, build custom business tools, guide AI adoption and equip teams to use technology effectively.',
     canonical: 'https://leolegal.engineering/',
     extraHead: '\n  <link rel="preload" as="image" href="assets/threshold.jpg" fetchpriority="high">',
     body: homeBody
@@ -711,7 +696,7 @@ const pages = [
   {
     file: 'capabilities',
     title: 'Capabilities',
-    description: 'AI Evaluation, Workflow Automation, Team Training, and AI Governance from LEO Legal Engineering & Operations.',
+    description: 'Workflow Automation, Custom Business Tools, AI Strategy &amp; Governance, and AI Training &amp; Enablement from LEO.',
     canonical: 'https://leolegal.engineering/capabilities.html',
     extraHead: '',
     body: capabilitiesBody
@@ -719,7 +704,7 @@ const pages = [
   {
     file: 'beyond-legal',
     title: 'Beyond Legal',
-    description: 'Additional capability offerings and synthetic cross-industry workflow examples from LEO Legal Engineering & Operations.',
+    description: 'Custom business tools, knowledge systems, digital products and creative technology across industries.',
     canonical: 'https://leolegal.engineering/beyond-legal.html',
     extraHead: '',
     body: beyondBody
@@ -794,7 +779,7 @@ pages.forEach(p => {
 </body>
 </html>
 `;
-  fs.writeFileSync(p.file + '.html', html);
+  fs.writeFileSync(p.file + '.html', html.replace(/[ \t]+$/gm, ''));
 });
 
 /* Legacy URL redirect: leo.html -> approach.html#about */

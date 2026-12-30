@@ -138,21 +138,27 @@ if (heroVideo) {
 }
 
 /* Open matching capability accordion from URL hash & handle legacy #beyond redirect */
-const openHashDetails = () => {
+const openHashDetails = (initial = false) => {
   const hash = window.location.hash;
   if (!hash) return;
   if (document.body.classList.contains('page-capabilities') && hash === '#beyond') {
     window.location.replace('beyond-legal.html');
     return;
   }
-  const target = document.getElementById(hash.slice(1));
+  const legacy = { evaluation: 'ai-strategy', governance: 'ai-strategy' };
+  const id = hash.slice(1);
+  const target = document.getElementById(legacy[id] || id);
   if (target && target.tagName === 'DETAILS') {
+    if (initial) {
+      const portfolio = document.getElementById('business-tools');
+      if (portfolio && portfolio !== target) portfolio.open = false;
+    }
     target.open = true;
     target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
   }
 };
-openHashDetails();
-window.addEventListener('hashchange', openHashDetails);
+openHashDetails(true);
+window.addEventListener('hashchange', () => openHashDetails());
 
 /* Capabilities: inline synthetic sample toggles */
 document.querySelectorAll('[data-sample-toggle]').forEach(btn => {
@@ -493,3 +499,105 @@ if (workflowDemo) {
 
   render();
 }
+
+/* Local product portfolio previews */
+document.querySelectorAll('[data-tool]').forEach(button => {
+  const panel = button.closest('.tool-window');
+  const output = panel.querySelector('output');
+  const chartBars = panel.querySelectorAll('.tool-chart i');
+
+  // Synthetic activity buckets share the same totals as the displayed metrics.
+  const periods = {
+    today: { requests: [3, 6, 4, 5, 6], exceptions: 3 },
+    week: { requests: [15, 24, 19, 28, 22], exceptions: 12 }
+  };
+  const renderDashboard = weekly => {
+    const period = weekly ? periods.week : periods.today;
+    const maximum = Math.max(...period.requests);
+    button.setAttribute('aria-pressed', String(weekly));
+    button.textContent = weekly ? 'Show today' : 'Show this week';
+    panel.querySelector('#toolMetric').textContent = period.requests.reduce((sum, value) => sum + value, 0);
+    panel.querySelector('#toolExceptions').textContent = period.exceptions;
+    panel.querySelector('.tool-chart').setAttribute('aria-label', 'Requests by period: ' + period.requests.join(', '));
+    panel.querySelector('.tool-chart').removeAttribute('aria-hidden');
+    panel.querySelector('.tool-chart').setAttribute('role', 'img');
+    chartBars.forEach((bar, index) => {
+      bar.style.height = (period.requests[index] / maximum * 100) + '%';
+      bar.title = period.requests[index] + ' requests';
+    });
+    output.textContent = weekly ? 'This week' : 'Today';
+  };
+
+  if (button.dataset.tool === 'dashboard') renderDashboard(false);
+
+  if (button.dataset.tool === 'validate') {
+    panel.querySelector('input').addEventListener('input', () => {
+      output.textContent = 'Awaiting validation';
+    });
+  }
+
+  if (button.dataset.tool === 'assistant') {
+    panel.querySelector('select').addEventListener('change', () => {
+      output.textContent = 'Ready to answer';
+    });
+  }
+
+  button.addEventListener('click', () => {
+    switch (button.dataset.tool) {
+      case 'compare': {
+        const notices = [...panel.querySelectorAll('.tool-split p')]
+          .map(paragraph => Number(paragraph.textContent.match(/(\d+) days/)?.[1]));
+        const difference = notices[1] - notices[0];
+        if (!Number.isFinite(difference)) {
+          output.textContent = 'Review: notice periods could not be parsed.';
+          break;
+        }
+        output.textContent = difference === 0
+          ? 'No changes detected.'
+          : '1 change detected: notice ' + (difference > 0 ? 'increased' : 'decreased') + ' by ' + Math.abs(difference) + ' days.';
+        break;
+      }
+      case 'validate': {
+        const input = panel.querySelector('input');
+        const invoiceTotal = Number(panel.querySelector('.tool-fields strong').textContent.replace(/[^0-9.]/g, ''));
+        output.textContent = input.value === ''
+          ? 'Review: recorded total is missing.'
+          : !input.validity.valid || Number(input.value) !== invoiceTotal
+            ? 'Review: recorded total must match $1,250.'
+            : 'Valid: totals match.';
+        break;
+      }
+      case 'assistant':
+        output.textContent = panel.querySelector('select').value === 'expense'
+          ? 'Expenses over $500 require manager approval. Source: sample policy §2.3.'
+          : 'Review is required before payout. Source: sample policy §2.3.';
+        break;
+      case 'dashboard':
+        renderDashboard(button.getAttribute('aria-pressed') !== 'true');
+        break;
+      case 'case': {
+        const record = panel.querySelector('#toolCase');
+        const assigned = record.textContent === 'New';
+        record.textContent = assigned ? 'Assigned' : 'New';
+        button.textContent = assigned ? 'Undo assignment' : 'Assign REQ-105';
+        output.textContent = assigned ? 'Both sample cases assigned.' : '1 case awaiting assignment';
+        break;
+      }
+      case 'files': {
+        const fields = panel.querySelectorAll('.tool-fields strong');
+        const organized = button.getAttribute('aria-pressed') !== 'true';
+        fields.forEach(field => {
+          const file = field.previousElementSibling.textContent;
+          const extension = file.split('.').pop().toUpperCase();
+          field.textContent = organized
+            ? 'Documents / ' + (extension === 'DOCX' ? 'Word' : extension)
+            : extension;
+        });
+        button.setAttribute('aria-pressed', String(organized));
+        button.textContent = organized ? 'Undo organization' : 'Organize files';
+        output.textContent = organized ? '2 sample files organized by type.' : '2 sample files';
+        break;
+      }
+    }
+  });
+});
